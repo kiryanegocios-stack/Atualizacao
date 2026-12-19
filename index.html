@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Rotas: /#/app, /#perfil, /#historico, /#fidelidade, /#/admin, /#importar?dados=… e sub-rotas como /perfil abrem a área certa */
+(function () {
+  function rotaPulse() {
+    var APP = { app: "", inicio: "", perfil: "perfil", historico: "historico", gastos: "historico", horarios: "historico", fidelidade: "premios", premios: "premios", cartao: "premios", stories: "perfil" };
+    var bruto = location.hash || "", h = bruto.replace(/^#\/?/, ""), k = (h.split(/[\/#?&]/)[0] || "").toLowerCase();
+    var seg = location.pathname.replace(/^\/+|\/+$/g, "").toLowerCase();
+    if (seg === "index.html") seg = "";
+    if (k === "importar" || seg === "importar") { location.replace("/admin/#" + (k === "importar" ? h : "importar" + location.search)); return true; }
+    if (k === "admin" || seg === "admin") { var a = h.split(/[\/#]/)[1] || ""; location.replace("/admin/" + (a ? "#" + a : "")); return true; }
+    if (k === "app" && h.indexOf("/") > -1) { var t = (h.split("/")[1] || "").toLowerCase(); location.replace("/app/" + (APP[t] ? "#" + APP[t] : "")); return true; }
+    if (k && k !== "inicio" && APP.hasOwnProperty(k) && !document.getElementById(k)) { location.replace("/app/" + (APP[k] ? "#" + APP[k] : "")); return true; }
+    if (seg && APP.hasOwnProperty(seg)) { location.replace("/app/" + (APP[seg] ? "#" + APP[seg] : "")); return true; }
+    if (seg) { try { history.replaceState(null, "", "/" + location.search + location.hash); } catch (e) {} }
+    return false;
+  }
+  window.rotaPulse = rotaPulse;
+  rotaPulse();
+})();
+</script>
+<title>Pulse Barber Rio · Barbearia em São João de Meriti (Agostinho Porto) | Agende online</title>
+<meta name="description" content="Barbearia em São João de Meriti - RJ, no Agostinho Porto. Corte, barba, combo e sobrancelha com hora marcada. Agende online em 30 segundos, pague por Pix ou cartão e concorra a prêmios todo mês no app.">
+<meta name="keywords" content="barbearia São João de Meriti, barbearia Agostinho Porto, barbeiro São João de Meriti, corte masculino Baixada Fluminense, barba, degradê, Pulse Barber Rio">
+<link rel="canonical" href="https://pulsebarberrio.netlify.app/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#D4AF37">
+<meta name="geo.region" content="BR-RJ">
+<meta name="geo.placename" content="São João de Meriti">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pulse Barber Rio">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://pulsebarberrio.netlify.app/">
+<meta property="og:title" content="Pulse Barber Rio · Barbearia em São João de Meriti">
+<meta property="og:description" content="Corte, barba e combo com hora marcada no Agostinho Porto. Agende online em 30 segundos e concorra a prêmios todo mês.">
+<meta property="og:image" content="https://pulsebarberrio.netlify.app/assets/og-pulse.jpg">
+<meta property="og:image:secure_url" content="https://pulsebarberrio.netlify.app/assets/og-pulse.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pulse Barber Rio, barbearia em São João de Meriti. Agende online em 30 segundos.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pulse Barber Rio · Barbearia em São João de Meriti">
+<meta name="twitter:description" content="Corte, barba e combo com hora marcada no Agostinho Porto. Agende online em 30 segundos.">
+<meta name="twitter:image" content="https://pulsebarberrio.netlify.app/assets/og-pulse.jpg">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icone-192.png">
+<link rel="apple-touch-icon" href="/assets/icone-180.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "@id": "https://pulsebarberrio.netlify.app/#barbearia",
+  "name": "Pulse Barber Rio",
+  "description": "Barbearia com hora marcada em São João de Meriti - RJ, no Agostinho Porto. Corte, barba, combo, sobrancelha e estética masculina.",
+  "url": "https://pulsebarberrio.netlify.app/",
+  "image": "https://pulsebarberrio.netlify.app/assets/og-pulse.jpg",
+  "logo": "https://pulsebarberrio.netlify.app/assets/icone-512.png",
+  "telephone": "+55 21 98122-6584",
+  "priceRange": "R$ 10 - R$ 250",
+  "currenciesAccepted": "BRL",
+  "paymentAccepted": "Pix, cartão de crédito, cartão de débito, dinheiro",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Avenida Doutor Délio Guaraná, 395, Casa 5",
+    "addressLocality": "São João de Meriti",
+    "addressRegion": "RJ",
+    "postalCode": "25545-100",
+    "addressCountry": "BR"
+  },
+  "areaServed": ["São João de Meriti", "Agostinho Porto", "Baixada Fluminense"],
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=Avenida%20Doutor%20D%C3%A9lio%20Guaran%C3%A1%2C%20395%2C%20S%C3%A3o%20Jo%C3%A3o%20de%20Meriti%20-%20RJ",
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "opens": "10:00",
+    "closes": "20:00"
+  }],
+  "potentialAction": { "@type": "ReserveAction", "name": "Agendar horário", "target": "https://pulsebarberrio.netlify.app/?agendar=1" },
+  "makesOffer": [
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Corte normal" }, "price": "40.00", "priceCurrency": "BRL" },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Combo Corte + Barba" }, "price": "70.00", "priceCurrency": "BRL" },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Barboterapia" }, "price": "30.00", "priceCurrency": "BRL" },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Corte infantil" }, "price": "45.00", "priceCurrency": "BRL" },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sobrancelha" }, "price": "10.00", "priceCurrency": "BRL" }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: barbearia de hora marcada, luxo discreto, noite
+   IDEA o ticket impresso da casa (cartão de embarque) e o letreiro dourado sobre vitrine preta
+   PICTURE foto de corte em tela cheia no topo; depois o próprio ticket com QR
+   COLOUR preto laca #0B0C10, tinta marfim #F3EFE6, dourado #D4AF37 como único acento
+   TYPE Anton (letreiro) + Cormorant itálico só na marca + Inter no texto
+   LAYOUT celular: marca e CTA sobre a foto, galeria em carrossel, timeline vertical; desktop: bento 3 colunas, timeline horizontal */
+:root{color-scheme:dark;--hh:64px;--top:calc(var(--hh) + env(safe-area-inset-top,0px));--fab:64px;--bg:#0B0C10;--s1:#121419;--s2:#191B22;--line:rgba(255,255,255,.09);--ink:#F3EFE6;--mut:#A9A49B;--gold:#D4AF37;--gold2:#F0D58A;--goldd:#8E6F17;--ok:#4ADE80;--gut:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:max(7rem,calc(var(--top) + 32px));-webkit-text-size-adjust:100%}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;font-size:clamp(34px,5.4vw,52px);letter-spacing:.005em}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.band{padding:clamp(48px,7vw,96px) var(--gut)}
+.wrap{max-width:1240px;margin:0 auto}
+.sec-hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:24px}
+.sec-hd p{color:var(--mut);max-width:44ch}
+section[id],.scroll-mt-28{scroll-margin-top:max(7rem,calc(var(--top) + 32px))}
+/* Campos de digitação: sempre fundo branco e texto escuro */
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:#FFFFFF;color:#111827;color-scheme:light}
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{-webkit-text-fill-color:#111827;-webkit-box-shadow:0 0 0 1000px #FFFFFF inset;caret-color:#111827}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid transparent;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .15s,background .2s,border-color .2s}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#B8921F);color:#16120A;box-shadow:0 8px 28px -10px rgba(212,175,55,.7)}
+.btn-ghost{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.16)}
+.btn-ghost:hover{border-color:rgba(212,175,55,.5)}
+:focus-visible{outline:3px solid rgba(212,175,55,.75);outline-offset:3px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-user-check" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></symbol>
+  <symbol id="i-calendar-clock" viewBox="0 0 24 24"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></symbol>
+  <symbol id="i-ticket-check" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></symbol>
+  <symbol id="i-razor" viewBox="0 0 24 24"><path d="M3 17 14 6l4 4L7 21H3Z"/><path d="m14 6 2.5-2.5a2.1 2.1 0 0 1 3 3L18 9"/><path d="m6 18 2-2"/></symbol>
+  <symbol id="i-comb" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="4" rx="1.5"/><path d="M4.5 11v6M8 11v6M11.5 11v6M15 11v6M18.5 11v4"/></symbol>
+  <symbol id="i-pole" viewBox="0 0 24 24"><rect x="8.5" y="4" width="7" height="16" rx="3.5"/><path d="m8.5 8 7 3.5M8.5 12.5l7 3.5M9.5 17.5l5 2"/><path d="M7 3h10M7 21h10"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+  <symbol id="i-cal-plus" viewBox="0 0 24 24"><path d="M8 2v4M16 2v4"/><path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18M16 19h6M19 16v6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.29l4.27-3.66a.5.5 0 0 1 .82.52l-2.83 10.23a1 1 0 0 1-.96.73H5.79a1 1 0 0 1-.96-.73L2 5.99a.5.5 0 0 1 .82-.52l4.27 3.66a1 1 0 0 0 1.52-.29z"/><path d="M5 21h14"/></symbol>
+</svg>
+
+<style>
+.hd{position:fixed;inset:0 0 auto 0;z-index:40;height:var(--top);padding:env(safe-area-inset-top,0px) var(--gut) 0;background:rgba(11,12,16,.84);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line)}
+.hd-in{max-width:1240px;height:var(--hh);margin:0 auto;display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:baseline;gap:7px;margin-right:auto;text-decoration:none;white-space:nowrap}
+.logo b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:25px;letter-spacing:.02em}
+.logo i{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:22px;color:var(--gold)}
+.nav{display:none;gap:4px}
+.nav a{padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--mut);font-size:15px}
+.nav a:hover{color:var(--ink)}
+.hd .btn{min-height:42px;padding:0 16px;font-size:15px}
+.hd .btn .ic{width:18px;height:18px}
+.count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--gold);color:#16120A;font-size:12px;font-weight:700}
+main{padding-top:var(--top)}
+.previa{margin:0;padding:10px var(--gut);background:#1C1A12;border-bottom:1px solid rgba(212,175,55,.25);color:var(--gold2);font-size:14px}
+@media(min-width:900px){.nav{display:flex}}
+</style>
+<header class="hd">
+  <div class="hd-in">
+    <a class="logo" href="#inicio" aria-label="Pulse Barber Rio, início"><b>PULSE</b><i>Barber Rio</i></a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#galeria">Estilos</a><a href="#como-funciona">Como funciona</a><a href="#servicos">Serviços</a><a href="#premio">Prêmio do mês</a><a href="#contato">Contato</a>
+    </nav>
+    <button class="btn btn-ghost" id="btnConta" type="button"><svg class="ic"><use href="#i-user"/></svg><span id="contaTxt">Entrar</span></button>
+  </div>
+</header>
+
+<main>
+<p class="previa" id="previa" hidden>Prévia no Claude: aqui as fotos, o download e o compartilhar ficam bloqueados. No site publicado tudo funciona.</p>
+
+<style>
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(84svh,760px);display:grid;align-items:end;padding:0 var(--gut) clamp(36px,6vw,72px)}
+.hero-art{position:absolute;inset:0;z-index:-3;background:radial-gradient(70% 60% at 78% 30%,#2A2412 0%,#12110D 55%,var(--bg) 100%)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 35%;z-index:-2;filter:saturate(.8) contrast(1.06)}
+/* degradê vai até 2px abaixo da borda: o rodapé do Hero emenda liso na seção seguinte, sem risco */
+.hero::after{content:"";position:absolute;inset:0 0 -2px 0;z-index:-1;background:linear-gradient(to top,var(--bg) 0,var(--bg) 6%,rgba(11,12,16,.82) 36%,rgba(11,12,16,.35) 68%,rgba(11,12,16,.6))}
+.hero-in{max-width:1240px;width:100%;margin:0 auto}
+.mark{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(88px,19vw,176px);line-height:.86;letter-spacing:.01em}
+.mark i{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;color:var(--gold);font-size:clamp(42px,8.4vw,78px);line-height:1;letter-spacing:0;margin:.02em 0 0 .06em}
+.lead{margin-top:18px;max-width:34ch;font-size:clamp(17px,2.2vw,20px);color:#DCD6CB}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;padding:0;list-style:none;color:var(--mut);font-size:14px}
+.facts li{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.facts .ic{width:16px;height:16px;color:var(--gold)}
+</style>
+<section class="hero scroll-mt-28" id="inicio">
+  <div class="hero-art" aria-hidden="true"></div>
+  <!-- Foto de demonstração (Burst/Shopify, uso livre). Troque por uma foto real da barbearia. -->
+  <img class="hero-img" id="heroImg" src="https://burst.shopifycdn.com/photos/barber-adds-final-touches-to-a-haircut.jpg?width=1600&format=pjpg&exif=0&iptc=0" alt="Barbeiro finalizando um corte com tesoura dourada" fetchpriority="high">
+  <div class="hero-in">
+    <h1 class="mark">PULSE<i>Barber Rio</i></h1>
+    <p class="lead">Atendimento exclusivo com hora marcada em São João de Meriti. Escolha o serviço, o dia e o horário e receba seu ticket na hora.</p>
+    <div class="cta-row">
+      <button class="btn btn-gold" type="button" data-book="">Agendar horário <svg class="ic"><use href="#i-arrow"/></svg></button>
+      <a class="btn btn-ghost" href="#galeria">Ver estilos</a>
+    </div>
+    <ul class="facts">
+      <li><svg class="ic"><use href="#i-clock"/></svg><span id="heroHoras">Ter a sáb · 10h às 20h</span></li>
+      <li><svg class="ic"><use href="#i-pin"/></svg>São João de Meriti, RJ</li>
+      <li><svg class="ic"><use href="#i-chat"/></svg>Responde rápido no WhatsApp</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+/* Prêmio do mês: cartão champanhe de alto contraste sobre o fundo preto */
+.premio{padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(20px,3vw,32px)}
+.pm{display:grid;gap:22px;padding:clamp(22px,4vw,36px);border-radius:26px;background:linear-gradient(135deg,#FBF1D0 0%,#F1DB94 42%,#D4AF37 100%);color:#111827;box-shadow:0 30px 70px -36px rgba(212,175,55,.75),inset 0 1px 0 rgba(255,255,255,.7);position:relative;overflow:hidden;isolation:isolate}
+.pm::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),transparent 70%);z-index:-1}
+.pm-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#111827;color:#F0D58A;font-size:13px;font-weight:700;letter-spacing:.02em}
+.pm-tag .ic{width:16px;height:16px}
+.pm-t{margin-top:14px;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(30px,4.6vw,46px);line-height:1.04;letter-spacing:.005em;color:#111827}
+.pm-s{margin-top:10px;max-width:46ch;color:#3B3423;font-size:15.5px}
+.pm-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:18px}
+.pm-btn{background:#111827;color:#FFFFFF;min-height:52px;padding:0 24px;box-shadow:0 12px 26px -14px rgba(17,24,39,.9)}
+.pm-btn:hover{background:#1F2937}
+.pm-btn .ic{color:#F0D58A}
+.pm-cta small{color:#4B4330;font-size:13.5px;font-weight:600}
+.pm-k{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5C4E22}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.cd div{display:grid;justify-items:center;gap:2px;padding:12px 4px 10px;border-radius:16px;background:#111827;color:#F0D58A}
+.cd b{font:400 clamp(30px,5vw,40px)/1 Anton,Impact,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.cd span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#C9C2B3}
+.pm-last{margin-top:12px;font-size:14px;color:#3B3423}
+.pm-last b{color:#111827}
+@media(min-width:860px){.pm{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:36px}}
+</style>
+<section class="band premio scroll-mt-28" id="premio" aria-labelledby="pmTitulo">
+  <div class="wrap">
+    <div class="pm">
+      <div>
+        <span class="pm-tag"><svg class="ic"><use href="#i-gift"/></svg><span id="pmTitulo">Prêmio do Mês para Membros do App</span></span>
+        <h2 class="pm-t" id="pmPremio">1 Combo Pulse Grátis + Pomada Modeladora</h2>
+        <p class="pm-s">Crie sua conta grátis no aplicativo da barbearia e já está concorrendo. Sorteio ao vivo na barbearia no fim do mês, entre todos os membros do app.</p>
+        <div class="pm-cta"><a class="btn pm-btn" id="pmBtn" href="/entrar/?modo=criar">Criar minha conta e participar <svg class="ic"><use href="#i-arrow"/></svg></a><small id="pmInfo"></small></div>
+      </div>
+      <div>
+        <p class="pm-k">Sorteio de <span id="pmMes">dezembro</span> em</p>
+        <div class="cd" role="timer" aria-live="off" id="pmCd">
+          <div><b id="cdD">00</b><span>dias</span></div><div><b id="cdH">00</b><span>horas</span></div><div><b id="cdM">00</b><span>min</span></div><div><b id="cdS">00</b><span>seg</span></div>
+        </div>
+        <p class="pm-last" id="pmLast" hidden></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;margin:0 -2px 20px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--mut);font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all .2s}
+.tab[aria-selected=true]{background:rgba(212,175,55,.12);border-color:var(--gold);color:var(--ink)}
+.bento{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--gut) * -1);padding:0 var(--gut) 4px;scroll-padding-inline:var(--gut)}
+.bento::-webkit-scrollbar{display:none}
+.card{position:relative;flex:0 0 min(84%,380px);aspect-ratio:4/5;scroll-snap-align:start;border-radius:22px;overflow:hidden;isolation:isolate;background:radial-gradient(90% 70% at 70% 20%,#2B2414,#14130F 60%,#0E0E0C);border:1px solid var(--line);cursor:pointer;animation:rise .5s both;animation-delay:calc(var(--d) * 70ms)}
+.bento[data-n="1"] .card{flex-basis:100%}
+.card .art{position:absolute;inset:0;display:grid;place-items:center;z-index:-3}
+.card .art svg{width:72%;height:72%;fill:none;stroke:var(--gold);stroke-width:.5;opacity:.28;transform:rotate(-12deg)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.05)}
+.card .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,.3) 50%,transparent)}
+.badge{position:absolute;top:14px;left:14px;padding:5px 11px;border-radius:999px;background:rgba(11,12,16,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(212,175,55,.55);color:var(--gold2);font-size:13px;font-weight:600}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:20px}
+.cap h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(26px,3vw,34px);letter-spacing:.01em}
+.cap p{margin-top:6px;color:#D2CCC1;font-size:14px}
+.micro{display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(212,175,55,.6);background:rgba(212,175,55,.14);color:var(--gold2);font-size:14px;font-weight:600;cursor:pointer;transition:background .2s}
+.micro:hover{background:rgba(212,175,55,.28)}
+.micro .ic{width:16px;height:16px;transition:transform .2s}
+.card:hover .micro .ic{transform:translateX(3px)}
+.car-nav{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.dots{display:flex;gap:6px}
+.dots i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.22);transition:all .25s}
+.dots i.on{width:22px;background:var(--gold)}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:transparent;display:grid;place-items:center;cursor:pointer}
+.ph-note{margin-top:14px;color:var(--mut);font-size:13px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media(min-width:900px){
+  .bento{display:grid;overflow:visible;margin:0;padding:0;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:270px 270px;gap:14px}
+  .card{aspect-ratio:auto}
+  .bento[data-n="4"] .card:first-child{grid-row:span 2}
+  .bento[data-n="4"] .card:last-child{grid-column:span 2}
+  .bento[data-n="3"] .card:first-child{grid-row:span 2}
+  .bento[data-n="3"] .card:last-child{grid-column:span 2}
+  .bento[data-n="2"]{grid-template-columns:1.35fr 1fr;grid-template-rows:440px}
+  .bento[data-n="1"]{grid-template-columns:1fr;grid-template-rows:460px}
+  .car-nav{display:none}
+}
+</style>
+<section class="band scroll-mt-28" id="galeria">
+  <div class="wrap">
+    <div class="sec-hd"><h2>Estilos da casa</h2><p>Toque em um visual para agendar com o serviço certo já escolhido.</p></div>
+    <div class="tabs" role="tablist" aria-label="Filtrar estilos">
+      <button class="tab" role="tab" aria-selected="true" data-cat="todos" type="button">Todos</button>
+      <button class="tab" role="tab" aria-selected="false" data-cat="fade" type="button">Fade &amp; Corte</button>
+      <button class="tab" role="tab" aria-selected="false" data-cat="barba" type="button">Barba Terapia</button>
+      <button class="tab" role="tab" aria-selected="false" data-cat="espaco" type="button">O Espaço</button>
+    </div>
+    <div class="bento" id="bento" data-n="4" tabindex="0" aria-label="Galeria de estilos"></div>
+    <div class="car-nav"><div class="dots" id="dots"></div><div class="arrows"><button type="button" id="prev" aria-label="Anterior"><svg class="ic"><use href="#i-left"/></svg></button><button type="button" id="next" aria-label="Próximo"><svg class="ic"><use href="#i-right"/></svg></button></div></div>
+    <p class="ph-note">Fotos ilustrativas.</p>
+  </div>
+</section>
+
+<style>
+.how{background:linear-gradient(180deg,var(--bg),#0F1015 30%,#0F1015 70%,var(--bg))}
+.tl{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:14px}
+.tl::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:1px;background:linear-gradient(var(--gold),rgba(212,175,55,.15))}
+.st{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start}
+.node{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(212,175,55,.4);box-shadow:0 0 0 6px var(--bg),0 0 26px -6px rgba(212,175,55,.55),inset 0 1px 0 rgba(255,255,255,.12);color:var(--gold);transition:box-shadow .4s}
+.node .ic{width:24px;height:24px;stroke-width:1.7}
+.num{position:absolute;right:-4px;top:-4px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#16120A;font-size:12px;font-weight:700}
+.st.on .node{box-shadow:0 0 0 6px var(--bg),0 0 34px -2px rgba(212,175,55,.8),inset 0 1px 0 rgba(255,255,255,.16)}
+.st-b{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.025);border:1px solid var(--line);transition:border-color .25s,background .25s}
+.st-b:hover,.st.on .st-b{border-color:rgba(212,175,55,.4)}
+.st-b h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.st-b p{margin-top:6px;color:var(--mut);font-size:15px}
+.how-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:28px}
+@media(min-width:480px) and (max-width:899px){.how-cta{padding-left:72px}}
+.shine{position:relative;overflow:hidden;min-height:56px;padding:0 28px;font-size:17px}
+.shine::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:sweep 3.2s ease-in-out infinite}
+@keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
+@media(max-width:479px){.shine{width:100%;padding:0 18px;font-size:16px;white-space:nowrap}}
+.how-cta small{color:var(--mut);font-size:14px}
+@media(min-width:900px){
+  .tl{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .tl::before{left:28px;right:28px;top:27px;bottom:auto;width:auto;height:1px;background:linear-gradient(90deg,var(--gold),rgba(212,175,55,.2))}
+  .st{grid-template-columns:1fr;gap:18px}
+}
+</style>
+<section class="band how scroll-mt-28" id="como-funciona">
+  <div class="wrap">
+    <div class="sec-hd"><h2>Como funciona</h2><p>Três passos e você sai com o horário marcado e o ticket no celular.</p></div>
+    <ol class="tl">
+      <li class="st"><div class="node"><svg class="ic"><use href="#i-user-check"/></svg><span class="num">1</span></div><div class="st-b"><h3>Crie seu perfil</h3><p>Nome, WhatsApp e e-mail. O e-mail vira o seu login no app da barbearia.</p></div></li>
+      <li class="st"><div class="node"><svg class="ic"><use href="#i-calendar-clock"/></svg><span class="num">2</span></div><div class="st-b"><h3>Escolha serviço, dia e horário</h3><p>Preços e duração à vista. Só aparecem horários dentro do expediente.</p></div></li>
+      <li class="st"><div class="node"><svg class="ic"><use href="#i-ticket-check"/></svg><span class="num">3</span></div><div class="st-b"><h3>Pague e receba seu ticket</h3><p>Pix ou cartão pela InfinitePay. O ticket sai com QR Code e o horário entra na hora na agenda do barbeiro.</p></div></li>
+    </ol>
+    <div class="how-cta"><button class="btn btn-gold shine" type="button" data-book="">Começar agora em 30 segundos <svg class="ic"><use href="#i-arrow"/></svg></button><small>Depois do pagamento, crie sua conta no app e concorra a prêmios todo mês.</small></div>
+  </div>
+</section>
+
+<style>
+/* Serviços e preços: um card premium por serviço, pílula de preço champagne em 100% dos itens */
+.sf{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:0 -2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sf::-webkit-scrollbar{display:none}
+.sf button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(255,255,255,.03);color:var(--ink);font:600 14.5px/1 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,border-color .25s,box-shadow .25s}
+.sf button:hover{border-color:#D4AF37}
+.sf button[aria-selected=true]{background:linear-gradient(180deg,#FFFDF7,#F7E7B4 45%,#DFB957);color:#000;border-color:transparent;font-weight:800;box-shadow:0 0 15px rgba(212,175,55,.25)}
+.sf button:focus-visible{outline:3px solid rgba(212,175,55,.7);outline-offset:2px}
+.svc-grid{display:grid;gap:12px}
+@media(min-width:880px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+.svc{width:100%;display:flex;align-items:center;gap:14px;padding:18px 14px 18px 20px;border-radius:24px;border:1px solid rgba(212,175,55,.3);background:linear-gradient(90deg,#181A20 0%,#14161B 55%,#1C1914 100%);box-shadow:0 16px 34px -24px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.04);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .25s,transform .25s,box-shadow .25s}
+.svc:hover,.svc:focus-visible{border-color:#D4AF37;transform:translateY(-2px);box-shadow:0 20px 40px -24px rgba(212,175,55,.5),inset 0 1px 0 rgba(255,255,255,.06)}
+.svc:focus-visible{outline:3px solid rgba(212,175,55,.6);outline-offset:2px}
+.svc:active{transform:scale(.99)}
+.svc[hidden]{display:none}
+.svc.entra{animation:svcIn .38s cubic-bezier(.2,.7,.2,1) both}
+@keyframes svcIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.svc.entra{animation:none}.svc,.svc:hover{transition:none;transform:none}}
+.svc-t{flex:1;min-width:0;display:grid;gap:7px}
+.svc-n{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.svc-n b{font-size:17px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.tm{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#E5E0D4;font-size:12.5px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.svc .hot{padding:3px 9px;border-radius:999px;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.5);color:#F0D58A;font-size:12px;font-weight:700;white-space:nowrap}
+.svc-d{color:var(--mut);font-size:13.5px;line-height:1.45}
+.svc-r{flex:none;display:flex;align-items:center;gap:8px}
+.pp{display:inline-flex;align-items:baseline;gap:3px;padding:6px 16px;border-radius:999px;background:linear-gradient(180deg,#FFFDF7 0%,#F7E7B4 50%,#DFB957 100%);color:#000;font-weight:900;font-size:18px;line-height:1.15;white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums;box-shadow:0 0 15px rgba(212,175,55,.25),inset 0 1px 0 rgba(255,255,255,.9)}
+.pp small{font-size:12.5px;font-weight:900}
+.go{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#0B0C10;border:1px solid rgba(212,175,55,.6);color:#F0D58A;transition:background .25s,color .25s}
+.go .ic{width:18px;height:18px}
+.svc:hover .go,.svc:focus-visible .go{background:linear-gradient(180deg,#F0D58A,#D4AF37);color:#16120A;border-color:transparent}
+.svc-vazio{padding:22px;border-radius:24px;border:1px dashed rgba(212,175,55,.35);color:var(--mut);text-align:center}
+.plan-ft{display:flex;align-items:center;gap:8px;margin-top:16px;color:var(--mut);font-size:13.5px}
+.plan-ft .ic{width:16px;height:16px;color:var(--gold)}
+@media(max-width:559px){
+  .svc{padding:16px 12px 16px 16px;gap:10px}
+  .svc-r{flex-direction:column;align-items:flex-end;gap:8px}
+  .pp{font-size:17px;padding:6px 14px}
+}
+</style>
+<section class="band scroll-mt-28" id="servicos">
+  <div class="wrap">
+    <div class="sec-hd"><h2>Serviços e preços</h2><p>Preço fechado, sem surpresa. Toque no serviço para agendar.</p></div>
+    <div class="sf" role="tablist" aria-label="Filtrar serviços">
+      <button type="button" role="tab" aria-selected="true" data-f="todos">Todos</button>
+      <button type="button" role="tab" aria-selected="false" data-f="combos">🔥 Combos</button>
+      <button type="button" role="tab" aria-selected="false" data-f="cortes">✂️ Cortes</button>
+      <button type="button" role="tab" aria-selected="false" data-f="barba">🪒 Barba</button>
+      <button type="button" role="tab" aria-selected="false" data-f="estetica">⚡ Acabamento &amp; Estética</button>
+    </div>
+    <div class="svc-grid" id="svcList" aria-live="polite"></div>
+    <p class="plan-ft"><svg class="ic"><use href="#i-lock"/></svg>Pagamento seguro na hora do agendamento: Pix ou cartão pela InfinitePay.</p>
+  </div>
+</section>
+
+<style>
+/* Assinatura Pulse Club VIP: card especial dourado */
+.clube{position:relative;padding:clamp(22px,4vw,36px);border-radius:28px;border:1px solid rgba(212,175,55,.55);background:radial-gradient(120% 140% at 100% 0%,rgba(212,175,55,.22),transparent 55%),linear-gradient(150deg,#221D10,#121318 70%);box-shadow:0 30px 70px -40px rgba(212,175,55,.6)}
+.clube-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:linear-gradient(180deg,#FFFDF7,#F7E7B4 50%,#DFB957);color:#000;font-size:13px;font-weight:800}
+.planos{display:grid;gap:14px;margin-top:20px}
+@media(min-width:820px){.planos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plano{position:relative;display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:24px;border:1px solid rgba(212,175,55,.35);background:linear-gradient(90deg,#181A20,#14161B 55%,#1C1914)}
+.plano.top{background:linear-gradient(160deg,#FFFDF7 0%,#F7E7B4 45%,#DFB957 100%);border-color:transparent;color:#111827;box-shadow:0 0 24px rgba(212,175,55,.3)}
+.plano h3{font-size:20px;font-weight:800;line-height:1.2}
+.plano-d{font-size:15px;color:var(--mut)}
+.plano.top .plano-d{color:#3B3423}
+.plano-p{display:flex;align-items:baseline;gap:4px;font-weight:900;font-size:44px;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.plano-p small{font-size:18px;font-weight:800}
+.plano-p span{font-size:16px;font-weight:600;color:var(--mut)}
+.plano.top .plano-p span{color:#4B4330}
+.plano ul{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:15px}
+.plano li::before{content:"✓ ";color:var(--gold);font-weight:800}
+.plano.top li::before{color:#7A5C0C}
+.plano-flag{position:absolute;top:-12px;right:18px;padding:5px 12px;border-radius:999px;background:#111827;color:#F0D58A;font-size:12px;font-weight:800;border:1px solid rgba(212,175,55,.6)}
+.plano .btns{display:grid;gap:8px;margin-top:auto}
+.plano.top .btn-gold{background:#111827;color:#FFFFFF}
+.plano.top .btn-ghost{background:rgba(255,255,255,.55);border-color:rgba(17,24,39,.25);color:#111827}
+dialog.mini{width:min(460px,94vw);padding:0;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink)}
+dialog.mini::backdrop{background:rgba(0,0,0,.66)}
+dialog.mini form{display:grid;gap:14px;padding:32px 20px 20px}
+dialog.mini h3{font-size:20px;font-weight:800}
+dialog.mini .btns{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+</style>
+<section class="band scroll-mt-28" id="clube" hidden>
+  <div class="wrap">
+    <div class="clube">
+      <span class="clube-tag">👑 Assinatura Pulse Club VIP</span>
+      <div class="sec-hd" style="margin-top:14px;margin-bottom:0"><h2>Cortes ilimitados</h2><p>Pague uma vez por mês e corte quantas vezes quiser. Sempre alinhado, sem pensar no preço.</p></div>
+      <div class="planos" id="planos"></div>
+      <p class="plan-ft">Vale 30 dias a partir do pagamento. Sem fidelidade: renove quando quiser. Os horários seguem a agenda livre da barbearia.</p>
+    </div>
+  </div>
+</section>
+<dialog class="mini" id="dClube" aria-labelledby="clTit">
+  <form id="fClube" novalidate>
+    <h3 id="clTit">Assinar</h3>
+    <p class="sub" id="clSub" style="margin-top:-6px"></p>
+    <div class="fl"><label for="clNome">Nome e sobrenome</label><input class="in" id="clNome" autocomplete="name" maxlength="80"></div>
+    <div class="fl"><label for="clWa">WhatsApp</label><input class="in" id="clWa" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(21) 99999-9999"></div>
+    <div class="fl"><label for="clEmail">E-mail <small>(vira o seu login no app)</small></label><input class="in" id="clEmail" type="email" inputmode="email" autocomplete="email"></div>
+    <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="clSite" tabindex="-1" autocomplete="off"></div>
+    <p class="err" id="clErro" hidden></p>
+    <div class="btns"><button class="btn btn-ghost" type="button" id="clFechar">Voltar</button><button class="btn btn-gold" type="submit" id="clIr">Ir para o pagamento</button></div>
+  </form>
+</dialog>
+
+<style>
+.ct{display:grid;gap:16px}
+.ct-card{padding:22px;border-radius:20px;background:var(--s1);border:1px solid var(--line)}
+.ct-card h3{font-size:15px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ct-card h3 .ic{width:18px;height:18px;color:var(--gold)}
+.ct-card p{font-size:18px}
+.ct-card .btn{margin-top:16px}
+.ct-final{display:flex;flex-direction:column;justify-content:space-between;gap:18px;background:linear-gradient(140deg,#2A2412,#15130E 70%);border-color:rgba(212,175,55,.35)}
+.ct-final strong{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(30px,4vw,40px);line-height:1.05}
+@media(min-width:760px){.ct{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ond{display:grid;gap:16px}
+.mapa{position:relative;min-height:280px;border-radius:24px;overflow:hidden;border:1px solid rgba(212,175,55,.35);background:#14161B;box-shadow:0 24px 50px -30px rgba(0,0,0,.9)}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) sepia(.18) contrast(.88) brightness(.92)}
+.mapa::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 60px rgba(11,12,16,.75);border-radius:inherit}
+.mapa-tag{position:absolute;left:14px;top:14px;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:linear-gradient(180deg,#FFFDF7,#F7E7B4 50%,#DFB957);color:#000;font-weight:800;font-size:14px;box-shadow:0 0 15px rgba(212,175,55,.35)}
+.mapa-tag .ic{width:16px;height:16px}
+.ond-info{display:grid;gap:16px;align-content:start}
+.ond-info h3{margin-bottom:4px}
+.ond-info p{font-size:17px;line-height:1.4}
+.aberto{justify-self:start;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-weight:800;font-size:14px;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.5);color:#BBF7D0}
+.aberto.fechado{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.5);color:#FECACA}
+.ct-bts{display:grid;gap:10px}
+.ct-bts .btn{margin-top:0;width:100%;min-height:52px;justify-content:center}
+.btn-wa{background:#1FAF55;color:#FFFFFF;border:0}
+.btn-wa:hover{background:#17964A}
+@media(min-width:860px){.ond{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.mapa{min-height:100%}}
+footer{padding:28px var(--gut) calc(32px + var(--fab) + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+.ft-r{display:inline-flex;align-items:center;gap:14px}
+.cad{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;color:rgba(169,164,155,.45);text-decoration:none}
+.cad:hover,.cad:focus-visible{color:var(--gold)}
+.cad .ic{width:15px;height:15px}
+</style>
+<style>
+/* Nossos barbeiros: a seção só aparece quando CONFIG.equipe tem alguém */
+.eq-list{display:grid;gap:14px}
+.eq{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;border-radius:22px;overflow:hidden;background:var(--s1);border:1px solid var(--line)}
+.eq-ft{position:relative;align-self:stretch;min-height:150px;background:radial-gradient(80% 70% at 70% 25%,#2A2412 0%,#15130E 60%,#0E0F13 100%)}
+.eq-ft img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05)}
+.eq-ini{position:absolute;inset:0;display:grid;place-items:center;font:400 46px/1 Anton,Impact,sans-serif;letter-spacing:.02em;color:var(--gold);text-shadow:0 10px 30px rgba(212,175,55,.25)}
+.eq-b{display:flex;flex-direction:column;gap:6px;padding:16px}
+.eq-b h3{font:400 26px/1.05 Anton,Impact,sans-serif;letter-spacing:.01em}
+.eq-b p{color:var(--mut);font-size:15px;line-height:1.4}
+.eq-tag{align-self:start;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.4);color:var(--gold2);font-size:12.5px;font-weight:700}
+.eq-tag .ic{width:14px;height:14px}
+.eq-b .btn{align-self:start;margin-top:6px;min-height:42px;padding:0 14px;gap:8px;font-size:14.5px}
+.eq-b .btn .ic{width:18px;height:18px}
+@media(min-width:760px){
+  .eq-list{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+  .eq{display:flex;flex-direction:column;align-items:stretch}
+  .eq-ft{aspect-ratio:4/5;min-height:0}
+  .eq-ft::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(to top,rgba(11,12,16,.85),transparent);pointer-events:none}
+  .eq-ini{font-size:110px}
+  .eq-b{gap:8px;padding:18px 20px 22px}
+  .eq-b h3{font-size:30px}
+  .eq-list[data-n="1"]{grid-template-columns:1fr}
+  .eq-list[data-n="1"] .eq{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:center;max-width:880px}
+  .eq-list[data-n="1"] .eq-b{padding:28px 36px}
+  .eq-list[data-n="1"] .eq-b h3{font-size:44px}
+}
+</style>
+<section class="band scroll-mt-28" id="equipe" aria-labelledby="eqTitulo" hidden>
+  <div class="wrap">
+    <div class="sec-hd"><h2 id="eqTitulo">Nossos barbeiros</h2><p>Quem cuida do seu visual, com hora marcada e um cliente por vez.</p></div>
+    <div class="eq-list" id="eqList"></div>
+  </div>
+</section>
+
+<style>
+.av-list{display:grid;gap:14px}
+.av{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:20px;background:var(--s1);border:1px solid var(--line)}
+.av-st{color:var(--gold);font-size:18px;letter-spacing:2px}
+.av q{font-size:17px;line-height:1.5;color:var(--ink);quotes:"“" "”"}
+.av small{margin-top:auto;color:var(--mut);font-size:13.5px}
+.av small b{color:var(--ink);font-weight:600}
+.av-nota{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.4);color:var(--gold2);font-weight:700}
+@media(min-width:760px){.av-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="band scroll-mt-28" id="avaliacoes" hidden>
+  <div class="wrap">
+    <div class="sec-hd"><h2 id="avTitulo">Avaliações dos clientes</h2><p><span class="av-nota" id="avNota"></span><br><span style="display:inline-block;margin-top:10px">Feitas no app por clientes da barbearia, depois do atendimento.</span></p></div>
+    <div class="av-list" id="avList"></div>
+  </div>
+</section>
+
+<section class="band scroll-mt-28" id="contato">
+  <div class="wrap">
+    <div class="sec-hd"><h2>Onde estamos</h2><p>Agostinho Porto, São João de Meriti. Fácil de chegar, com hora marcada.</p></div>
+    <div class="ond">
+      <div class="mapa">
+        <iframe title="Mapa: Pulse Barber Rio" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Avenida%20Doutor%20D%C3%A9lio%20Guaran%C3%A1%2C%20395%2C%20Casa%205%2C%20Agostinho%20Porto%2C%20S%C3%A3o%20Jo%C3%A3o%20de%20Meriti%2C%20RJ%2C%2025545-100&amp;z=16&amp;output=embed"></iframe>
+        <span class="mapa-tag"><svg class="ic"><use href="#i-pin"/></svg>Pulse Barber Rio</span>
+      </div>
+      <div class="ct-card ond-info">
+        <span class="aberto" id="ctStatus">🟢 Aberto agora</span>
+        <div><h3><svg class="ic"><use href="#i-pin"/></svg>Endereço</h3><p id="ctEnd">Avenida Doutor Délio Guaraná, 395, Casa 5, Agostinho Porto, São João de Meriti, RJ, 25545-100</p></div>
+        <div><h3><svg class="ic"><use href="#i-clock"/></svg>Horário</h3><p id="ctHoras">Ter a sáb · 10h às 20h</p></div>
+        <div><h3><svg class="ic"><use href="#i-chat"/></svg>WhatsApp</h3><p id="ctFone">(21) 98122-6584</p></div>
+        <div class="ct-bts">
+          <a class="btn btn-gold" id="ctMapa" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%20Doutor%20D%C3%A9lio%20Guaran%C3%A1%2C%20395%2C%20Casa%205%2C%20Agostinho%20Porto%2C%20S%C3%A3o%20Jo%C3%A3o%20de%20Meriti%2C%20RJ%2C%2025545-100" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Abrir no Google Maps</a>
+          <a class="btn btn-wa" id="ctWa" href="https://wa.me/5521981226584" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>Chamar no WhatsApp</a>
+          <button class="btn btn-ghost" type="button" data-book="">Agendar horário <svg class="ic"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© <span id="ano">2026</span> Pulse Barber Rio · Barba, cabelo e sobrancelha</span><span class="ft-r">São João de Meriti, RJ<a class="cad" href="/admin/" aria-label="Área restrita" title="Área restrita"><svg class="ic"><use href="#i-lock"/></svg></a></span></div></footer>
+
+<style>
+dialog.sheet{padding:0;border:0;margin:0;width:100%;max-width:100%;height:100%;max-height:100%;background:var(--bg);color:var(--ink)}
+dialog.sheet::backdrop{background:rgba(0,0,0,.66);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.sh{display:flex;flex-direction:column;height:100%}
+.sh-hd{flex:none;display:flex;align-items:flex-start;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 10px 12px 12px;border-bottom:1px solid var(--line)}
+/* 4 passos: 1. Seus dados -> 2. Horário -> 3. Conta & Prêmios -> 4. Pagamento */
+.steps{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;font-size:12px;color:var(--mut);padding-top:2px}
+.steps span{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;line-height:1.2;font-weight:500}
+.steps span + span::before{content:"";position:absolute;top:12px;right:calc(50% + 16px);left:calc(-50% + 16px);height:1px;background:rgba(255,255,255,.14)}
+.steps span.on::before,.steps span.done::before{background:var(--gold)}
+.steps b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.22);font-size:12px;font-weight:700;background:var(--bg)}
+.steps span.on{color:var(--ink);font-weight:700}
+.steps span.on b,.steps span.done b{background:var(--gold);border-color:var(--gold);color:#16120A}
+.steps span.on b{box-shadow:0 0 0 4px rgba(212,175,55,.18)}
+.sh-title{flex:1;font-weight:700;align-self:center}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;cursor:pointer;flex:none}
+/* pt-8 no corpo do modal: o título de cada passo nunca fica cortado */
+.sh-bd{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:32px 16px calc(32px + var(--fab))}
+.sh-ft{flex:none;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--s1);display:flex;align-items:center;gap:12px}
+@media(max-width:699px){
+  /* reserva o canto inferior direito para selos flutuantes: nada fica escondido atrás deles */
+  .sh-ft{flex-direction:column;align-items:stretch;gap:10px;padding-right:calc(16px + var(--fab))}
+  .sh-ft .btn{width:100%}
+}
+.sh-ft .sum{flex:1;font-size:14px;color:var(--mut);line-height:1.35}
+.sh-ft .sum b{display:block;color:var(--ink);font-size:15px}
+.pane h2{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:26px;letter-spacing:-.02em}
+.pane p.sub{margin-top:6px;color:var(--mut)}
+.f{display:grid;gap:16px;margin-top:22px}
+.fl label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.fl label small{font-weight:400;color:var(--mut)}
+.in{width:100%;height:50px;padding:0 14px;border-radius:12px;border:1px solid #D1D5DB;background:#FFFFFF;color:#111827;font:16px Inter,system-ui,sans-serif;-webkit-appearance:none;appearance:none}
+.in::placeholder{color:#6B7280}
+.in:focus{outline:3px solid rgba(212,175,55,.6);outline-offset:1px;border-color:var(--gold)}
+.in[aria-invalid=true]{border-color:#EF4444}
+.err{min-height:0;margin-top:6px;color:#FCA5A5;font-size:14px}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px;color:#D9D3C8;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--gold)}
+.hint{font-size:13px;color:var(--mut)}
+.blk{margin-top:26px}
+.blk > h3{font-size:16px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.link{border:0;background:none;color:var(--gold2);font-weight:600;font-size:14px;cursor:pointer;min-height:40px;padding:0}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--s1);cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--gold);flex:none}
+.opt:has(input:checked){border-color:var(--gold);background:rgba(212,175,55,.08)}
+.opt .n{flex:1;font-weight:600;font-size:15px;line-height:1.3}
+.opt .m{color:var(--mut);font-size:13px;white-space:nowrap;text-align:right}
+.opt .m b{display:block;color:var(--gold);font-size:14px}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:66px;min-height:78px;border-radius:14px;border:1px solid var(--line);background:var(--s1);display:grid;place-items:center;align-content:center;gap:2px;cursor:pointer;scroll-snap-align:start}
+.day small{font-size:12px;color:var(--mut)}
+.day b{font-size:22px;line-height:1}
+.day[aria-pressed=true]{border-color:var(--gold);background:rgba(212,175,55,.14)}
+.day:disabled{opacity:.38;cursor:not-allowed}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.time{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--s1);font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
+.time[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#16120A}
+.time:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.time.ocup{display:grid;place-items:center;align-content:center;gap:1px;line-height:1.1;border-style:dashed;border-color:rgba(212,175,55,.35);background:transparent;color:var(--mut)}
+.time.ocup small{font-size:10.5px;font-weight:700;color:var(--gold2)}
+.time.ocup.fila small{color:#86EFAC}
+.legenda{margin-top:10px;font-size:13px;color:var(--mut)}
+.espera{margin-top:12px;padding:14px;border-radius:16px;border:1px solid rgba(212,175,55,.45);background:rgba(212,175,55,.08)}
+.espera p{font-size:15px}
+.espera .hint{margin-top:4px;font-size:13px}
+.espera-bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ups{display:grid;gap:8px}
+.up{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;min-height:58px;padding:10px 12px 10px 16px;border-radius:16px;border:1px solid rgba(212,175,55,.3);background:linear-gradient(90deg,#181A20,#14161B 55%,#1C1914);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.up:hover{border-color:#D4AF37}
+.up .up-n{font-weight:700;font-size:15px}
+.up small{grid-column:1;color:var(--mut);font-size:12.5px}
+.up .up-p{grid-column:2;grid-row:1/3;padding:5px 12px;border-radius:999px;background:linear-gradient(180deg,#FFFDF7,#F7E7B4 50%,#DFB957);color:#000;font-weight:900;font-size:15px;white-space:nowrap}
+.up[aria-pressed=true]{border-color:#D4AF37;background:rgba(212,175,55,.14);box-shadow:inset 0 0 0 1px #D4AF37}
+.up[aria-pressed=true] .up-n::before{content:"✓ ";color:var(--gold2)}
+.up-total{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:15px}
+.up-total b{color:var(--gold2)}
+.empty{padding:16px;border-radius:14px;border:1px dashed rgba(255,255,255,.16);color:var(--mut);font-size:15px}
+.sh-ft .btn{flex:none}
+.sh-ft .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+@media(min-width:700px){dialog.sheet{margin:auto;width:min(600px,94vw);height:min(900px,92vh);border:1px solid var(--line);border-radius:22px}.sh-hd{padding-top:12px}.sh-bd{padding-bottom:32px}}
+/* Passo 3: Conta & Prêmios */
+.resumo-box{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--s1);border:1px solid var(--line);font-size:15px;line-height:1.45}
+.resumo-box b{display:block;font-size:16px}
+.resumo-box span{color:var(--mut)}
+.resumo-box strong{color:var(--gold);font-variant-numeric:tabular-nums}
+.vip{position:relative;display:flex;align-items:center;gap:14px;width:100%;margin-top:22px;padding:18px 18px 18px 20px;border:0;border-radius:18px;background:linear-gradient(180deg,var(--gold2),var(--gold) 58%,#B8921F);color:#16120A;text-align:left;cursor:pointer;box-shadow:0 18px 40px -16px rgba(212,175,55,.95);transition:transform .15s}
+.vip:active{transform:scale(.985)}
+.vip::after{content:"";position:absolute;inset:-4px;border-radius:22px;border:2px solid rgba(212,175,55,.7);animation:ring 1.8s ease-out infinite;pointer-events:none}
+.vip strong{flex:1;font-size:18px;font-weight:800;line-height:1.3}
+.vip .ic{width:26px;height:26px;flex:none}
+.vip-tag{position:absolute;top:-11px;left:16px;padding:3px 10px;border-radius:99px;background:#111827;color:var(--gold2);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(212,175,55,.6)}
+.alerta{margin-top:14px;padding:14px 16px;border-radius:14px;background:#FFF7D6;border:2px solid #D4AF37;color:#3B2F06;font-size:15px;line-height:1.5}
+.alerta b{color:#111827}
+.so{display:block;width:100%;margin-top:22px;min-height:48px;padding:10px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:transparent;color:var(--mut);font-size:15px;font-weight:500;cursor:pointer}
+.so:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+.ok-line{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--ok);font-size:14px;font-weight:600}
+.ok-line .ic{width:18px;height:18px}
+/* Passo 4: Pagamento */
+.pay{width:100%;border:0;cursor:pointer;text-align:left;font:inherit}
+.pay .ic{width:26px;height:26px}
+.pay-note{margin-top:10px;color:var(--mut);font-size:13px}
+.fallback{margin-top:14px;padding:14px;border-radius:14px;border:1px dashed rgba(212,175,55,.5);display:grid;gap:10px}
+.fallback p{font-size:14px;color:#EADFC0}
+.qr-off{display:grid;place-items:center;aspect-ratio:1;padding:10px;background:#F3F4F6;color:#4B5563;font-size:12px;line-height:1.35;text-align:center}
+.tk-b .copy{margin-top:8px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(212,175,55,.55);background:rgba(212,175,55,.1);color:var(--gold2);font-weight:600;font-size:13px;cursor:pointer}
+.tk-b .copy .ic{width:15px;height:15px}
+.tk-val{display:block;margin-top:6px;color:var(--gold);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+/* Meus tickets */
+.grp{margin:18px 0 2px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.grp.ativo{color:var(--gold2)}
+.tli.ativo{border-color:rgba(212,175,55,.55);background:linear-gradient(180deg,rgba(212,175,55,.09),var(--s1))}
+.tli .vtag{color:var(--gold2);font-weight:600}
+/* App (#/app) */
+.club{position:relative;margin-top:20px;padding:22px;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 100% 0%,#3A2F12,#17150F 55%,#0F0F0E);border:1px solid rgba(212,175,55,.55);box-shadow:0 0 50px -20px rgba(212,175,55,.45)}
+.club small{display:block;color:var(--mut);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.club .nm{margin-top:4px;font-size:22px;font-weight:700}
+.club .cd{margin-top:14px;font-family:Anton,Impact,sans-serif;font-size:38px;letter-spacing:.03em;color:var(--gold);line-height:1}
+.club .ic{position:absolute;right:18px;top:18px;width:34px;height:34px;color:var(--gold)}
+.club p{margin-top:12px;color:#DCD6CB;font-size:15px}
+.prem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.prem div{padding:12px 8px;border-radius:14px;background:var(--s1);border:1px solid var(--line);text-align:center;font-size:13px;font-weight:600}
+.prem .ic{display:block;margin:0 auto 6px;color:var(--gold)}
+</style>
+<style>
+.tk{position:relative;margin-top:18px;border-radius:24px;background:linear-gradient(180deg,#1B1D24,#111217);border:1px solid rgba(212,175,55,.45);box-shadow:0 30px 60px -30px rgba(0,0,0,.9),0 0 50px -20px rgba(212,175,55,.35);overflow:hidden}
+.tk-a{padding:20px 20px 18px}
+.tk-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tk-brand{display:flex;align-items:baseline;gap:6px}
+.tk-brand b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px}
+.tk-brand i{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;color:var(--gold);font-size:19px}
+.pill{padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid rgba(212,175,55,.6);color:var(--gold2)}
+.pill.ok{border-color:rgba(74,222,128,.6);color:var(--ok)}
+.pill.off{border-color:rgba(255,255,255,.25);color:var(--mut)}
+.tk-code{margin-top:14px}
+.tk-code small{display:block;color:var(--mut);font-size:13px}
+.tk-code strong{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(40px,11vw,54px);letter-spacing:.02em;color:var(--gold);line-height:1.05}
+.tk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin:16px 0 0}
+.tk-grid div{min-width:0}
+.tk-grid .w{grid-column:1/-1}
+.tk-grid dt{font-size:12px;color:var(--mut)}
+.tk-grid dd{margin:2px 0 0;font-weight:600;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+.tk-perf{position:relative;height:0;border-top:2px dashed rgba(212,175,55,.4);margin:0 22px}
+.tk-perf::before,.tk-perf::after{content:"";position:absolute;top:-15px;width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid rgba(212,175,55,.45)}
+.tk-perf::before{left:-37px}
+.tk-perf::after{right:-37px}
+.tk-b{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;padding:18px 20px 20px}
+.qr{border-radius:12px;overflow:hidden;background:#fff;line-height:0}
+.qr svg{width:100%;height:auto}
+.tk-b p{font-size:14px;color:var(--mut)}
+.tk-b p b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.warn{margin-top:18px;padding:12px 14px;border-radius:14px;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.3);color:#EADFC0;font-size:14px}
+.wa{position:relative;display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px 18px;min-height:68px;border-radius:18px;background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#B8921F);color:#16120A;text-decoration:none;font-weight:700;font-size:17px;box-shadow:0 14px 36px -14px rgba(212,175,55,.9)}
+.wa .ic{width:28px;height:28px}
+.wa small{display:block;font-weight:500;font-size:13px;opacity:.8}
+.wa::after{content:"";position:absolute;inset:-4px;border-radius:22px;border:2px solid rgba(212,175,55,.7);animation:ring 1.8s ease-out infinite;pointer-events:none}
+.wa.done::after{display:none}
+@keyframes ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.06)}}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.act{display:flex;align-items:center;gap:10px;min-height:54px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--s1);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;text-align:left;line-height:1.25}
+.act .ic{color:var(--gold)}
+.act:hover{border-color:rgba(212,175,55,.45)}
+.mail-st{margin-top:12px;font-size:14px;color:var(--mut)}
+.mail-st.ok{color:var(--ok)}
+.more{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px}
+.more a,.more button{min-height:44px;display:inline-flex;align-items:center;color:var(--gold2);font-weight:600;font-size:14px;background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+.tl-list{display:grid;gap:10px;margin-top:18px}
+.tli{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--s1);text-align:left;cursor:pointer;width:100%}
+.tli b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:20px;color:var(--gold);letter-spacing:.02em}
+.tli span{color:var(--mut);font-size:14px}
+.tli .pill{grid-column:2;grid-row:1/3;align-self:center}
+.who{margin-top:18px;padding:16px;border-radius:16px;background:var(--s1);border:1px solid var(--line);font-size:15px}
+.who b{display:block;font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.share-txt{margin-top:16px;padding:14px;border-radius:14px;background:#FFFFFF;color:#111827;font:14px/1.5 Inter,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto}
+.img-view{margin-top:16px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:calc(20px + var(--fab) + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:100;max-width:min(92vw,460px);padding:12px 18px;border-radius:14px;background:#F3EFE6;color:#111827;font-size:15px;font-weight:500;box-shadow:0 18px 40px -16px rgba(0,0,0,.8);transition:all .25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<style>
+/* Barra "Agendar" fixa no celular: aparece quando o botão do topo sai da tela (a altura é a --fab já reservada no rodapé) */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:35;display:flex;align-items:center;gap:12px;min-height:calc(var(--fab) + env(safe-area-inset-bottom,0px));padding:8px var(--gut) calc(8px + env(safe-area-inset-bottom,0px));background:rgba(11,12,16,.9);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+.dock.on{transform:none;visibility:visible;transition:transform .25s ease}
+.dock-st{flex:1;display:flex;flex-direction:column;line-height:1.3;font-size:13.5px;color:var(--mut)}
+.dock-st b{display:flex;align-items:center;gap:7px;color:var(--ink);font-size:15px;font-weight:600}
+.dock-st b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(74,222,128,.15)}
+.dock.fechado .dock-st b::before{background:#EF4444;box-shadow:0 0 0 4px rgba(239,68,68,.15)}
+.dock .btn{min-height:46px;padding:0 20px;font-size:15.5px}
+@media(min-width:900px){.dock{display:none}}
+</style>
+<div class="dock" id="dock" role="region" aria-label="Agendar horário">
+  <div class="dock-st"><b id="dockSt">Aberto agora</b><span id="dockSub"></span></div>
+  <button class="btn btn-gold" type="button" data-book="">Agendar <svg class="ic"><use href="#i-arrow"/></svg></button>
+</div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="shTitle">
+  <div class="sh">
+    <div class="sh-hd">
+      <div class="steps" id="steps" aria-hidden="true"><span data-s="1"><b>1</b>Seus dados</span><span data-s="2"><b>2</b>Horário</span><span data-s="3"><b>3</b>Conta &amp; Prêmios</span><span data-s="4"><b>4</b>Pagamento</span></div>
+      <div class="sh-title" id="shTitle" hidden>Meus tickets</div>
+      <button class="x" type="button" id="fechar" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="sh-bd" id="shBody">
+
+      <section class="pane" data-pane="dados" hidden>
+        <h2>Crie seu perfil</h2>
+        <p class="sub">Leva 10 segundos. Seu e-mail vira o login do app da barbearia.</p>
+        <form class="f" id="fDados" novalidate>
+          <div class="fl"><label for="inNome">Nome completo</label><input class="in" id="inNome" name="nome" autocomplete="name" placeholder="Ex.: João da Silva" maxlength="80" required><p class="err" id="eNome"></p></div>
+          <div class="fl"><label for="inWa">WhatsApp</label><input class="in" id="inWa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(21) 99999-9999" maxlength="16" required><p class="err" id="eWa"></p></div>
+          <div class="fl"><label for="inEmail">E-mail <small>(vira o seu login no app)</small></label><input class="in" id="inEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com" maxlength="120" required><p class="err" id="eEmail"></p></div>
+          <label class="chk"><input type="checkbox" id="chkLembrar" checked> Lembrar meus dados neste aparelho</label>
+          <button class="btn btn-gold" type="submit">Continuar <svg class="ic"><use href="#i-arrow"/></svg></button>
+          <p class="hint">Usamos seus dados só para o seu agendamento e o seu acesso ao app.</p>
+        </form>
+      </section>
+
+      <section class="pane" data-pane="horario" hidden>
+        <h2>Serviço, dia e horário</h2>
+        <p class="sub" id="ola">Olá!</p>
+        <div class="blk"><h3><span>Serviço</span><button class="link" type="button" id="trocarSvc" hidden>Trocar</button></h3><div class="opts" id="svcOpts" role="radiogroup" aria-label="Serviço"></div></div>
+        <div class="blk" id="barbBlk" hidden><h3>Barbeiro</h3><div class="opts" id="barbOpts" role="radiogroup" aria-label="Barbeiro"></div></div>
+        <div class="blk"><h3>Dia</h3><div class="days" id="days"></div></div>
+        <div class="blk"><h3>Horário <small class="hint" id="durTxt"></small></h3><div id="times"></div>
+          <div class="espera" id="esperaBox" hidden><p>🔔 <b>Avise-me se vagar</b> · <span id="esperaTxt"></span></p><p class="hint">Entra na fila de espera VIP. Se vagar, o barbeiro te chama no WhatsApp.</p><div class="espera-bts"><button class="btn btn-gold btn-sm" type="button" id="esperaOk">Entrar na fila de espera</button><button class="btn btn-ghost btn-sm" type="button" id="esperaNao">Agora não</button></div></div>
+        </div>
+        <div class="blk up-blk" id="upBlk" hidden><h3>🔥 Turbine seu visual com 1 toque:</h3><div class="ups" id="upOpts"></div></div>
+        <div class="blk up-blk" id="prodBlk" hidden><h3>🛍 Leve para casa <small class="hint">reserva agora, paga na barbearia</small></h3><div class="ups" id="prodOpts"></div></div>
+        <p class="up-total" id="upTotal" hidden></p>
+      </section>
+
+      <section class="pane" data-pane="conta" hidden>
+        <h2>Conta &amp; Prêmios</h2>
+        <p class="sub">Último passo antes do pagamento. Escolha como quer seguir:</p>
+        <div class="resumo-box" id="contaResumo"></div>
+        <button class="vip" type="button" id="bVip"><span class="vip-tag">Recomendado</span><strong>Reservar meu horário e criar a minha conta no aplicativo da barbearia</strong><svg class="ic"><use href="#i-arrow"/></svg></button>
+        <div class="alerta" role="note">⚠️ <b>ALERTA:</b> Ao criar sua conta no aplicativo da barbearia, você concorre a <b>PRÊMIOS TODO MÊS</b> (cortes grátis, produtos e combos)! Para participar dos sorteios mensais, é obrigatório ter o aplicativo.</div>
+        <p class="ok-line" id="vipJa" hidden><svg class="ic"><use href="#i-crown"/></svg><span>Sua conta no app já está ativa. Escolha a opção acima para manter sua participação.</span></p>
+        <button class="so" type="button" id="bSo">Ou somente marcar o horário</button>
+        <div class="more"><button type="button" data-go="horario">Voltar e trocar o horário</button></div>
+      </section>
+
+      <section class="pane" data-pane="ticket" hidden>
+        <h2 id="tkTitulo">Pagamento</h2>
+        <p class="sub" id="tkSub">Pague agora com Pix ou cartão e garanta seu horário.</p>
+        <p class="ok-line" id="tkVipOk" hidden><svg class="ic"><use href="#i-crown"/></svg><span>Conta criada no app. Você já concorre aos prêmios deste mês.</span></p>
+        <div class="tk" id="tk">
+          <div class="tk-a">
+            <div class="tk-row"><div class="tk-brand"><b>PULSE</b><i>Barber Rio</i></div><span class="pill" id="tkSt">Aguardando pagamento</span></div>
+            <div class="tk-code"><small>Código do ticket</small><strong id="tkCode">#PB-00000</strong></div>
+            <dl class="tk-grid">
+              <div><dt>Cliente</dt><dd id="tkNome"></dd></div>
+              <div><dt>WhatsApp</dt><dd id="tkWa"></dd></div>
+              <div class="w"><dt>Serviço</dt><dd id="tkSvc"></dd></div>
+              <div><dt>Data</dt><dd id="tkDia"></dd></div>
+              <div><dt>Hora</dt><dd id="tkHora"></dd></div>
+              <div><dt>Conta no app</dt><dd id="tkApp"></dd></div>
+              <div><dt>Valor</dt><dd id="tkValor"></dd></div>
+            </dl>
+          </div>
+          <div class="tk-perf"></div>
+          <div class="tk-b"><div class="qr" id="tkQr"></div><p><b id="qrTitulo">QR Code de pagamento</b><span id="qrTexto"></span><span class="tk-val" id="qrValor"></span><button class="copy" type="button" id="bCopiar" hidden><svg class="ic"><use href="#i-copy"/></svg><span id="bCopiarTxt">Copiar código</span></button></p></div>
+        </div>
+        <button class="wa pay" type="button" id="bPagar"><svg class="ic"><use href="#i-lock"/></svg><span>Ir para Pagamento Seguro (InfinitePay) →<small id="payNota">Pix ou cartão. Os dados do agendamento vão para o WhatsApp do barbeiro.</small></span></button>
+        <div class="fallback" id="payFallback" hidden>
+          <p>Seu navegador bloqueou uma das janelas. Toque nos dois botões, nesta ordem:</p>
+          <a class="btn btn-gold" id="fbWa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>1. Enviar dados ao barbeiro</a>
+          <a class="btn btn-ghost" id="fbPay" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-lock"/></svg>2. Pagar na InfinitePay</a>
+        </div>
+        <p class="warn" id="tkWarn"></p>
+        <div class="acts">
+          <button class="act" type="button" id="bBaixar"><svg class="ic"><use href="#i-download"/></svg>Baixar ticket</button>
+          <a class="act" id="aGcal" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal-plus"/></svg>Google Agenda</a>
+          <button class="act" type="button" id="bIcs"><svg class="ic"><use href="#i-cal-plus"/></svg>Agenda do iPhone (.ics)</button>
+          <button class="act" type="button" id="bShare"><svg class="ic"><use href="#i-share"/></svg>Compartilhar</button>
+        </div>
+        <p class="mail-st" id="mailSt" hidden></p>
+        <div class="more"><a id="aRecibo" href="#" target="_blank" rel="noopener" hidden>Enviar comprovante ao barbeiro</a><a id="aBarbearia" href="#" target="_blank" rel="noopener">Reenviar dados ao barbeiro</a><a id="aMeuWa" href="#" target="_blank" rel="noopener">Mandar para o meu WhatsApp</a><button type="button" data-go="lista">Meus tickets</button><a id="aCancelar" href="#" target="_blank" rel="noopener">Cancelar este horário</a></div>
+      </section>
+
+      <section class="pane" data-pane="lista" hidden>
+        <h2 id="listaOla">Meus tickets</h2>
+        <div class="who" id="who"></div>
+        <div class="tl-list" id="tlList"></div>
+        <div class="btns"><button class="btn btn-gold" type="button" data-book="">Novo agendamento</button><a class="btn btn-ghost" href="/app/"><svg class="ic"><use href="#i-crown"/></svg>Entrar no app</a><button class="btn btn-ghost" type="button" data-go="dados">Editar meus dados</button></div>
+        <div class="more"><button type="button" id="bSair">Sair deste aparelho</button></div>
+      </section>
+
+      <section class="pane" data-pane="app" hidden>
+        <h2>App Pulse Barber</h2>
+        <div id="appBody"></div>
+      </section>
+
+      <section class="pane" data-pane="share" hidden>
+        <h2>Compartilhar ticket</h2>
+        <p class="sub">Escolha por onde enviar. O texto abaixo vai pronto.</p>
+        <div class="acts" style="margin-top:18px">
+          <a class="act" id="shWa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>WhatsApp</a>
+          <a class="act" id="shMail" href="#"><svg class="ic"><use href="#i-mail"/></svg>E-mail</a>
+          <a class="act" id="shSms" href="#"><svg class="ic"><use href="#i-sms"/></svg>SMS</a>
+          <button class="act" type="button" id="shCopy"><svg class="ic"><use href="#i-copy"/></svg>Copiar texto</button>
+        </div>
+        <div class="share-txt" id="shTxt"></div>
+        <div class="btns"><button class="btn btn-ghost" type="button" data-go="ticket">Voltar ao ticket</button></div>
+      </section>
+
+      <section class="pane" data-pane="imagem" hidden>
+        <h2>Imagem do ticket</h2>
+        <p class="sub">Toque e segure na imagem para salvar na galeria.</p>
+        <div class="img-view"><img id="imgTicket" alt="Imagem do ticket com QR Code"></div>
+        <div class="btns"><button class="btn btn-ghost" type="button" data-go="ticket">Voltar ao ticket</button></div>
+      </section>
+    </div>
+    <div class="sh-ft" id="shFt" hidden>
+      <div class="sum" id="resumo">Escolha serviço, dia e horário</div>
+      <button class="btn btn-gold" type="button" id="bGerar" disabled>Continuar <svg class="ic"><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* QR Code local (modo byte, correção M, versões 1–40). Sem dependências e sem API externa. */
+function makeQR(text) {
+  const ECC = [-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28];
+  const BLK = [-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49];
+  const bytes = Array.from(new TextEncoder().encode(text));
+  const rawMods = v => { let r = (16 * v + 128) * v + 64; if (v >= 2) { const n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; } return r; };
+  const dataCw = v => Math.floor(rawMods(v) / 8) - ECC[v] * BLK[v];
+  let ver = 1;
+  for (;; ver++) {
+    if (ver > 40) throw new Error("Texto longo demais para o QR");
+    if (4 + (ver <= 9 ? 8 : 16) + bytes.length * 8 <= dataCw(ver) * 8) break;
+  }
+  const bits = [];
+  const put = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+  put(4, 4); put(bytes.length, ver <= 9 ? 8 : 16); bytes.forEach(b => put(b, 8));
+  const cap = dataCw(ver) * 8;
+  put(0, Math.min(4, cap - bits.length));
+  put(0, (8 - bits.length % 8) % 8);
+  for (let pad = 0xEC; bits.length < cap; pad ^= 0xEC ^ 0x11) put(pad, 8);
+  const data = [];
+  for (let i = 0; i < bits.length; i += 8) { let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; data.push(b); }
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z; };
+  const divisor = deg => { const r = new Array(deg).fill(0); r[deg - 1] = 1; let root = 1; for (let i = 0; i < deg; i++) { for (let j = 0; j < r.length; j++) { r[j] = mul(r[j], root); if (j + 1 < r.length) r[j] ^= r[j + 1]; } root = mul(root, 2); } return r; };
+  const remainder = (d, dv) => { const r = dv.map(() => 0); for (const b of d) { const f = b ^ r.shift(); r.push(0); dv.forEach((c, i) => { r[i] ^= mul(c, f); }); } return r; };
+  const nb = BLK[ver], el = ECC[ver], raw = Math.floor(rawMods(ver) / 8);
+  const nShort = nb - raw % nb, shortLen = Math.floor(raw / nb), dv = divisor(el), blocks = [];
+  for (let i = 0, k = 0; i < nb; i++) {
+    const dat = data.slice(k, k + shortLen - el + (i < nShort ? 0 : 1)); k += dat.length;
+    const ecc = remainder(dat, dv);
+    if (i < nShort) dat.push(0);
+    blocks.push(dat.concat(ecc));
+  }
+  const cw = [];
+  for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b, j) => { if (i !== shortLen - el || j >= nShort) cw.push(b[i]); });
+  const size = ver * 4 + 17;
+  const M = Array.from({ length: size }, () => new Array(size).fill(false));
+  const F = Array.from({ length: size }, () => new Array(size).fill(false));
+  const set = (x, y, d) => { M[y][x] = d; F[y][x] = true; };
+  for (let i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  const finder = (cx, cy) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const d = Math.max(Math.abs(dx), Math.abs(dy)), x = cx + dx, y = cy + dy; if (x >= 0 && x < size && y >= 0 && y < size) set(x, y, d !== 2 && d !== 4); } };
+  finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+  if (ver > 1) {
+    const n = Math.floor(ver / 7) + 2, step = Math.floor((ver * 8 + n * 3 + 5) / (n * 4 - 4)) * 2, pos = [6];
+    for (let p = size - 7; pos.length < n; p -= step) pos.splice(1, 0, p);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      if ((i === 0 && j === 0) || (i === 0 && j === n - 1) || (i === n - 1 && j === 0)) continue;
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(pos[i] + dx, pos[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+    }
+  }
+  const format = mask => {
+    const d = mask; // nível M = 00
+    let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+    const b = ((d << 10) | r) ^ 0x5412, g = i => ((b >>> i) & 1) === 1;
+    for (let i = 0; i <= 5; i++) set(8, i, g(i));
+    set(8, 7, g(6)); set(8, 8, g(7)); set(7, 8, g(8));
+    for (let i = 9; i < 15; i++) set(14 - i, 8, g(i));
+    for (let i = 0; i < 8; i++) set(size - 1 - i, 8, g(i));
+    for (let i = 8; i < 15; i++) set(8, size - 15 + i, g(i));
+    set(8, size - 8, true);
+  };
+  format(0);
+  if (ver >= 7) {
+    let r = ver; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+    const b = (ver << 12) | r;
+    for (let i = 0; i < 18; i++) { const c = ((b >>> i) & 1) === 1, a = size - 11 + i % 3, q = Math.floor(i / 3); set(a, q, c); set(q, a, c); }
+  }
+  let idx = 0;
+  for (let right = size - 1; right >= 1; right -= 2) {
+    if (right === 6) right = 5;
+    for (let v = 0; v < size; v++) for (let j = 0; j < 2; j++) {
+      const x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - v : v;
+      if (!F[y][x] && idx < cw.length * 8) { M[y][x] = ((cw[idx >>> 3] >>> (7 - (idx & 7))) & 1) === 1; idx++; }
+    }
+  }
+  const masks = [
+    (x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x) => x % 3 === 0, (x, y) => (x + y) % 3 === 0,
+    (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, (x, y) => (x * y) % 2 + (x * y) % 3 === 0,
+    (x, y) => ((x * y) % 2 + (x * y) % 3) % 2 === 0, (x, y) => (((x + y) % 2) + (x * y) % 3) % 2 === 0
+  ];
+  const apply = m => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!F[y][x] && masks[m](x, y)) M[y][x] = !M[y][x]; };
+  const penalty = () => {
+    let p = 0, dark = 0;
+    for (let a = 0; a < size; a++) {
+      let rx = 1, ry = 1;
+      for (let b = 1; b < size; b++) {
+        if (M[a][b] === M[a][b - 1]) { rx++; p += rx === 5 ? 3 : rx > 5 ? 1 : 0; } else rx = 1;
+        if (M[b][a] === M[b - 1][a]) { ry++; p += ry === 5 ? 3 : ry > 5 ? 1 : 0; } else ry = 1;
+      }
+    }
+    for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++) { const c = M[y][x]; if (c === M[y][x + 1] && c === M[y + 1][x] && c === M[y + 1][x + 1]) p += 3; }
+    M.forEach(row => row.forEach(c => { if (c) dark++; }));
+    const total = size * size;
+    return p + Math.max(0, Math.ceil(Math.abs(dark * 20 - total * 10) / total) - 1) * 10;
+  };
+  let best = 0, bestP = Infinity;
+  for (let m = 0; m < 8; m++) { apply(m); format(m); const p = penalty(); if (p < bestP) { bestP = p; best = m; } apply(m); }
+  apply(best); format(best);
+  return M;
+}
+
+</script>
+<script>
+{
+/* ============ CONFIGURAÇÃO: edite só este bloco ============ */
+/* ---------- PAGAMENTO ---------- */
+// Link de pagamento da InfinitePay. No app InfinitePay: Link de pagamento > criar/copiar link. Cole aqui:
+const INFINITEPAY_PAYMENT_LINK = "COLE_AQUI_SEU_LINK_INFINITEPAY";
+// Opcional: sua InfiniteTag (nome de usuário no app InfinitePay, sem o $). Com ela o site tenta gerar,
+// para cada ticket, um link com o valor exato do serviço; se não conseguir, usa o link acima.
+const INFINITEPAY_HANDLE = "pablo-senra-de-401";
+// Opcional: chave Pix (CPF/CNPJ só números, e-mail, telefone com +55 ou chave aleatória).
+// Com ela o QR do ticket vira um Pix "copia e cola" com o valor do serviço já preenchido.
+const PIX = { chave: "35ba7594-ce0e-466c-a074-d78ae6aa3e2f", nome: "PULSE BARBER RIO", cidade: "SAO JOAO MERITI" };
+
+// Banco e API da barbearia (Supabase). Os horários e os pagamentos passam por aqui.
+const API = "https://thofnolvcgugosrqkqyc.supabase.co/functions/v1/api";
+async function apiFetch(path, { method = "GET", body } = {}) {
+  let r;
+  try { r = await fetch(API + path, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined }); }
+  catch (e) { throw Object.assign(new Error("Sem conexão. Confira a internet e tente de novo."), { rede: true }); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(j.mensagem || "Não deu certo agora. Tente de novo."), { codigo: j.erro, status: r.status });
+  return j;
+}
+
+const CONFIG = {
+  nome: "Pulse Barber Rio",
+  whatsapp: "5521981226584",               // WhatsApp do barbeiro (recebe os agendamentos): 55 + DDD + número, só dígitos
+  whatsappLabel: "(21) 98122-6584",
+  endereco: "Avenida Doutor Délio Guaraná, 395, Casa 5, Agostinho Porto, São João de Meriti - RJ, 25545-100",
+  utcOffsetMin: -180,                      // Brasília (sem horário de verão)
+  fuso: "America/Sao_Paulo",
+  // Expediente por dia da semana (0 = domingo ... 6 = sábado). Dia sem linha = fechado.
+  // CONFIRA: o perfil do WhatsApp mostra 10:00–20:00; os dias (ter a sáb) vieram do app no Lovable.
+  expediente: { 2: ["10:00", "20:00"], 3: ["10:00", "20:00"], 4: ["10:00", "20:00"], 5: ["10:00", "20:00"], 6: ["10:00", "20:00"] },
+  passoMin: 30,                            // intervalo entre horários
+  antecedenciaMin: 0,                      // hoje: libera sempre o próximo horário de 30 min (o servidor confere)
+  diasAFrente: 21,
+  barbeiros: ["Barbeiro da casa"],         // troque pelo nome real; com 2+ nomes aparece a escolha
+  // Seção "Nossos barbeiros" (só exibição; a agenda continua usando "barbeiros" acima). Vazio = seção escondida.
+  // Use o mesmo nome de "barbeiros" para o botão do cartão já escolher esse barbeiro na agenda.
+  // foto: arquivo em /assets/fotos/ (ex.: "/assets/fotos/barbeiro-1.jpg"). Sem foto, ou se o arquivo faltar, aparecem as iniciais.
+  // ex.: { nome: "João Silva", foto: "/assets/fotos/barbeiro-1.jpg", especialidade: "Degradê e barba na navalha", desde: 2018 }
+  equipe: [],
+  // E-mail automático (opcional). Crie conta grátis em emailjs.com e cole aqui. Vazio = desligado.
+  emailjs: { publicKey: "", serviceId: "", templateId: "" }
+};
+// Preços em centavos (2000 = R$ 20). A ordem aqui é a ordem da planilha no site.
+const SERVICOS = [
+  { id: "corte-simples", nome: "Corte simples", desc: "Máquina e pente, sem degradê.", min: 20, preco: 2000 },
+  { id: "corte-normal", nome: "Corte normal", desc: "Tesoura, máquina, navalha e finalização.", min: 35, preco: 4000, top: true },
+  { id: "corte-infantil", nome: "Corte infantil", desc: "Corte para os pequenos, com calma e acabamento caprichado.", min: 30, preco: 4500 },
+  { id: "corte-nevou", nome: "Corte “Nevou”", desc: "Corte com platinado: descoloração até o branco, o visual nevou.", min: 120, preco: 10000 },
+  { id: "barba-completa", nome: "Barboterapia", desc: "Barba na tesoura e navalha, toalha quente e hidratação.", min: 30, preco: 3000 },
+  { id: "combo-pulse", nome: "Combo Corte + Barba", desc: "Corte normal + barboterapia.", min: 60, preco: 7000, top: true },
+  { id: "acabamento-pezinho", nome: "Pezinho", desc: "Acabamento dos contornos na máquina e navalha.", min: 10, preco: 1500 },
+  { id: "sobrancelha", nome: "Sobrancelha", desc: "Design e alinhamento na navalha.", min: 10, preco: 1000 },
+  { id: "micro-sobrancelha", nome: "Micropigmentação de sobrancelha", desc: "Preenchimento fio a fio para sobrancelhas definidas e naturais.", min: 90, preco: 25000 },
+  { id: "pigmentacao-camuflagem", nome: "Pigmentação", desc: "Disfarça falhas na barba ou no cabelo.", min: 20, preco: 2500 },
+  { id: "alisamento", nome: "Alisamento capilar", desc: "Fios alinhados e disciplinados, com acabamento liso e natural.", min: 40, preco: 3000 },
+  { id: "hidratacao-selagem", nome: "Hidratação", desc: "Tratamento profundo para os fios.", min: 30, preco: 4500 }
+];
+// Fotos de demonstração (Burst/Shopify, uso livre). Troque "img" pelas fotos reais da barbearia.
+const burst = slug => `https://burst.shopifycdn.com/photos/${slug}.jpg?width=1100&format=pjpg&exif=0&iptc=0`;
+const GALERIA = [
+  { cat: "fade", badge: "Fade & Corte", titulo: "Mid Fade + Textura", svc: "corte-normal", art: "i-scissors", img: burst("close-up-of-barber-giving-a-fade"), alt: "Barbeiro fazendo um fade na máquina" },
+  { cat: "barba", badge: "Barba Terapia", titulo: "Barboterapia na navalha", svc: "barba-completa", art: "i-razor", img: burst("man-getting-his-beard-trimmed-by-barber"), alt: "Cliente fazendo a barba com o barbeiro" },
+  { cat: "fade", badge: "Fade & Corte", titulo: "Acabamento clean", svc: "acabamento-pezinho", art: "i-comb", img: burst("barber-inspects-his-work-of-a-clean-haircut"), alt: "Nuca com acabamento limpo depois do corte" },
+  { cat: "espaco", badge: "O Espaço", titulo: "Uma cadeira, hora marcada", svc: "", art: "i-pole", img: burst("barber-hair-trimmers-hang-up-on-hooks"), alt: "Máquinas de corte penduradas na bancada" }
+];
+/* ============================================================ */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const brl = c => c == null ? "A combinar" : (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }).replace(/\u00a0/g, " ");
+const brlCurto = c => c == null ? "A combinar" : c % 100 ? brl(c) : "R$ " + (c / 100).toLocaleString("pt-BR");
+
+/* ---------- pagamento: InfinitePay e Pix ---------- */
+function pagamentoConfigurado() { return /^https:\/\/\S+\.\S+/.test(INFINITEPAY_PAYMENT_LINK); }
+function temLinkPagamento(t) { return !!(t && t.payUrl) || pagamentoConfigurado(); }
+function linkPagamento(t) { return (t && t.payUrl) || INFINITEPAY_PAYMENT_LINK; }
+const semAcento = (s, max) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/[^A-Z0-9 ]/g, "").trim().slice(0, max);
+function crc16(s) {
+  let c = 0xFFFF;
+  for (const b of new TextEncoder().encode(s)) { c ^= b << 8; for (let i = 0; i < 8; i++) c = c & 0x8000 ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF; }
+  return c.toString(16).toUpperCase().padStart(4, "0");
+}
+// Pix "copia e cola" (BR Code estático, padrão do Banco Central) com valor e identificador do ticket
+function pixPayload(t) {
+  const f = (id, v) => id + String(v.length).padStart(2, "0") + v;
+  const conta = f("00", "br.gov.bcb.pix") + f("01", PIX.chave.trim());
+  const txid = (t.code || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 25) || "***";
+  const p = f("00", "01") + f("26", conta) + f("52", "0000") + f("53", "986") + (t.preco ? f("54", (t.preco / 100).toFixed(2)) : "") +
+    f("58", "BR") + f("59", semAcento(PIX.nome, 25) || "PULSE BARBER RIO") + f("60", semAcento(PIX.cidade, 15) || "RIO DE JANEIRO") + f("62", f("05", txid)) + "6304";
+  return p + crc16(p);
+}
+function conteudoPagamento(t) {
+  if (t && t.server && t.payUrl) return t.payUrl;
+  if (PIX.chave.trim()) return pixPayload(t);
+  return temLinkPagamento(t) ? linkPagamento(t) : "";
+}
+// Copia na hora do toque (antes de abrir o WhatsApp, que tira o foco da página)
+function copiarAgora(txt) {
+  let ok = false;
+  try { const ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length); ok = document.execCommand("copy"); ta.remove(); } catch (e) {}
+  if (!ok && navigator.clipboard) { try { navigator.clipboard.writeText(txt).catch(() => {}); ok = true; } catch (e) {} }
+  return ok;
+}
+function urlRetorno() { return /^https?:$/.test(location.protocol) && !FRAMED ? location.origin + location.pathname : ""; }
+// Opcional (INFINITEPAY_HANDLE): cria um link com o valor exato do serviço. Se falhar, fica o link fixo.
+async function criarLinkExato(t) {
+  if (!INFINITEPAY_HANDLE || !t || t.payUrl || t.preco == null || t.status === "cancelado") return;
+  try {
+    const body = { handle: INFINITEPAY_HANDLE.replace(/^\$/, ""), order_nsu: t.code, items: [{ quantity: 1, price: t.preco, description: `${t.servico} · ticket ${t.code}` }] };
+    const volta = urlRetorno(); if (volta) body.redirect_url = volta;
+    const r = await fetch("https://api.checkout.infinitepay.io/links", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const j = await r.json();
+    if (j && /^https:\/\//.test(j.url)) { t.payUrl = j.url; salvarTickets(); if (S.atual === t.code && S.pane === "ticket") renderTicket(); }
+  } catch (e) { console.warn("[InfinitePay] usando o link fixo:", e); }
+}
+const svcById = id => SERVICOS.find(s => s.id === id);
+const durTxt = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, "0") : ""}`;
+const pad = n => String(n).padStart(2, "0");
+const toMin = h => { const [a, b] = h.split(":").map(Number); return a * 60 + b; };
+const fromMin = m => pad(Math.floor(m / 60)) + ":" + pad(m % 60);
+const dayDate = d => { const [y, m, dd] = d.split("-").map(Number); return new Date(Date.UTC(y, m - 1, dd, 12)); };
+const addDays = (d, n) => { const x = dayDate(d); x.setUTCDate(x.getUTCDate() + n); return `${x.getUTCFullYear()}-${pad(x.getUTCMonth() + 1)}-${pad(x.getUTCDate())}`; };
+const fmtDay = (d, o) => new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", ...o }).format(dayDate(d));
+const diaLongo = d => fmtDay(d, { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" });
+const nowZone = () => {
+  const p = {}; new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.fuso, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+  return { day: `${p.year}-${p.month}-${p.day}`, min: Number(p.hour) % 24 * 60 + Number(p.minute) };
+};
+const toUTC = (d, h) => { const [y, m, dd] = d.split("-").map(Number); return new Date(Date.UTC(y, m - 1, dd, 0, toMin(h)) - CONFIG.utcOffsetMin * 60000); };
+const digits = s => String(s || "").replace(/\D/g, "");
+const normWa = raw => { let d = digits(raw); if (d.startsWith("55") && (d.length === 12 || d.length === 13)) d = d.slice(2); d = d.replace(/^0+/, ""); return d.length === 10 || d.length === 11 ? d : null; };
+const fmtPhone = n => !n ? "" : n.length === 11 ? `(${n.slice(0, 2)}) ${n.slice(2, 7)}-${n.slice(7)}` : `(${n.slice(0, 2)}) ${n.slice(2, 6)}-${n.slice(6)}`;
+let FRAMED = false; try { FRAMED = window.self !== window.top; } catch (e) { FRAMED = true; }
+
+const store = {
+  get(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const K_PERFIL = "pulse.perfil.v1", K_TICKETS = "pulse.tickets.v1";
+const ALFA = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+const aleatorio = n => { const a = new Uint8Array(n); crypto.getRandomValues(a); return Array.from(a, b => ALFA[b % 32]).join(""); };
+let perfil = store.get(K_PERFIL, null);
+if (!perfil || typeof perfil.nome !== "string" || !normWa(perfil.whatsapp)) perfil = null;
+let tickets = store.get(K_TICKETS, []);
+if (!Array.isArray(tickets)) tickets = [];
+tickets = tickets.filter(t => t && typeof t.code === "string" && typeof t.dia === "string" && typeof t.hora === "string");
+const salvarTickets = () => store.set(K_TICKETS, tickets);
+
+let toastT;
+const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3600); };
+
+/* ---------- horários ---------- */
+const NOMES_DIA = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+function resumoExpediente() {
+  const grupos = [];
+  for (let w = 0; w < 7; w++) {
+    const e = CONFIG.expediente[w]; if (!e) continue;
+    const g = grupos[grupos.length - 1], k = e.join("-");
+    if (g && g.k === k && g.fim === w - 1) g.fim = w; else grupos.push({ k, ini: w, fim: w, e });
+  }
+  const hh = h => h.endsWith(":00") ? String(Number(h.slice(0, 2))) + "h" : h.replace(":", "h");
+  return grupos.map(g => { const d = g.ini === g.fim ? NOMES_DIA[g.ini] : `${NOMES_DIA[g.ini]} a ${NOMES_DIA[g.fim]}`; return `${d[0].toUpperCase() + d.slice(1)} · ${hh(g.e[0])} às ${hh(g.e[1])}`; }).join(" · ") || "Horários pelo WhatsApp";
+}
+// Horários livres de verdade, vindos do banco (grade de 30 em 30 min, já sem os ocupados)
+const DISP = {};
+async function carregarDisp(svcId, forcar) {
+  const k = dkey(svcId), d = DISP[k];
+  if (d && !forcar && (d.carregando || Date.now() - d.em < 20000)) return d.carregando || d;
+  const de = nowZone().day, ate = addDays(de, CONFIG.diasAFrente - 1);
+  const p = apiFetch(`/disponibilidade?servico=${encodeURIComponent(svcId)}&de=${de}&ate=${ate}&extra=${extraMin()}`)
+    .then(j => (DISP[k] = { em: Date.now(), dias: j.dias || {} }))
+    .catch(err => (DISP[k] = { em: Date.now(), dias: {}, erro: err.message }));
+  DISP[k] = { ...(d || {}), carregando: p };
+  return p;
+}
+/* todos os horários de 30 em 30 do expediente que ainda não passaram (livres ou ocupados) */
+function gradeDoDia(day, svcId) {
+  const e = CONFIG.expediente[dayDate(day).getUTCDay()], s = svcById(svcId);
+  if (!e || !s) return [];
+  const bloco = Math.ceil((s.min + extraMin()) / CONFIG.passoMin) * CONFIG.passoMin, agora = nowZone(), out = [];
+  for (let m = toMin(e[0]); m + bloco <= toMin(e[1]); m += CONFIG.passoMin) {
+    const h = pad(Math.floor(m / 60)) + ":" + pad(m % 60);
+    if (day !== agora.day || m > agora.min) out.push(h);
+  }
+  return out;
+}
+function slotsDoDia(day, svcId) {
+  const d = DISP[dkey(svcId)];
+  if (!d || !d.dias) return [];
+  const agora = nowZone();
+  return (d.dias[day] || []).filter(h => day !== agora.day || toMin(h) > agora.min).map(h => ({ hora: h, meu: false }));
+}
+
+/* ---------- galeria ---------- */
+const bento = $("#bento");
+const esconderSeFalhar = img => { const off = () => { img.hidden = true; }; if (img.complete && !img.naturalWidth) off(); else img.addEventListener("error", off, { once: true }); };
+function renderGaleria(cat) {
+  const list = GALERIA.filter(g => cat === "todos" || g.cat === cat);
+  bento.dataset.n = list.length;
+  bento.innerHTML = list.map((g, i) => {
+    const s = svcById(g.svc);
+    const sub = s ? `${s.nome} · ${brl(s.preco)} · ${durTxt(s.min)}` : "Atendimento exclusivo, um cliente por vez";
+    return `<article class="card" style="--d:${i}" data-book="${esc(g.svc)}">
+      <div class="art" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#${g.art}"/></svg></div>
+      <img src="${esc(g.img)}" alt="${esc(g.alt)}" loading="${i < 2 ? "eager" : "lazy"}">
+      <div class="shade"></div><span class="badge">${esc(g.badge)}</span>
+      <div class="cap"><h3>${esc(g.titulo)}</h3><p>${esc(sub)}</p><button class="micro" type="button" data-book="${esc(g.svc)}">${s ? "Agendar este visual" : "Agendar horário"} <svg class="ic"><use href="#i-arrow"/></svg></button></div>
+    </article>`;
+  }).join("");
+  $$("img", bento).forEach(esconderSeFalhar);
+  $("#dots").innerHTML = list.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("");
+  bento.scrollTo({ left: 0 });
+}
+const passo = dir => { const c = bento.querySelector(".card"); if (c) bento.scrollBy({ left: dir * (c.getBoundingClientRect().width + 12), behavior: "smooth" }); };
+$("#prev").addEventListener("click", () => passo(-1));
+$("#next").addEventListener("click", () => passo(1));
+bento.addEventListener("keydown", e => { if (e.key === "ArrowLeft") passo(-1); if (e.key === "ArrowRight") passo(1); });
+bento.addEventListener("scroll", () => {
+  const c = bento.querySelector(".card"); if (!c) return;
+  const i = Math.round(bento.scrollLeft / (c.getBoundingClientRect().width + 12));
+  $$("#dots i").forEach((d, k) => d.classList.toggle("on", k === i));
+}, { passive: true });
+$$(".tab").forEach(t => t.addEventListener("click", () => {
+  $$(".tab").forEach(x => x.setAttribute("aria-selected", String(x === t)));
+  renderGaleria(t.dataset.cat);
+}));
+$(".tabs").addEventListener("keydown", e => {
+  const tabs = $$(".tab"), i = tabs.indexOf(document.activeElement);
+  if (i < 0 || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+  const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); n.click();
+});
+
+/* ---------- serviços, contato, timeline ---------- */
+/* categorias dos filtros */
+const catDe = id => /^combo/.test(id) ? "combos" : /^corte/.test(id) ? "cortes" : /^barba/.test(id) ? "barba" : "estetica";
+let FILTRO = "todos";
+const precoTxt = c => (c / 100).toLocaleString("pt-BR", { minimumFractionDigits: c % 100 ? 2 : 0 });
+const renderTabela = () => {
+  const lista = SERVICOS.filter(s => FILTRO === "todos" || catDe(s.id) === FILTRO);
+  $("#svcList").innerHTML = lista.length ? lista.map((s, i) => `<button class="svc entra" type="button" data-book="${s.id}" style="animation-delay:${Math.min(i, 8) * 35}ms" aria-label="Agendar ${esc(s.nome)}, ${durTxt(s.min)}, ${s.preco == null ? "preço a combinar" : "R$ " + precoTxt(s.preco)}">
+    <span class="svc-t"><span class="svc-n"><b>${esc(s.nome)}</b><span class="tm">⏱ ${durTxt(s.min)}</span>${s.top ? '<span class="hot">🔥 Mais pedido</span>' : ""}</span><span class="svc-d">${esc(s.desc)}</span></span>
+    <span class="svc-r"><span class="pp">${s.preco == null ? "A combinar" : `<small>R$</small>${precoTxt(s.preco)}`}</span><span class="go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span></span>
+  </button>`).join("") : `<p class="svc-vazio">Nenhum serviço nesta categoria agora.</p>`;
+};
+$$(".sf button").forEach(b => b.addEventListener("click", () => {
+  FILTRO = b.dataset.f;
+  $$(".sf button").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+  renderTabela();
+}));
+renderTabela();
+const mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.endereco);
+const waUrl = (num, text) => `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
+$("#heroHoras").textContent = resumoExpediente();
+$("#ctHoras").textContent = resumoExpediente();
+$("#ctEnd").textContent = CONFIG.endereco;
+$("#ctFone").textContent = CONFIG.whatsappLabel;
+$("#ctMapa").href = mapsUrl;
+/* Aberto agora / Fechado, pelo horário de Brasília */
+function statusLoja() {
+  const n = nowZone(), w = new Date(n.day + "T12:00:00Z").getUTCDay(), e = CONFIG.expediente[w];
+  const hh = h => h.endsWith(":00") ? String(Number(h.slice(0, 2))) + "h" : h.replace(":", "h");
+  if (e && n.min >= toMin(e[0]) && n.min < toMin(e[1])) return { aberto: true, txt: `🟢 Aberto agora · fecha às ${hh(e[1])}` };
+  for (let k = 0; k < 8; k++) {
+    const wd = (w + k) % 7, ex = CONFIG.expediente[wd];
+    if (!ex || (k === 0 && n.min >= toMin(ex[0]))) continue;
+    const quando = k === 0 ? "hoje" : k === 1 ? "amanhã" : NOMES_DIA[wd];
+    return { aberto: false, txt: `🔴 Fechado · abre ${quando} às ${hh(ex[0])}` };
+  }
+  return { aberto: false, txt: "🔴 Fechado agora" };
+}
+function pintarStatus() { const st = statusLoja(), el = $("#ctStatus"); el.textContent = st.txt; el.classList.toggle("fechado", !st.aberto); }
+pintarStatus(); setInterval(pintarStatus, 60000);
+
+/* ---------- Nossos barbeiros (CONFIG.equipe) ---------- */
+function renderEquipe() {
+  const eq = (CONFIG.equipe || []).filter(p => p && String(p.nome || "").trim());
+  $("#equipe").hidden = !eq.length;
+  if (!eq.length) return;
+  $("#eqTitulo").textContent = eq.length === 1 ? "Quem te atende" : "Nossos barbeiros";
+  const ini = n => { const w = n.split(/\s+/).filter(Boolean); return ((w[0] || "")[0] + (w.length > 1 ? w[w.length - 1][0] : "")).toUpperCase(); };
+  const lista = $("#eqList");
+  lista.dataset.n = eq.length;
+  lista.innerHTML = eq.map(p => {
+    const nome = String(p.nome).trim();
+    const anos = p.desde ? new Date().getFullYear() - Number(p.desde) : 0;
+    const escolhe = CONFIG.barbeiros.length > 1 && CONFIG.barbeiros.includes(nome);
+    return `<article class="eq">
+      <div class="eq-ft"><span class="eq-ini" aria-hidden="true">${esc(ini(nome))}</span>${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(nome)}, barbeiro da ${esc(CONFIG.nome)}" loading="lazy">` : ""}</div>
+      <div class="eq-b"><h3>${esc(nome)}</h3>${p.especialidade ? `<p>${esc(p.especialidade)}</p>` : ""}${anos >= 1 ? `<span class="eq-tag"><svg class="ic"><use href="#i-scissors"/></svg>${anos} ${anos === 1 ? "ano" : "anos"} de barbearia</span>` : ""}
+        <button class="btn btn-ghost" type="button" data-book=""${escolhe ? ` data-barb="${esc(nome)}"` : ""}>${escolhe ? "Agendar com " + esc(nome.split(/\s+/)[0]) : "Agendar horário"} <svg class="ic"><use href="#i-arrow"/></svg></button></div>
+    </article>`;
+  }).join("");
+  // foto que não carrega sai da frente e deixa as iniciais
+  $$("#eqList img").forEach(img => { const off = () => { img.hidden = true; }; if (img.complete && !img.naturalWidth) off(); else img.addEventListener("error", off, { once: true }); });
+}
+renderEquipe();
+// "Agendar com Fulano": escolhe o barbeiro antes de o painel abrir
+document.addEventListener("click", e => { const b = e.target.closest("[data-barb]"); if (b && CONFIG.barbeiros.includes(b.dataset.barb)) S.barbeiro = b.dataset.barb; }, true);
+
+/* ---------- barra "Agendar" fixa no celular ---------- */
+const dock = $("#dock");
+function pintarDock() {
+  const st = statusLoja(), [a, b] = st.txt.replace(/^\S+\s/, "").split(" · ");
+  $("#dockSt").textContent = a;
+  $("#dockSub").textContent = b || resumoExpediente();
+  dock.classList.toggle("fechado", !st.aberto);
+}
+pintarDock(); setInterval(pintarDock, 60000);
+if ("IntersectionObserver" in window) {
+  // aparece quando o botão "Agendar horário" do topo passa por baixo do cabeçalho
+  new IntersectionObserver(([e]) => dock.classList.toggle("on", !e.isIntersecting && e.boundingClientRect.top < innerHeight / 2), { rootMargin: "-72px 0px 0px 0px" }).observe($("#inicio .cta-row"));
+} else dock.classList.add("on");
+$("#ctWa").href = waUrl(CONFIG.whatsapp, `Olá, ${CONFIG.nome}! Vim pelo site e queria tirar uma dúvida.`);
+$("#ano").textContent = String(new Date().getFullYear());
+esconderSeFalhar($("#heroImg"));
+if (FRAMED) $("#previa").hidden = false;
+if (!pagamentoConfigurado() && !PIX.chave) {
+  console.warn("[Pulse] Pagamento: preencha INFINITEPAY_PAYMENT_LINK (ou PIX.chave) no bloco de configuração.");
+  if (FRAMED) $("#previa").textContent += " Para o QR de pagamento aparecer, cole o seu link da InfinitePay em INFINITEPAY_PAYMENT_LINK.";
+}
+if ("IntersectionObserver" in window) {
+  const stepObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); stepObs.unobserve(e.target); } }), { threshold: .6 });
+  $$(".st").forEach(s => stepObs.observe(s));
+}
+
+/* ---------- painel de agendamento ---------- */
+const sheet = $("#sheet");
+const S = { pane: "", svc: "", dia: "", hora: "", barbeiro: CONFIG.barbeiros[0], svcAberto: true, atual: "", depois: "", fallback: "", extras: [], produtos: [], espera: new Set(), esperaHora: "" };
+/* adicionais de 1 toque e produtos "leve para casa" (o catálogo do banco atualiza preços) */
+let ADICIONAIS = ["sobrancelha", "acabamento-pezinho", "hidratacao-selagem"];
+const NOME_ADICIONAL = { "sobrancelha": "Sobrancelha na navalha", "acabamento-pezinho": "Acabamento / Pezinho", "hidratacao-selagem": "Hidratação" };
+let PRODUTOS = [
+  { id: "pomada-matte", nome: "Pomada Modeladora Efeito Matte", preco: 3500 },
+  { id: "oleo-barba", nome: "Óleo Hidratante para Barba", preco: 3000 },
+  { id: "balm-pos-barba", nome: "Balm Pós-Barba", preco: 3500 }
+];
+let PLANOS = [];
+const extrasSel = () => S.extras.map(svcById).filter(Boolean);
+const extraMin = () => extrasSel().reduce((t, x) => t + x.min, 0);
+const extraPreco = () => extrasSel().reduce((t, x) => t + (x.preco || 0), 0);
+const prodSel = () => S.produtos.map(id => PRODUTOS.find(p => p.id === id)).filter(Boolean);
+const dkey = id => id + "|" + extraMin();
+function atualizarConta() {
+  const n = tickets.filter(t => t.status !== "cancelado" && t.dia >= nowZone().day).length;
+  $("#contaTxt").textContent = logadoNoApp() ? "Meu App" : "Entrar";
+}
+function abrir(pane) {
+  if (!sheet.open) { try { sheet.showModal(); } catch (e) { sheet.setAttribute("open", ""); } document.documentElement.classList.add("lock"); }
+  mostrar(pane);
+}
+function mostrar(pane) {
+  if ((pane === "horario" || pane === "lista" || pane === "conta") && !perfil) pane = "dados";
+  if ((pane === "horario" || pane === "conta") && perfil && !perfil.email) pane = "dados";
+  if (pane === "conta" && !(svcById(S.svc) && S.dia && S.hora)) pane = "horario";
+  S.pane = pane;
+  $$(".pane", sheet).forEach(p => { p.hidden = p.dataset.pane !== pane; });
+  const etapa = { dados: 1, horario: 2, conta: 3, ticket: 4, share: 4, imagem: 4 }[pane];
+  $("#steps").hidden = !etapa; $("#shTitle").hidden = !!etapa;
+  $("#shTitle").textContent = pane === "app" ? "Prêmios do mês" : "Meus tickets";
+  $$("#steps span").forEach(s => { const k = Number(s.dataset.s); s.classList.toggle("on", k === etapa); s.classList.toggle("done", k < etapa); });
+  $("#shFt").hidden = pane !== "horario";
+  $("#shBody").scrollTop = 0;
+  ({ dados: renderDados, horario: renderHorario, conta: renderConta, ticket: renderTicket, lista: renderLista, app: renderApp })[pane]?.();
+}
+const fechar = () => sheet.close();
+$("#fechar").addEventListener("click", fechar);
+sheet.addEventListener("close", () => {
+  document.documentElement.classList.remove("lock");
+  if (location.hash.startsWith("#/")) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+});
+sheet.addEventListener("click", e => { if (e.target === sheet) fechar(); });
+function agendar(svcId) {
+  if (svcById(svcId)) { S.svc = svcId; S.svcAberto = false; } else if (!S.svc) S.svcAberto = true;
+  S.hora = "";
+  abrir(perfil ? "horario" : "dados");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-book]");
+  if (b && !e.target.closest("[data-pane=lista] .tl-list")) { e.preventDefault(); agendar(b.dataset.book); return; }
+  const g = e.target.closest("[data-go]");
+  if (g) mostrar(g.dataset.go);
+});
+const logadoNoApp = () => { try { return !!localStorage.getItem("pulse.sessao.v1"); } catch (e) { return false; } };
+$("#btnConta").addEventListener("click", () => { location.href = logadoNoApp() ? "/app/" : "/entrar/"; });
+
+/* passo 1: dados */
+const inNome = $("#inNome"), inWa = $("#inWa"), inEmail = $("#inEmail");
+function renderDados() {
+  if (perfil) { inNome.value = perfil.nome; inWa.value = fmtPhone(perfil.whatsapp); inEmail.value = perfil.email || ""; }
+  ["#eNome", "#eWa", "#eEmail"].forEach(id => { $(id).textContent = ""; });
+  [inNome, inWa, inEmail].forEach(i => i.removeAttribute("aria-invalid"));
+}
+inWa.addEventListener("input", () => {
+  const d = digits(inWa.value).replace(/^55(?=\d{10,11}$)/, "").slice(0, 11);
+  inWa.value = d.length > 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
+});
+const erro = (inp, el, msg) => { $(el).textContent = msg; if (msg) inp.setAttribute("aria-invalid", "true"); else inp.removeAttribute("aria-invalid"); return !msg; };
+$("#fDados").addEventListener("submit", e => {
+  e.preventDefault();
+  const nome = inNome.value.trim().replace(/\s+/g, " "), wa = normWa(inWa.value), email = inEmail.value.trim();
+  const ok = [
+    erro(inNome, "#eNome", nome.length < 3 ? "Informe seu nome." : ""),
+    erro(inWa, "#eWa", wa ? "" : "Informe um WhatsApp com DDD, ex.: (21) 99999-9999."),
+    erro(inEmail, "#eEmail", !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? "Informe um e-mail válido. Ele vira o seu login no app." : "")
+  ];
+  if (ok.includes(false)) { $("[aria-invalid=true]", sheet)?.focus(); return; }
+  perfil = { nome, whatsapp: wa, email, criadoEm: perfil?.criadoEm || new Date().toISOString() };
+  if ($("#chkLembrar").checked) { if (!store.set(K_PERFIL, perfil)) toast("Este navegador não deixou salvar. Seus dados valem só nesta visita."); }
+  else store.del(K_PERFIL);
+  atualizarConta();
+  const dest = S.depois || "horario"; S.depois = "";
+  if (dest === "app") { ativarApp(); toast("Conta criada no app. Você já concorre aos prêmios do mês."); }
+  mostrar(dest);
+});
+
+/* passo 2: serviço, dia e horário */
+function renderHorario() {
+  $("#ola").textContent = `Olá, ${perfil.nome.split(" ")[0]}! Os horários seguem o expediente da barbearia (${resumoExpediente()}).`;
+  const lista = S.svcAberto || !svcById(S.svc) ? SERVICOS : [svcById(S.svc)];
+  $("#svcOpts").innerHTML = lista.map(s => `<label class="opt"><input type="radio" name="svc" value="${s.id}" ${S.svc === s.id ? "checked" : ""}><span class="n">${esc(s.nome)}</span><span class="m"><b>${brl(s.preco)}</b>${durTxt(s.min)}</span></label>`).join("");
+  $("#trocarSvc").hidden = lista.length === SERVICOS.length;
+  $("#barbBlk").hidden = CONFIG.barbeiros.length < 2;
+  if (CONFIG.barbeiros.length > 1) $("#barbOpts").innerHTML = CONFIG.barbeiros.map(b => `<label class="opt"><input type="radio" name="barb" value="${esc(b)}" ${S.barbeiro === b ? "checked" : ""}><span class="n">${esc(b)}</span></label>`).join("");
+  renderDias(); renderHoras(); renderResumo();
+  if (S.svc) {
+    const d = DISP[dkey(S.svc)];
+    if (!d || !d.dias || Date.now() - (d.em || 0) > 20000) {
+      if (!d || !d.dias) { $("#times").innerHTML = `<p class="empty">Carregando os horários livres…</p>`; }
+      carregarDisp(S.svc).then(() => { if (S.pane === "horario") { renderDias(); renderHoras(); renderResumo(); } });
+    }
+  }
+}
+$("#trocarSvc").addEventListener("click", () => { S.svcAberto = true; renderHorario(); });
+$("#svcOpts").addEventListener("change", e => { S.svc = e.target.value; S.svcAberto = false; S.hora = ""; S.extras = S.extras.filter(x => x !== S.svc); renderHorario(); });
+$("#barbOpts").addEventListener("change", e => { S.barbeiro = e.target.value; renderResumo(); });
+function renderDias() {
+  const hoje = nowZone().day, dias = [];
+  for (let i = 0; i < CONFIG.diasAFrente; i++) {
+    const d = addDays(hoje, i), aberto = !!CONFIG.expediente[dayDate(d).getUTCDay()];
+    const livres = S.svc ? slotsDoDia(d, S.svc).some(x => !x.meu) : aberto;
+    const carregado = S.svc && DISP[dkey(S.svc)] && DISP[dkey(S.svc)].dias;
+    const lotado = aberto && !livres && carregado && gradeDoDia(d, S.svc).length > 0;
+    dias.push({ d, i, ok: aberto && livres, aberto, lotado });
+  }
+  if (!dias.some(x => x.d === S.dia && (x.ok || x.lotado))) S.dia = (dias.find(x => x.ok) || {}).d || "";
+  $("#days").innerHTML = dias.map(x => `<button class="day" type="button" data-d="${x.d}" aria-pressed="${x.d === S.dia}" ${x.ok || x.lotado ? "" : "disabled"} aria-label="${esc(diaLongo(x.d))}${x.ok ? "" : x.lotado ? ", lotado: fila de espera" : ", indisponível"}"><small>${x.i === 0 ? "Hoje" : x.i === 1 ? "Amanhã" : NOMES_DIA[dayDate(x.d).getUTCDay()]}</small><b>${x.d.slice(8)}</b><small>${x.aberto ? (x.ok ? fmtDay(x.d, { month: "short" }).replace(".", "") : x.lotado ? "Lotado" : x.i === 0 ? "Encerrado" : "Indisp.") : "Fechado"}</small></button>`).join("");
+  $(`#days [aria-pressed=true]`)?.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+$("#days").addEventListener("click", e => { const b = e.target.closest(".day"); if (!b || b.disabled) return; S.dia = b.dataset.d; S.hora = ""; $("#esperaBox").hidden = true; renderDias(); renderHoras(); renderResumo(); });
+function renderHoras() {
+  const s = svcById(S.svc);
+  $("#durTxt").textContent = s ? `${durTxt(s.min)}` : "";
+  if (!s) { $("#times").innerHTML = `<p class="empty">Escolha um serviço para ver os horários.</p>`; return; }
+  const dsp = DISP[dkey(S.svc)];
+  if (!dsp || !dsp.dias) { $("#times").innerHTML = `<p class="empty">Carregando os horários livres…</p>`; return; }
+  if (dsp.erro) { $("#times").innerHTML = `<p class="empty">${esc(dsp.erro)} <button class="link" type="button" id="recarregarDisp">Tentar de novo</button></p>`; $("#recarregarDisp").onclick = () => { carregarDisp(S.svc, true).then(renderHorario); renderHoras(); }; return; }
+  const sl = S.dia ? slotsDoDia(S.dia, S.svc) : [];
+  const livres = new Set(sl.map(x => x.hora));
+  const grade = S.dia ? gradeDoDia(S.dia, S.svc) : [];
+  const todos = [...new Set([...grade, ...livres])].sort();
+  const ocupados = todos.filter(h => !livres.has(h));
+  $("#times").innerHTML = todos.length ? `<div class="times">${todos.map(h => {
+    if (livres.has(h)) { const x = sl.find(y => y.hora === h); return `<button class="time" type="button" data-h="${h}" aria-pressed="${h === S.hora}" ${x.meu ? 'disabled title="Você já tem ticket neste horário"' : ""}>${h}</button>`; }
+    const naFila = S.espera.has(S.dia + "|" + h);
+    return `<button class="time ocup ${naFila ? "fila" : ""}" type="button" data-espera="${h}" aria-label="${h} ocupado. ${naFila ? "Você está na fila de espera" : "Avise-me se vagar"}">${h}<small>${naFila ? "✓ na fila" : "🔔 avise-me"}</small></button>`;
+  }).join("")}</div>${ocupados.length ? `<p class="legenda">🔔 Horário ocupado? Toque nele para entrar na fila de espera VIP.</p>` : ""}` : `<p class="empty">Sem horários neste dia. Escolha outro dia ou fale com a barbearia.</p>`;
+  renderTurbine();
+}
+$("#times").addEventListener("click", e => {
+  const o = e.target.closest("[data-espera]");
+  if (o) { if (S.espera.has(S.dia + "|" + o.dataset.espera)) { toast("Você já está na fila desse horário."); return; } S.esperaHora = o.dataset.espera; $("#esperaTxt").textContent = `${diaLongo(S.dia)} às ${S.esperaHora} (${svcById(S.svc).nome})`; $("#esperaBox").hidden = false; $("#esperaBox").scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
+  const b = e.target.closest(".time"); if (!b || b.disabled) return; S.hora = b.dataset.h; $("#esperaBox").hidden = true; renderHoras(); renderResumo();
+});
+$("#esperaNao").addEventListener("click", () => { $("#esperaBox").hidden = true; });
+$("#esperaOk").addEventListener("click", async () => {
+  const b = $("#esperaOk"); if (b.disabled || !perfil) return;
+  b.disabled = true; const t0 = b.textContent; b.textContent = "Entrando na fila…";
+  try {
+    await apiFetch("/espera", { method: "POST", body: { nome: perfil.nome, whatsapp: perfil.whatsapp, email: perfil.email, servico: S.svc, dia: S.dia, hora: S.esperaHora, site: "" } });
+    S.espera.add(S.dia + "|" + S.esperaHora); $("#esperaBox").hidden = true; renderHoras();
+    toast("Pronto! Se vagar, o barbeiro te chama no WhatsApp.");
+  } catch (err) { toast(err.message); }
+  b.disabled = false; b.textContent = t0;
+});
+
+/* 🔥 Turbine seu visual com 1 toque + 🛍 Leve para casa */
+function renderTurbine() {
+  const s = svcById(S.svc);
+  const ad = s ? ADICIONAIS.filter(id => id !== s.id).map(svcById).filter(Boolean) : [];
+  $("#upBlk").hidden = !s || !ad.length;
+  $("#upOpts").innerHTML = ad.map(x => `<button class="up" type="button" data-x="${x.id}" aria-pressed="${S.extras.includes(x.id)}"><span class="up-n">+ ${esc(NOME_ADICIONAL[x.id] || x.nome)}</span><span class="up-p">${brl(x.preco)}</span><small>+${durTxt(x.min)} no seu horário</small></button>`).join("");
+  $("#prodBlk").hidden = !s || !PRODUTOS.length;
+  $("#prodOpts").innerHTML = PRODUTOS.map(p => `<button class="up" type="button" data-p="${p.id}" aria-pressed="${S.produtos.includes(p.id)}"><span class="up-n">+ ${esc(p.nome)}</span><span class="up-p">${brl(p.preco)}</span><small>Reservar para retirar no meu corte</small></button>`).join("");
+  const ex = extraPreco(), pr = prodSel().reduce((t, p) => t + p.preco, 0);
+  $("#upTotal").hidden = !s || (!ex && !pr);
+  if (s) $("#upTotal").innerHTML = `Total do horário: <b>${brl(s.preco + ex)}</b> · ${durTxt(s.min + extraMin())}${pr ? `<br><span class="hint">+ ${brl(pr)} em produtos, pagos na barbearia</span>` : ""}`;
+}
+$("#upOpts").addEventListener("click", e => {
+  const b = e.target.closest("[data-x]"); if (!b) return;
+  const id = b.dataset.x;
+  S.extras = S.extras.includes(id) ? S.extras.filter(x => x !== id) : [...S.extras, id].slice(0, 3);
+  // com mais tempo, os horários livres podem mudar: recarrega e confere o horário escolhido
+  renderTurbine(); renderResumo();
+  $("#times").innerHTML = `<p class="empty">Conferindo os horários com o adicional…</p>`;
+  carregarDisp(S.svc).then(() => {
+    if (S.hora && !slotsDoDia(S.dia, S.svc).some(x => x.hora === S.hora)) { S.hora = ""; toast("Com o adicional, esse horário não cabe mais. Escolha outro."); }
+    if (S.pane === "horario") { renderDias(); renderHoras(); renderResumo(); }
+  });
+});
+$("#prodOpts").addEventListener("click", e => {
+  const b = e.target.closest("[data-p]"); if (!b) return;
+  const id = b.dataset.p;
+  S.produtos = S.produtos.includes(id) ? S.produtos.filter(x => x !== id) : [...S.produtos, id].slice(0, 3);
+  renderTurbine();
+});
+function renderResumo() {
+  const s = svcById(S.svc), pronto = !!(s && S.dia && S.hora);
+  const nomeTot = s ? s.nome + extrasSel().map(x => " + " + (NOME_ADICIONAL[x.id] || x.nome)).join("") : "";
+  $("#resumo").innerHTML = s ? `<b>${esc(nomeTot)}</b>${S.dia ? esc(fmtDay(S.dia, { weekday: "short", day: "2-digit", month: "2-digit" })) : ""}${S.hora ? " às " + S.hora : " · escolha o horário"} · ${brl(s.preco + extraPreco())}` : "Escolha serviço, dia e horário";
+  $("#bGerar").disabled = !pronto;
+}
+const novoCodigo = () => { for (;;) { const c = "PB-" + aleatorio(5); if (!tickets.some(t => t.code === c)) return c; } };
+const slotLivre = () => slotsDoDia(S.dia, S.svc).some(x => x.hora === S.hora && !x.meu);
+$("#bGerar").addEventListener("click", () => {
+  if (!svcById(S.svc) || !S.dia || !S.hora || !perfil) return;
+  if (!slotLivre()) { toast("Esse horário não está mais disponível. Escolha outro."); S.hora = ""; renderHorario(); return; }
+  mostrar("conta");
+});
+
+/* passo 3: conta & prêmios */
+const temApp = () => !!(perfil && perfil.app && perfil.app.ativo);
+function ativarApp() {
+  if (!perfil) return;
+  if (!temApp()) perfil.app = { ativo: true, vip: true, desde: new Date().toISOString(), codigo: "VIP-" + aleatorio(4) };
+  // Criar a conta salva o perfil neste aparelho, mesmo sem "Lembrar meus dados" marcado.
+  if (!store.set(K_PERFIL, perfil)) toast("Este navegador não deixou salvar a conta. Ela vale só nesta visita.");
+  atualizarConta();
+}
+function renderConta() {
+  const s = svcById(S.svc);
+  const ex = extrasSel(), pr = prodSel();
+  $("#contaResumo").innerHTML = `<b>${esc(s.nome)}${ex.map(x => " + " + esc(NOME_ADICIONAL[x.id] || x.nome)).join("")} · ${durTxt(s.min + extraMin())}</b><span>${esc(diaLongo(S.dia))} às ${esc(S.hora)}</span><br><strong>${brl(s.preco + extraPreco())}</strong>${pr.length ? `<br><span class="hint">🛍 ${pr.map(p => esc(p.nome)).join(", ")}: ${brl(pr.reduce((t, p) => t + p.preco, 0))} na barbearia</span>` : ""}`;
+  $("#vipJa").hidden = !temApp();
+}
+async function reservar(comApp) {
+  const s = svcById(S.svc);
+  if (!s || !S.dia || !S.hora || !perfil) { mostrar("horario"); return; }
+  const bVip = $("#bVip"), bSo = $("#bSo");
+  if (bVip.disabled) return;
+  bVip.disabled = bSo.disabled = true;
+  const alvo = comApp ? $("#bVip strong") : bSo, txt0 = alvo.textContent;
+  alvo.textContent = "Reservando seu horário…";
+  try {
+    const r = await apiFetch("/agendamentos", { method: "POST", body: {
+      nome: perfil.nome, whatsapp: perfil.whatsapp, email: perfil.email, servico: s.id, dia: S.dia, hora: S.hora,
+      escolha_app: comApp ? "com_app" : "somente_horario", ref: refAtual(), extras: S.extras, produtos: S.produtos, site: "" } });
+    const t = { code: r.codigo, server: true, criadoEm: new Date().toISOString(), nome: perfil.nome, whatsapp: perfil.whatsapp, email: perfil.email,
+      svcId: s.id, servico: r.servico || s.nome, min: r.duracao || s.min, preco: r.valor ?? s.preco, barbeiro: S.barbeiro, dia: r.dia || S.dia, hora: r.hora || S.hora,
+      status: "aguardando", enviado: true, app: !!comApp, vip: "", payUrl: r.checkout_url || "", expira: r.expira_em,
+      plano: !!r.plano, pago: !!r.plano };
+    S.extras = []; S.produtos = [];
+    tickets.push(t);
+    if (!salvarTickets()) toast("Este navegador não deixou salvar o ticket. Anote o código.");
+    store.set("pulse.pendente", { code: t.code, checkout_url: t.payUrl, servico: t.servico, dia: t.dia, hora: t.hora, valor: t.preco, expira: t.expira, email: perfil.email, nome: perfil.nome, comApp: !!comApp });
+    Object.keys(DISP).forEach(k => { if (k.startsWith(s.id + "|")) delete DISP[k]; });
+    S.atual = t.code; S.hora = ""; S.fallback = "";
+    atualizarConta();
+    enviarEmail(t);
+    if (comApp) {
+      // Com conta: primeiro o login no app; o pagamento InfinitePay (link + QR) fica pronto dentro do app
+      location.href = logadoNoApp() ? "/app/?pagar=" + encodeURIComponent(t.code) : "/entrar/?modo=pagar&codigo=" + encodeURIComponent(t.code);
+      return;
+    }
+    mostrar("ticket");
+  } catch (err) {
+    if (err.codigo === "HORARIO_OCUPADO" || err.codigo === "FORA_DO_EXPEDIENTE") { Object.keys(DISP).forEach(k => { if (k.startsWith(s.id + "|")) delete DISP[k]; }); S.hora = ""; toast(err.message); mostrar("horario"); }
+    else toast(err.message);
+  } finally {
+    bVip.disabled = bSo.disabled = false; alvo.textContent = txt0;
+  }
+}
+$("#bVip").addEventListener("click", () => reservar(true));
+$("#bSo").addEventListener("click", () => reservar(false));
+
+/* passo 4: pagamento (ticket) */
+const atual = () => tickets.find(t => t.code === S.atual);
+const contaTxt = t => t.app ? `Criou conta no App (concorre aos prêmios)${t.vip ? " · " + t.vip : ""}` : "Somente marcar o horário";
+const linhas = t => [
+  `*Ticket:* #${t.code}`, `*Cliente:* ${t.nome}`, `*WhatsApp:* ${fmtPhone(t.whatsapp)}`,
+  `*Serviço:* ${t.servico} (${durTxt(t.min)}) · ${brl(t.preco)}`, `*Barbeiro:* ${t.barbeiro}`,
+  `*Data:* ${diaLongo(t.dia)}`, `*Hora:* ${t.hora}`, `*Local:* ${CONFIG.endereco}`, `Mapa: ${mapsUrl}`
+];
+const quando = iso => new Intl.DateTimeFormat("pt-BR", { timeZone: CONFIG.fuso, day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+// Link mágico: abre o agendamento direto na agenda do barbeiro (leva só o código; os dados vêm do banco)
+const linkAgenda = code => `${location.origin}/#importar?dados=${btoa(JSON.stringify({ codigo: code })).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")}`;
+// Mensagem que vai para o WhatsApp do barbeiro no passo 4
+const msgBarbearia = t => [
+  `Olá, ${CONFIG.nome}! Novo agendamento pelo site:`, "",
+  `*Código do ticket:* #${t.code}`,
+  `*Nome:* ${t.nome}`,
+  `*WhatsApp do cliente:* ${fmtPhone(t.whatsapp)}`,
+  `*Serviço:* ${t.servico} (${durTxt(t.min)})`,
+  `*Data:* ${diaLongo(t.dia)}`,
+  `*Hora:* ${t.hora}`,
+  `*Valor:* ${brl(t.preco)}`,
+  `*Conta no app:* ${contaTxt(t)}`,
+  t.pago ? `*Pagamento:* pago na InfinitePay${t.metodo ? " (" + (t.metodo === "pix" ? "Pix" : "cartão") + ")" : ""}${t.recibo ? "\nComprovante: " + t.recibo : ""}`
+    : temLinkPagamento(t) ? `*Pagamento:* cliente encaminhado para a InfinitePay em ${quando(t.pagEm || new Date().toISOString())} (Pix ou cartão)`
+    : PIX.chave.trim() ? `*Pagamento:* cliente encaminhado para o Pix InfinitePay (copia e cola de ${brl(t.preco)}) em ${quando(t.pagEm || new Date().toISOString())}`
+    : "*Pagamento:* a combinar (link da InfinitePay ainda não configurado no site)",
+  "", "Pode confirmar, por favor?",
+  "", `📲 Abrir na minha agenda: ${linkAgenda(t.code)}`
+].join("\n");
+const msgCliente = t => [`*${CONFIG.nome} · meu ticket*`, "", ...linhas(t), "", `WhatsApp da barbearia: ${CONFIG.whatsappLabel}`].join("\n");
+const textoSimples = t => msgCliente(t).replace(/\*/g, "");
+const qrTexto = t => `PULSE BARBER RIO\nTicket #${t.code}\n${t.nome}\n${t.servico}\n${fmtDay(t.dia, { day: "2-digit", month: "2-digit", year: "numeric" })} ${t.hora}`;
+function qrSvg(text, label = "QR Code do ticket") {
+  const m = makeQR(text), q = 3, N = m.length + q * 2; let d = "";
+  m.forEach((row, y) => row.forEach((c, x) => { if (c) d += `M${x + q} ${y + q}h1v1h-1z`; }));
+  return `<svg viewBox="0 0 ${N} ${N}" shape-rendering="crispEdges" role="img" aria-label="${esc(label)}"><rect width="${N}" height="${N}" fill="#fff"/><path d="${d}" fill="#0B0C10"/></svg>`;
+}
+const stamp = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+function gcalUrl(t) {
+  const a = toUTC(t.dia, t.hora), b = new Date(a.getTime() + t.min * 60000);
+  return "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: `${CONFIG.nome} · ${t.servico}`, dates: `${stamp(a)}/${stamp(b)}`, details: `Ticket #${t.code}\nBarbeiro: ${t.barbeiro}\nValor: ${brl(t.preco)}\nWhatsApp da barbearia: ${CONFIG.whatsappLabel}`, location: CONFIG.endereco, ctz: CONFIG.fuso }).toString();
+}
+function icsTexto(t) {
+  const e = s => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  const a = toUTC(t.dia, t.hora), b = new Date(a.getTime() + t.min * 60000);
+  const fold = l => { const out = []; while (l.length > 70) { out.push(l.slice(0, 70)); l = " " + l.slice(70); } out.push(l); return out.join("\r\n"); };
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Pulse Barber Rio//Ticket//PT-BR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
+    `UID:${t.code}@pulsebarberrio`, `DTSTAMP:${stamp(new Date())}`, `DTSTART:${stamp(a)}`, `DTEND:${stamp(b)}`,
+    `SUMMARY:${e(`${CONFIG.nome} · ${t.servico}`)}`, `LOCATION:${e(CONFIG.endereco)}`,
+    `DESCRIPTION:${e(`Ticket #${t.code}\nBarbeiro: ${t.barbeiro}\nValor: ${brl(t.preco)}\nWhatsApp: ${CONFIG.whatsappLabel}`)}`,
+    "BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", "DESCRIPTION:Seu horário na Pulse Barber Rio é em 1 hora", "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR"].map(fold).join("\r\n") + "\r\n";
+}
+function reservaVencida(t) { return t.server && !t.pago && t.status !== "cancelado" && t.expira && Date.parse(t.expira) < Date.now(); }
+let relogio;
+function renderTicketServidor(t) {
+  clearInterval(relogio);
+  const canc = t.status === "cancelado", venceu = reservaVencida(t), pago = !!t.pago, link = t.payUrl;
+  $("#tkTitulo").textContent = canc ? "Ticket cancelado" : t.plano ? "Horário confirmado" : pago ? "Pagamento recebido" : venceu ? "Reserva expirada" : "Pagamento";
+  $("#tkSub").textContent = canc ? "Este horário foi cancelado." : t.plano ? "👑 Coberto pelo seu plano Pulse Club. É só chegar." : pago ? "Tudo certo. Seu horário está garantido." : venceu ? "O tempo para pagar acabou e o horário foi liberado." : "Pague agora com Pix ou cartão e garanta seu horário.";
+  $("#tkVipOk").hidden = true;
+  $("#tkApp").textContent = t.app ? (pago ? "Crie depois de pagar" : "Criada após o pagamento") : "Somente horário";
+  const ativo = !canc && !pago && !venceu;
+  $("#tkQr").innerHTML = ativo ? (link ? qrSvg(link, "QR Code de pagamento") : qrSvg(pixPayload(t), "QR Code Pix")) : qrSvg(qrTexto(t), "QR Code do ticket");
+  $("#qrTitulo").textContent = ativo ? (link ? "Escaneie para pagar na InfinitePay" : "Pague com Pix: escaneie ou copie o código") : pago ? "Mostre este QR na chegada" : "Ticket";
+  $("#qrTexto").textContent = ativo ? (link ? "Aponte a câmera de outro celular, ou toque no botão abaixo. Pix ou cartão em até 12x." : "Abra o app do seu banco, escolha Pix e leia o QR ou cole o código. A barbearia confirma o recebimento.") : CONFIG.endereco;
+  $("#qrValor").textContent = ativo ? brl(t.preco) : "";
+  $("#bCopiar").hidden = !ativo;
+  $("#bCopiarTxt").textContent = link ? "Copiar link de pagamento" : "Copiar código Pix";
+  const st = $("#tkSt");
+  st.textContent = canc ? "Cancelado" : t.plano ? "Plano Pulse Club" : pago ? "Pago" : venceu ? "Expirada" : t.pagEm ? "Pagamento iniciado" : "Aguardando pagamento";
+  st.className = "pill" + (canc || venceu ? " off" : pago ? " ok" : "");
+  $("#bPagar").hidden = !ativo || !link;
+  $("#payNota").textContent = "Pix ou cartão em até 12x. Depois de pagar, você volta para cá e entra no app.";
+  $("#payFallback").hidden = true;
+  $("#aBarbearia").hidden = true; $("#aRecibo").hidden = true;
+  const c = $("#aCancelar"); c.hidden = canc || venceu; c.href = "/app/#horarios"; c.removeAttribute("target"); c.textContent = pago ? "Cancelar ou remarcar pelo app" : "Ver no app";
+  $("#aGcal").href = gcalUrl(t);
+  $("#aMeuWa").href = waUrl("55" + t.whatsapp, msgCliente(t));
+  const aviso = () => {
+    if (canc) return "Este horário foi cancelado.";
+    if (pago) return "Pagamento confirmado. Você recebe o aviso no app se algo mudar.";
+    if (reservaVencida(t)) return "A reserva expirou porque o pagamento não foi concluído. Toque em Novo agendamento para escolher de novo.";
+    const ms = Date.parse(t.expira) - Date.now(), m = Math.floor(ms / 60000), s2 = Math.floor(ms % 60000 / 1000);
+    return `Seu horário fica reservado por ${m}:${String(s2).padStart(2, "0")}. Conclua o pagamento para garantir.`;
+  };
+  $("#tkWarn").textContent = aviso();
+  if (ativo && t.expira) relogio = setInterval(() => { if (S.pane !== "ticket" || S.atual !== t.code) { clearInterval(relogio); return; } $("#tkWarn").textContent = aviso(); if (reservaVencida(t)) { clearInterval(relogio); renderTicket(); } }, 1000);
+  mostrarStatusEmail(t);
+  prepararPng(t);
+  if (!t.checadoEm || Date.now() - t.checadoEm > 8000) atualizarStatus(t);
+}
+async function atualizarStatus(t) {
+  t.checadoEm = Date.now();
+  try {
+    const r = await apiFetch(`/agendamentos/${encodeURIComponent(t.code)}/status`);
+    const antes = JSON.stringify([t.pago, t.status, t.expirada]);
+    t.pago = r.pagamento === "paid" || r.pagamento === "local";
+    if (r.status === "cancelled") t.status = "cancelado";
+    if (r.status === "expired" && !t.pago) { t.expirada = true; t.expira = t.expira && Date.parse(t.expira) < Date.now() ? t.expira : new Date(Date.now() - 1000).toISOString(); }
+    if (r.dia && r.hora) { t.dia = r.dia; t.hora = r.hora; }
+    salvarTickets();
+    if (JSON.stringify([t.pago, t.status, t.expirada]) !== antes) { atualizarConta(); if (S.pane === "ticket" && S.atual === t.code) renderTicket(); if (S.pane === "lista") renderLista(); }
+  } catch (e) {}
+}
+function renderTicket() {
+  const t = atual(); if (!t) { mostrar("lista"); return; }
+  $("#tkCode").textContent = "#" + t.code;
+  $("#tkNome").textContent = t.nome; $("#tkWa").textContent = fmtPhone(t.whatsapp);
+  $("#tkSvc").textContent = `${t.servico} · ${durTxt(t.min)}`;
+  $("#tkDia").textContent = fmtDay(t.dia, { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" });
+  $("#tkHora").textContent = t.hora; $("#tkValor").textContent = brl(t.preco);
+  $("#tkApp").textContent = t.app ? "Membro VIP" : "Somente horário";
+  $("#tkVipOk span").textContent = `Conta criada no app${t.vip ? " (" + t.vip + ")" : ""}. Você já concorre aos prêmios deste mês.`;
+  const canc = t.status === "cancelado", pix = !!PIX.chave.trim(), conteudo = conteudoPagamento(t);
+  $("#tkTitulo").textContent = canc ? "Ticket cancelado" : t.pago ? "Pagamento recebido" : "Pagamento";
+  $("#tkSub").textContent = canc ? "Este horário foi cancelado." : t.pago ? "Tudo certo. Mostre este ticket na chegada." : "Pague agora com Pix ou cartão e garanta seu horário.";
+  $("#tkVipOk").hidden = !t.app || canc;
+  // QR Code de pagamento (Pix copia e cola ou link da InfinitePay)
+  $("#tkQr").innerHTML = conteudo && !canc && !t.pago ? qrSvg(conteudo, "QR Code de pagamento") : !canc && !t.pago ? `<div class="qr-off">QR de pagamento em configuração</div>` : qrSvg(qrTexto(t), "QR Code do ticket");
+  $("#qrTitulo").textContent = canc ? "Ticket cancelado" : t.pago ? "Mostre este QR na chegada" : pix ? "Pague com Pix: escaneie ou copie o código" : conteudo ? "Escaneie para pagar na InfinitePay" : "QR Code de pagamento";
+  $("#qrTexto").textContent = canc || t.pago ? CONFIG.endereco : pix ? "Abra o app do seu banco, escolha Pix e leia o QR ou cole o código." : conteudo ? "Aponte a câmera do celular: abre o pagamento seguro (Pix ou cartão)." : "Use o botão abaixo para combinar o pagamento pelo WhatsApp.";
+  $("#qrValor").textContent = canc || t.pago ? "" : brl(t.preco);
+  $("#bCopiar").hidden = canc || t.pago || !conteudo;
+  $("#bCopiarTxt").textContent = pix ? "Copiar código Pix" : "Copiar link";
+  const st = $("#tkSt");
+  st.textContent = canc ? "Cancelado" : t.pago ? "Pago" : t.pagEm ? "Pagamento iniciado" : "Aguardando pagamento";
+  st.className = "pill" + (canc ? " off" : t.pago ? " ok" : "");
+  const pay = $("#bPagar"); pay.hidden = canc || !!t.pago; pay.classList.toggle("done", !!t.pagEm);
+  const soPix = !temLinkPagamento(t) && pix;
+  $("#payNota").textContent = soPix ? "Copia o código Pix e envia os dados do agendamento para o WhatsApp do barbeiro." : "Pix ou cartão. Os dados do agendamento vão para o WhatsApp do barbeiro.";
+  $("#payFallback").hidden = S.fallback !== t.code || canc;
+  $("#fbWa").href = waUrl(CONFIG.whatsapp, msgBarbearia(t)); $("#fbPay").href = linkPagamento(t); $("#fbPay").hidden = !temLinkPagamento(t);
+  $("#tkWarn").textContent = canc ? "Este horário foi cancelado." : t.pago ? "Pagamento concluído na InfinitePay. Se ainda não mandou, envie o comprovante ao barbeiro." : t.pagEm ? (soPix ? `Código Pix gerado em ${quando(t.pagEm)}. Cole no app do seu banco (Pix copia e cola) ou leia o QR acima.` : `Você foi para o pagamento em ${quando(t.pagEm)}. Se não concluiu, toque de novo no botão acima.`) : "Seu horário fica garantido após o pagamento e a confirmação do barbeiro no WhatsApp.";
+  const a = $("#aBarbearia"); a.href = waUrl(CONFIG.whatsapp, msgBarbearia(t)); a.hidden = canc;
+  const rc = $("#aRecibo"); rc.hidden = !t.pago || canc; rc.href = waUrl(CONFIG.whatsapp, msgBarbearia(t));
+  $("#aGcal").href = gcalUrl(t);
+  $("#aMeuWa").href = waUrl("55" + t.whatsapp, msgCliente(t));
+  const c = $("#aCancelar"); c.hidden = canc; c.href = waUrl(CONFIG.whatsapp, `Olá, ${CONFIG.nome}! Preciso cancelar o ticket #${t.code} (${t.servico}, ${diaLongo(t.dia)} às ${t.hora}). Obrigado!`);
+  mostrarStatusEmail(t);
+  prepararPng(t);
+  if (t.server) renderTicketServidor(t);
+}
+// Passo 4: encaminha para a InfinitePay e dispara os dados para o WhatsApp do barbeiro, no mesmo toque
+$("#bPagar").addEventListener("click", () => {
+  const t = atual(); if (!t || t.status === "cancelado") return;
+  if (t.server) {
+    if (!t.payUrl || reservaVencida(t)) return;
+    t.pagEm = new Date().toISOString(); salvarTickets();
+    store.set("pulse.pendente", { code: t.code, checkout_url: t.payUrl });
+    if (FRAMED) { window.open(t.payUrl, "_blank"); return; }
+    location.href = t.payUrl;   // direto para a InfinitePay, sem WhatsApp
+    return;
+  }
+  t.pagEm = new Date().toISOString(); t.enviado = true; t.enviadoEm = t.pagEm; salvarTickets(); atualizarConta();
+  const wa = waUrl(CONFIG.whatsapp, msgBarbearia(t)), pay = linkPagamento(t), temPay = temLinkPagamento(t), pix = !temPay && !!PIX.chave.trim();
+  const copiou = pix ? copiarAgora(pixPayload(t)) : false;
+  const w = window.open(wa, "_blank");
+  if (w) { try { w.opener = null; } catch (e) {} }
+  if (!temPay) {
+    if (!w) location.href = wa;
+    toast(pix ? (copiou ? "Código Pix copiado. Cole no app do seu banco para pagar." : "Use o botão Copiar código Pix e pague no app do seu banco.") : "Pagamento online em configuração. Combine o pagamento com o barbeiro no WhatsApp.");
+    renderTicket(); return;
+  }
+  if (!w || FRAMED) { S.fallback = t.code; renderTicket(); $("#payFallback").scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
+  renderTicket();
+  setTimeout(() => { location.href = pay; }, 350);
+});
+$("#bCopiar").addEventListener("click", async () => {
+  const t = atual(); if (!t) return;
+  const txt = t.server ? (t.payUrl || pixPayload(t)) : conteudoPagamento(t); if (!txt) return;
+  try { await navigator.clipboard.writeText(txt); toast(PIX.chave.trim() ? "Código Pix copiado. Cole no app do seu banco." : "Link de pagamento copiado."); }
+  catch (e) { $("#qrTexto").textContent = txt; toast("Não deu para copiar sozinho. Selecione o código acima e copie."); }
+});
+$("#aBarbearia").addEventListener("click", () => { const t = atual(); if (!t) return; t.enviado = true; t.enviadoEm = new Date().toISOString(); salvarTickets(); setTimeout(renderTicket, 400); });
+$("#aCancelar").addEventListener("click", () => { const t = atual(); if (!t || t.server) return; t.status = "cancelado"; salvarTickets(); atualizarConta(); setTimeout(renderTicket, 400); });
+
+/* imagem do ticket (canvas) */
+const pngs = new Map();
+function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function quebrar(g, txt, max) { const out = []; let l = ""; String(txt).split(" ").forEach(w => { const p = l ? l + " " + w : w; if (g.measureText(p).width > max && l) { out.push(l); l = w; } else l = p; }); if (l) out.push(l); return out; }
+async function desenhar(t) {
+  try { await Promise.all(["72px Anton", "italic 600 54px 'Cormorant Garamond'", "600 38px Inter", "500 26px Inter"].map(f => document.fonts.load(f))); } catch (e) {}
+  const W = 1080, H = 1720, X = 64, Y = 64, w = W - 128, h = H - 128, perf = 1150, L = X + 64, R = X + w - 64;
+  const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+  g.fillStyle = "#0B0C10"; g.fillRect(0, 0, W, H);
+  const gr = g.createLinearGradient(0, Y, 0, Y + h); gr.addColorStop(0, "#1B1D24"); gr.addColorStop(1, "#111217");
+  rr(g, X, Y, w, h, 44); g.fillStyle = gr; g.fill(); g.lineWidth = 3; g.strokeStyle = "rgba(212,175,55,.6)"; g.stroke();
+  g.fillStyle = "#0B0C10"; [X, X + w].forEach(cx => { g.beginPath(); g.arc(cx, perf, 38, 0, Math.PI * 2); g.fill(); });
+  g.setLineDash([16, 14]); g.strokeStyle = "rgba(212,175,55,.5)"; g.beginPath(); g.moveTo(X + 60, perf); g.lineTo(X + w - 60, perf); g.stroke(); g.setLineDash([]);
+  g.textBaseline = "alphabetic"; g.fillStyle = "#F3EFE6"; g.font = "72px Anton, Impact, sans-serif"; g.fillText("PULSE", L, Y + 130);
+  const pw = g.measureText("PULSE").width; g.fillStyle = "#D4AF37"; g.font = "italic 600 54px 'Cormorant Garamond', Georgia, serif"; g.fillText("Barber Rio", L + pw + 16, Y + 128);
+  g.fillStyle = "#A9A49B"; g.font = "500 26px Inter, Arial, sans-serif"; g.fillText("Código do ticket", L, Y + 215);
+  g.fillStyle = "#D4AF37"; g.font = "124px Anton, Impact, sans-serif"; g.fillText("#" + t.code, L, Y + 345);
+  const col = (R - L - 40) / 2, C2 = L + col + 40;
+  const campo = (lab, val, x, y, max) => { g.fillStyle = "#A9A49B"; g.font = "500 26px Inter, Arial, sans-serif"; g.fillText(lab, x, y); g.fillStyle = "#F3EFE6"; g.font = "600 38px Inter, Arial, sans-serif"; const ls = quebrar(g, val, max).slice(0, 2); ls.forEach((l, i) => g.fillText(l, x, y + 50 + i * 46)); return ls.length; };
+  let y = Y + 440;
+  campo("Cliente", t.nome, L, y, col); campo("WhatsApp", fmtPhone(t.whatsapp), C2, y, col); y += 140;
+  y += 140 + (campo("Serviço", `${t.servico} · ${durTxt(t.min)}`, L, y, R - L) - 1) * 46;
+  campo("Data", fmtDay(t.dia, { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" }), L, y, col); campo("Hora", t.hora, C2, y, col); y += 140;
+  campo("Conta no app", t.app ? "Membro VIP" : "Somente horário", L, y, col); campo("Valor", brl(t.preco), C2, y, col);
+  const canc = t.status === "cancelado", pagar = !canc && !t.pago && conteudoPagamento(t);
+  g.fillStyle = "#D4AF37"; g.font = "600 26px Inter, Arial, sans-serif"; g.fillText(canc ? "Cancelado" : t.pago ? "Pago na InfinitePay" : "Aguardando pagamento", L, perf - 52);
+  const qs = 400, qx = L, qy = perf + 70, m = makeQR(pagar || qrTexto(t)), n = m.length, mod = Math.floor((qs - 40) / n), off = (qs - mod * n) / 2;
+  rr(g, qx, qy, qs, qs, 22); g.fillStyle = "#FFFFFF"; g.fill(); g.fillStyle = "#0B0C10";
+  m.forEach((row, yy) => row.forEach((on, xx) => { if (on) g.fillRect(qx + off + xx * mod, qy + off + yy * mod, mod, mod); }));
+  const tx = qx + qs + 44, tw = R - tx; let ty = qy + 40;
+  g.fillStyle = "#F3EFE6"; g.font = "600 32px Inter, Arial, sans-serif"; quebrar(g, pagar ? "QR Code de pagamento (Pix ou cartão)" : "Mostre este QR na chegada", tw).forEach(l => { g.fillText(l, tx, ty); ty += 42; });
+  ty += 14; g.fillStyle = "#A9A49B"; g.font = "400 25px Inter, Arial, sans-serif"; quebrar(g, CONFIG.endereco, tw).slice(0, 5).forEach(l => { g.fillText(l, tx, ty); ty += 34; });
+  ty += 16; g.fillStyle = "#D4AF37"; g.font = "600 26px Inter, Arial, sans-serif"; g.fillText("WhatsApp " + CONFIG.whatsappLabel, tx, Math.min(ty, qy + qs - 4));
+  return c;
+}
+const pngKey = t => [t.code, t.status, t.pago ? 1 : 0, t.payUrl || "", t.app ? 1 : 0].join("|");
+function prepararPng(t) {
+  const k = pngKey(t);
+  if (pngs.has(k)) return pngs.get(k).p;
+  const rec = { blob: null };
+  rec.p = desenhar(t).then(c => new Promise(r => c.toBlob(b => { rec.blob = b; r(b); }, "image/png")));
+  pngs.set(k, rec);
+  return rec.p;
+}
+const blobPng = t => { const r = pngs.get(pngKey(t)); return r && r.blob; };
+function baixar(blob, nome) {
+  if (FRAMED) return false;
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  return true;
+}
+let imgUrl = "";
+function verImagem(blob) { if (imgUrl) URL.revokeObjectURL(imgUrl); imgUrl = URL.createObjectURL(blob); $("#imgTicket").src = imgUrl; mostrar("imagem"); }
+$("#bBaixar").addEventListener("click", async () => {
+  const t = atual(); if (!t) return;
+  const b = blobPng(t) || await prepararPng(t);
+  if (!b) { toast("Não deu para gerar a imagem neste navegador. Tire um print do ticket."); return; }
+  if (baixar(b, `ticket-${t.code}.png`)) toast("Ticket salvo. Confira seus downloads."); else verImagem(b);
+});
+$("#bIcs").addEventListener("click", () => {
+  const t = atual(); if (!t) return;
+  if (baixar(new Blob([icsTexto(t)], { type: "text/calendar;charset=utf-8" }), `pulse-${t.code}.ics`)) toast("Abra o arquivo para adicionar à agenda.");
+  else toast("Na prévia o download fica bloqueado. No site publicado ele abre a agenda.");
+});
+$("#bShare").addEventListener("click", async () => {
+  const t = atual(); if (!t) return;
+  if (!FRAMED && navigator.share) {
+    const data = { title: `Ticket #${t.code} · ${CONFIG.nome}`, text: textoSimples(t) }, b = blobPng(t);
+    if (b) { const f = new File([b], `ticket-${t.code}.png`, { type: "image/png" }); if (navigator.canShare && navigator.canShare({ files: [f] })) data.files = [f]; }
+    try { await navigator.share(data); return; } catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  $("#shTxt").textContent = textoSimples(t);
+  $("#shWa").href = "https://wa.me/?text=" + encodeURIComponent(msgCliente(t));
+  $("#shMail").href = `mailto:${encodeURIComponent(t.email || "")}?subject=${encodeURIComponent(`Ticket #${t.code} · ${CONFIG.nome}`)}&body=${encodeURIComponent(textoSimples(t))}`;
+  $("#shSms").href = "sms:?&body=" + encodeURIComponent(textoSimples(t));
+  mostrar("share");
+});
+$("#shCopy").addEventListener("click", async () => {
+  const t = atual(); if (!t) return;
+  try { await navigator.clipboard.writeText(textoSimples(t)); toast("Texto copiado."); } catch (e) { toast("Não deu para copiar. Selecione o texto e copie."); }
+});
+
+/* e-mail automático: só roda com as 3 chaves do EmailJS preenchidas */
+const emailLigado = () => !!(CONFIG.emailjs.publicKey && CONFIG.emailjs.serviceId && CONFIG.emailjs.templateId);
+async function enviarEmail(t) {
+  if (!emailLigado() || !t.email) return;
+  t.emailSt = "enviando"; mostrarStatusEmail(t);
+  try {
+    const r = await fetch("https://api.emailjs.com/api/v1.0/email/send", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+      service_id: CONFIG.emailjs.serviceId, template_id: CONFIG.emailjs.templateId, user_id: CONFIG.emailjs.publicKey,
+      template_params: { to_email: t.email, to_name: t.nome, ticket: "#" + t.code, servico: t.servico, barbeiro: t.barbeiro, data: diaLongo(t.dia), hora: t.hora, valor: brl(t.preco), local: CONFIG.endereco, whatsapp_barbearia: CONFIG.whatsappLabel, whatsapp_cliente: fmtPhone(t.whatsapp), mensagem: textoSimples(t) } }) });
+    if (!r.ok) throw new Error(String(r.status));
+    t.emailSt = "ok";
+  } catch (e) { t.emailSt = "falhou"; console.warn("[email]", e); }
+  salvarTickets(); if (S.atual === t.code) mostrarStatusEmail(t);
+}
+function mostrarStatusEmail(t) {
+  const el = $("#mailSt");
+  if (!emailLigado() || !t.email || !t.emailSt) { el.hidden = true; return; }
+  el.hidden = false; el.className = "mail-st" + (t.emailSt === "ok" ? " ok" : "");
+  el.textContent = t.emailSt === "ok" ? `Cópia enviada para ${t.email}.` : t.emailSt === "enviando" ? `Enviando cópia para ${t.email}…` : "Não deu para enviar o e-mail agora. Use Compartilhar.";
+}
+
+/* meus tickets */
+function renderLista() {
+  $("#listaOla").textContent = `Olá, ${perfil.nome.split(" ")[0]}`;
+  $("#who").innerHTML = `<b>${esc(perfil.nome)}</b>${esc(fmtPhone(perfil.whatsapp))}${perfil.email ? " · " + esc(perfil.email) : ""}${temApp() ? ` · <span class="vtag" style="color:var(--gold2)">Membro VIP ${esc(perfil.app.codigo)}</span>` : ""}`;
+  // Hoje ou futuro = sempre "Horário Marcado Ativo" (mesmo que a hora de hoje já tenha passado). Nunca vai para "Anteriores".
+  const hoje = nowZone().day, chave = t => t.dia + " " + t.hora, asc = (a, b) => chave(a) < chave(b) ? -1 : 1;
+  const ativos = tickets.filter(t => t.status !== "cancelado" && !reservaVencida(t) && t.dia >= hoje).sort(asc);
+  const cancelados = tickets.filter(t => (t.status === "cancelado" || reservaVencida(t)) && t.dia >= hoje).sort(asc);
+  const anteriores = tickets.filter(t => t.dia < hoje).sort((a, b) => -asc(a, b)).slice(0, 6);
+  const pill = (t, passado) => t.status === "cancelado" ? ["off", "Cancelado"] : t.pago ? ["ok", "Pago"] : reservaVencida(t) ? ["off", "Expirada"] : passado ? ["off", "Encerrado"] : t.pagEm ? ["", "Pagamento iniciado"] : ["", "Falta pagar"];
+  tickets.filter(t => t.server && t.dia >= hoje && !t.pago && t.status !== "cancelado" && (!t.checadoEm || Date.now() - t.checadoEm > 15000)).slice(0, 6).forEach(atualizarStatus);
+  const item = (t, cls, passado) => { const [pc, pt] = pill(t, passado); return `<button class="tli ${cls}" type="button" data-open="${esc(t.code)}"><b>#${esc(t.code)}</b><span>${esc(t.servico)}${t.app ? ' · <span class="vtag">VIP</span>' : ""}</span><span>${esc(fmtDay(t.dia, { weekday: "short", day: "2-digit", month: "2-digit" }))} às ${esc(t.hora)}${t.dia === hoje ? " · hoje" : ""}</span><span class="pill ${pc}">${pt}</span></button>`; };
+  $("#tlList").innerHTML = `<p class="grp ativo">Horário Marcado Ativo</p>` +
+    (ativos.length ? ativos.map(t => item(t, "ativo")).join("") : `<p class="empty">Nenhum horário marcado. Que tal agendar agora?</p>`) +
+    (cancelados.length ? `<p class="grp">Cancelados e não pagos</p>${cancelados.map(t => item(t, "")).join("")}` : "") +
+    (anteriores.length ? `<p class="grp">Anteriores</p>${anteriores.map(t => item(t, "", true)).join("")}` : "");
+  const s = $("#bSair"); s.dataset.armed = ""; s.textContent = "Sair deste aparelho";
+}
+
+/* App da barbearia (#/app): conta VIP e prêmios mensais */
+const PREMIOS = `<div class="prem"><div><svg class="ic"><use href="#i-scissors"/></svg>Cortes grátis</div><div><svg class="ic"><use href="#i-gift"/></svg>Produtos</div><div><svg class="ic"><use href="#i-crown"/></svg>Combos</div></div>`;
+function renderApp() {
+  const mes = new Intl.DateTimeFormat("pt-BR", { timeZone: CONFIG.fuso, month: "long", year: "numeric" }).format(new Date());
+  if (temApp()) {
+    const desde = new Intl.DateTimeFormat("pt-BR", { timeZone: CONFIG.fuso, day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date(perfil.app.desde));
+    $("#appBody").innerHTML = `<div class="club"><svg class="ic"><use href="#i-crown"/></svg><small>Pulse Club · Membro VIP</small><div class="nm">${esc(perfil.nome)}</div><div class="cd">${esc(perfil.app.codigo)}</div><p>Conta ativa desde ${desde}. Você está concorrendo aos prêmios de <b>${esc(mes)}</b>.</p></div>${PREMIOS}
+      <p class="warn">Sorteios todo mês para quem tem conta no aplicativo da barbearia. Mantenha seu WhatsApp atualizado.</p>
+      <div class="btns"><button class="btn btn-gold" type="button" data-book="">Novo agendamento</button><button class="btn btn-ghost" type="button" data-go="lista">Meus tickets</button></div>`;
+  } else {
+    $("#appBody").innerHTML = `<p class="sub">Crie sua conta grátis no aplicativo da barbearia e concorra a prêmios todo mês.</p>${PREMIOS}
+      <button class="vip" type="button" id="bCriarApp"><strong>Criar a minha conta no aplicativo da barbearia</strong><svg class="ic"><use href="#i-arrow"/></svg></button>
+      <div class="alerta" role="note">⚠️ <b>ALERTA:</b> Ao criar sua conta no aplicativo da barbearia, você concorre a <b>PRÊMIOS TODO MÊS</b> (cortes grátis, produtos e combos)! Para participar dos sorteios mensais, é obrigatório ter o aplicativo.</div>`;
+    $("#bCriarApp").addEventListener("click", () => {
+      if (!perfil) { S.depois = "app"; mostrar("dados"); return; }
+      ativarApp(); renderApp(); toast("Conta criada no app. Você já concorre aos prêmios do mês.");
+    });
+  }
+}
+
+
+/* ---------- indicação de amigo: ?ref=PULSE-XXXX fica guardado 30 dias ---------- */
+const K_REF = "pulse.ref";
+function refAtual() { const r = store.get(K_REF, null); return r && r.code && Date.now() - r.em < 30 * 864e5 ? r.code : ""; }
+{
+  const r = new URLSearchParams(location.search).get("ref");
+  if (r && /^PULSE-[A-Z0-9]{4}$/i.test(r.trim())) store.set(K_REF, { code: r.trim().toUpperCase(), em: Date.now() });
+}
+
+/* ---------- prêmio do mês com contagem regressiva ---------- */
+function fimDoMesLocal() {
+  const n = nowZone(), [y, m] = n.day.split("-").map(Number), ult = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  return `${y}-${pad(m)}-${pad(ult)}T23:59:59-03:00`;
+}
+let PM_FIM = Date.parse(fimDoMesLocal()), pmTimer = 0;
+function tickPremio() {
+  const ms = Math.max(0, PM_FIM - Date.now()), s = Math.floor(ms / 1000);
+  $("#cdD").textContent = pad(Math.floor(s / 86400)); $("#cdH").textContent = pad(Math.floor(s % 86400 / 3600));
+  $("#cdM").textContent = pad(Math.floor(s % 3600 / 60)); $("#cdS").textContent = pad(s % 60);
+  if (!ms) { clearInterval(pmTimer); $("#pmCd").setAttribute("aria-label", "Sorteio hoje"); }
+}
+function montarPremio(pm) {
+  if (pm && pm.premio) $("#pmPremio").textContent = pm.premio;
+  if (pm && pm.fim && !isNaN(Date.parse(pm.fim))) PM_FIM = Date.parse(pm.fim);
+  $("#pmMes").textContent = new Intl.DateTimeFormat("pt-BR", { timeZone: CONFIG.fuso, month: "long" }).format(new Date(PM_FIM));
+  const ref = refAtual();
+  if (logadoNoApp()) {
+    const b = $("#pmBtn"); b.href = "/app/#premios"; b.firstChild.textContent = "Você já está participando · Abrir meu app ";
+  } else $("#pmBtn").href = "/entrar/?modo=criar" + (ref ? "&ref=" + encodeURIComponent(ref) : "");
+  $("#pmInfo").textContent = pm && pm.participantes >= 10 ? `${pm.participantes} membros já participando` : "Conta grátis · leva 1 minuto";
+  if (pm && pm.ultimo && pm.ultimo.ganhador) {
+    const mes = new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", month: "long" }).format(new Date(pm.ultimo.mes + "T12:00:00Z"));
+    $("#pmLast").innerHTML = `Ganhador de ${esc(mes)}: <b>${esc(pm.ultimo.ganhador)}</b> · ${esc(pm.ultimo.premio)}`;
+    $("#pmLast").hidden = false;
+  }
+  tickPremio(); clearInterval(pmTimer); pmTimer = setInterval(tickPremio, 1000);
+}
+
+/* ---------- avaliações reais (a seção só aparece quando existe avaliação) ---------- */
+const dataMesAno = d => new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", month: "short", year: "numeric" }).format(new Date(d + "T12:00:00Z")).replace(".", "");
+function montarAvaliacoes(av) {
+  if (!av || !av.total || !av.lista || !av.lista.length) { $("#avaliacoes").hidden = true; return; }
+  const media = Number(av.media || 0);
+  $("#avTitulo").textContent = media >= 4.95 ? "Avaliações 5 estrelas" : "Avaliações dos clientes";
+  $("#avNota").textContent = `${media.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ★ · ${av.total} ${av.total === 1 ? "avaliação" : "avaliações"}`;
+  $("#avList").innerHTML = av.lista.slice(0, 6).map(r => `<figure class="av" style="margin:0">
+    <div class="av-st" aria-label="${r.nota} de 5 estrelas">${"★".repeat(r.nota)}${"☆".repeat(5 - r.nota)}</div>
+    <q>${esc(r.texto)}</q>
+    <small><b>${esc(r.nome)}</b>${r.servico ? " · " + esc(r.servico) : ""}${r.dia ? " · " + esc(dataMesAno(r.dia)) : ""}</small>
+  </figure>`).join("");
+  $("#avaliacoes").hidden = false;
+}
+
+/* ---------- Assinatura Pulse Club VIP ---------- */
+function montarClube() {
+  if (!PLANOS.length) { $("#clube").hidden = true; return; }
+  $("#planos").innerHTML = PLANOS.map(p => `<article class="plano ${p.destaque ? "top" : ""}">
+    ${p.destaque ? `<span class="plano-flag">👑 Mais completo</span>` : ""}
+    <h3>${esc(p.nome)}</h3><p class="plano-d">${esc(p.descricao || "")}</p>
+    <div class="plano-p"><small>R$</small>${precoTxt(p.preco)}<span>/mês</span></div>
+    <ul>${(p.cobre || []).map(id => svcById(id)).filter(Boolean).map(sv => `<li>${esc(sv.nome)}</li>`).join("")}<li>Quantas vezes quiser em 30 dias</li></ul>
+    <div class="btns"><button class="btn btn-gold btn-block" type="button" data-assinar="${esc(p.id)}">Assinar via InfinitePay</button>
+    <a class="btn btn-ghost btn-block" href="${waUrl(CONFIG.whatsapp, `Olá! Quero saber mais sobre o plano ${p.nome} (R$ ${precoTxt(p.preco)}/mês) da Pulse Barber Rio.`)}" target="_blank" rel="noopener">Tirar dúvidas no WhatsApp</a></div>
+  </article>`).join("");
+  $("#clube").hidden = false;
+}
+let planoEscolhido = null;
+$("#planos").addEventListener("click", e => {
+  const b = e.target.closest("[data-assinar]"); if (!b) return;
+  planoEscolhido = PLANOS.find(p => p.id === b.dataset.assinar); if (!planoEscolhido) return;
+  $("#clTit").textContent = "Assinar " + planoEscolhido.nome;
+  $("#clSub").textContent = `R$ ${precoTxt(planoEscolhido.preco)} por 30 dias. Pagamento seguro na InfinitePay (Pix ou cartão).`;
+  $("#clNome").value = (perfil && perfil.nome) || ""; $("#clWa").value = (perfil && perfil.whatsapp) ? fmtPhone(perfil.whatsapp) : ""; $("#clEmail").value = (perfil && perfil.email) || "";
+  $("#clErro").hidden = true;
+  try { $("#dClube").showModal(); } catch (err) { $("#dClube").setAttribute("open", ""); }
+});
+$("#clFechar").addEventListener("click", () => $("#dClube").close());
+$("#fClube").addEventListener("submit", async e => {
+  e.preventDefault();
+  const nome = $("#clNome").value.trim().replace(/\s+/g, " "), whatsapp = $("#clWa").value.replace(/\D/g, ""), email = $("#clEmail").value.trim().toLowerCase();
+  const erro = m => { $("#clErro").textContent = m; $("#clErro").hidden = !m; };
+  if (nome.length < 3 || !nome.includes(" ")) return erro("Escreva nome e sobrenome.");
+  if (!/^(55)?\d{10,11}$/.test(whatsapp)) return erro("Confira o WhatsApp com DDD.");
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return erro("Confira o e-mail.");
+  const b = $("#clIr"); b.disabled = true; b.textContent = "Gerando o pagamento…"; erro("");
+  try {
+    const r = await apiFetch("/assinatura", { method: "POST", body: { plano: planoEscolhido.id, nome, whatsapp, email, site: $("#clSite").value } });
+    if (!r.checkout_url) throw new Error("Não deu para gerar o link agora. Fale com a barbearia no WhatsApp.");
+    store.set("pulse.assinatura", { code: r.codigo, plano: r.plano, valor: r.valor, email, nome, em: Date.now() });
+    location.href = r.checkout_url;
+  } catch (err) { erro(err.message); b.disabled = false; b.textContent = "Ir para o pagamento"; }
+});
+
+/* ---------- catálogo do banco: preços e duração sempre iguais aos do app do barbeiro ---------- */
+async function carregarCatalogo() {
+  try {
+    const c = await apiFetch("/catalogo");
+    if (Array.isArray(c.servicos) && c.servicos.length) {
+      let mudou = false;
+      c.servicos.forEach(x => {
+        const s = svcById(x.id);
+        if (s && (s.preco !== x.preco || s.min !== x.duracao || s.nome !== x.nome)) { s.preco = x.preco; s.min = x.duracao; s.nome = x.nome; if (x.descricao) s.desc = x.descricao; mudou = true; }
+      });
+      if (mudou) { renderTabela(); renderGaleria(document.querySelector(".tab[aria-selected=true]")?.dataset.cat || "todos"); }
+    }
+    if (Array.isArray(c.servicos)) { const ad = c.servicos.filter(x => x.adicional).map(x => x.id); if (ad.length) ADICIONAIS = ad; }
+    if (Array.isArray(c.produtos)) PRODUTOS = c.produtos.map(p => ({ id: p.id, nome: p.nome, preco: p.preco, descricao: p.descricao }));
+    if (Array.isArray(c.planos)) { PLANOS = c.planos; montarClube(); }
+    montarPremio(c.premio_mes);
+    montarAvaliacoes(c.avaliacoes);
+  } catch (e) { montarPremio(null); }
+}
+
+/* rotas: #/app abre o app, #/tickets abre Meus tickets */
+function rota() {
+  if (window.rotaPulse && window.rotaPulse()) return;
+  if (location.hash === "#/tickets") abrir(perfil ? "lista" : "dados");
+}
+window.addEventListener("hashchange", rota);
+
+/* volta da InfinitePay (link com valor exato): marca o ticket como pago */
+function retornoPagamento() {
+  let q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
+  const code = q.get("order_nsu"); if (!code) return;
+  const t = tickets.find(x => x.code === code);
+  if (t && (q.get("transaction_nsu") || q.get("receipt_url"))) {
+    t.pago = true; t.pagoEm = new Date().toISOString(); t.recibo = q.get("receipt_url") || ""; t.metodo = q.get("capture_method") || ""; salvarTickets();
+  }
+  try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+  if (t) { S.atual = t.code; abrir("ticket"); if (t.pago) toast("Pagamento concluído na InfinitePay. Obrigado!"); }
+}
+$("#tlList").addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) { S.atual = b.dataset.open; mostrar("ticket"); } });
+$("#bSair").addEventListener("click", e => {
+  const b = e.currentTarget;
+  if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = "Toque de novo para apagar seus dados e tickets deste aparelho"; return; }
+  store.del(K_PERFIL); store.del(K_TICKETS); perfil = null; tickets = []; S.atual = "";
+  atualizarConta(); fechar(); toast("Pronto. Seus dados foram apagados deste aparelho.");
+});
+
+renderGaleria("todos");
+atualizarConta();
+montarPremio(null);
+carregarCatalogo();
+rota();
+{ // ?agendar=1 (vindo do app) abre o agendamento; ?servico=<id> já escolhe o serviço
+  const q = new URLSearchParams(location.search);
+  if (q.get("agendar") || q.get("servico")) { agendar(q.get("servico") || ""); try { history.replaceState(null, "", location.pathname); } catch (e) {} }
+}
+}
+</script>
+</body>
+</html>
