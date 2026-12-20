@@ -7,6 +7,14 @@
 <meta name="claude:search" content="Site de barbearia com galeria de estilos, menu de serviços com preços, mapa e WhatsApp, e agendamento em 4 passos com login no app (Google ou e-mail) e pagamento InfinitePay com QR Code Pix. Agenda única na nuvem, a mesma do painel do barbeiro, com horários livres em tempo real. App do cliente claro com abas: próximo corte, cartão fidelidade com selos, sorteio do mês, histórico de gastos e ficha de estilo. Visual escuro com dourado.">
 <meta name="description" content="Pulse Barber Rio: barbearia com atendimento exclusivo e hora marcada em São João de Meriti. Agende online, pague pelo app e acumule selos no cartão fidelidade.">
 <meta name="theme-color" content="#0B0C10">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icone-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pulse Barber">
+<meta name="application-name" content="Pulse Barber">
 <meta property="og:title" content="Agendamento Pulse Barber Rio">
 <meta property="og:description" content="Escolha serviço, dia e horário e receba seu ticket com QR Code e confirmação pelo WhatsApp.">
 <meta property="og:locale" content="pt_BR">
@@ -2894,6 +2902,131 @@ if (!MODO_NUVEM) retornoPagamento();
 rota();
 if (MODO_NUVEM) iniciarNuvem();
 }
+</script>
+<!-- ===== App instalável (PWA): instalar no celular, abrir direto no app, funcionar sem internet ===== -->
+<style>
+.pwa-bn{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:80;display:flex;align-items:center;gap:12px;max-width:520px;margin:0 auto;padding:12px 10px 12px 12px;border-radius:18px;background:rgba(18,20,25,.97);color:#F3EFE6;border:1px solid rgba(212,175,55,.45);box-shadow:0 22px 44px -14px rgba(0,0,0,.85);font:15px/1.35 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transform:translateY(160%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.pwa-bn.on{transform:none}
+.pwa-bn.em-app{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.pwa-bn img{flex:none;width:46px;height:46px;border-radius:12px}
+.pwa-bn .tx{flex:1}
+.pwa-bn b{display:block;font-weight:700}
+.pwa-bn small{display:block;font-size:13px;color:#A9A49B}
+.pwa-bn .ok{flex:none;border:0;border-radius:999px;padding:10px 16px;font:700 14px Inter,system-ui,sans-serif;color:#141007;background:linear-gradient(180deg,#FFE082 0%,#D4AF37 100%);cursor:pointer}
+.pwa-bn .x{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#A9A49B;font-size:22px;line-height:1;cursor:pointer}
+.pwa-dl{border:0;padding:0;max-width:min(440px,calc(100% - 24px));border-radius:20px;background:#121419;color:#F3EFE6;box-shadow:0 30px 60px -20px rgba(0,0,0,.9)}
+.pwa-dl::backdrop{background:rgba(0,0,0,.7)}
+.pwa-dl .in{padding:22px 20px 18px;font:15.5px/1.5 Inter,system-ui,sans-serif}
+.pwa-dl h3{margin:0 0 6px;font:400 30px/1.05 Anton,Impact,"Arial Narrow",sans-serif;letter-spacing:.01em}
+.pwa-dl p{margin:0 0 14px;color:#A9A49B}
+.pwa-dl ol{margin:0 0 18px;padding:0;list-style:none;counter-reset:p}
+.pwa-dl li{counter-increment:p;display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
+.pwa-dl li::before{content:counter(p);flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(212,175,55,.16);color:#F0D58A;font-weight:700}
+.pwa-dl svg{width:20px;height:20px;vertical-align:-4px;color:#F0D58A}
+.pwa-dl .ok{width:100%;border:0;border-radius:999px;padding:13px;font:700 15px Inter,system-ui,sans-serif;color:#141007;background:linear-gradient(180deg,#FFE082 0%,#D4AF37 100%);cursor:pointer}
+.pwa-link{background:none;border:0;padding:0;color:#F0D58A;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+</style>
+<div class="pwa-bn" id="pwaBn" role="region" aria-label="Instalar o app" hidden>
+  <img src="/assets/icone-192.png" alt="" width="46" height="46">
+  <div class="tx"><b>Baixe o app da Pulse</b><small>Agende em 2 toques e acompanhe seus selos.</small></div>
+  <button class="ok" type="button" id="pwaOk">Instalar</button>
+  <button class="x" type="button" id="pwaX" aria-label="Agora não">×</button>
+</div>
+<dialog class="pwa-dl" id="pwaDl" aria-labelledby="pwaDlT">
+  <div class="in">
+    <h3 id="pwaDlT">Instalar o app</h3>
+    <p id="pwaDlSub">Leva 10 segundos e o ícone da Pulse fica na tela do seu celular.</p>
+    <ol id="pwaPassos"></ol>
+    <button class="ok" type="button" id="pwaDlOk">Entendi</button>
+  </div>
+</dialog>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const bn = $("#pwaBn"), dl = $("#pwaDl");
+  const ua = navigator.userAgent || "";
+  const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const appEmbutido = /FBAN|FBAV|Instagram|Line\/|WhatsApp|TikTok/i.test(ua);
+  const instalado = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const K = "pulse.pwa.adiado";
+  let pedido = null, mostrado = false;
+
+  // service worker: o app abre mesmo sem internet e pode ser instalado
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch((e) => console.warn("[pwa]", e)));
+  }
+
+  // aberto pelo ícone: quem já tem conta cai direto no app; atalho "Agendar" abre o agendamento
+  const q = new URLSearchParams(location.search);
+  if (q.get("origem") === "app" || instalado()) {
+    let temSessao = false;
+    try { temSessao = !!JSON.parse(localStorage.getItem("pulse.sb.sessao.v1") || "null"); } catch (e) {}
+    if (q.get("atalho") === "agendar") addEventListener("load", () => setTimeout(() => { const b = document.querySelector("[data-book='']"); if (b) b.click(); }, 400));
+    else if (!location.hash && temSessao) location.replace("#/app");
+    if (q.has("origem")) { q.delete("origem"); q.delete("atalho"); try { history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); } catch (e) {} }
+  }
+
+  const adiado = () => { try { return Date.now() - Number(localStorage.getItem(K) || 0) < 7 * 864e5; } catch (e) { return false; } };
+  const podeOferecer = () => !instalado() && !appEmbutido && (pedido || ios);
+  function mostrarBanner() {
+    if (mostrado || adiado() || !podeOferecer() || document.querySelector("dialog[open]")) return;
+    mostrado = true;
+    bn.hidden = false;
+    bn.classList.toggle("em-app", !!document.querySelector("#ax:not([hidden])"));
+    requestAnimationFrame(() => requestAnimationFrame(() => bn.classList.add("on")));
+  }
+  function esconder() { bn.classList.remove("on"); setTimeout(() => { bn.hidden = true; }, 400); }
+  const ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  function instrucoes() {
+    const passos = ios ? [
+      `Toque em <b>Compartilhar</b> ${ic('<path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>')} na barra do Safari.`,
+      `Role e toque em <b>Adicionar à Tela de Início</b> ${ic('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>')}.`,
+      "Toque em <b>Adicionar</b>. Pronto: o app da Pulse fica junto dos seus outros apps."
+    ] : [
+      `Toque no menu ${ic('<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>')} do navegador.`,
+      "Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.",
+      "Confirme. O ícone da Pulse aparece na tela do celular."
+    ];
+    $("#pwaDlSub").textContent = ios && !/safari/i.test(ua) ? "No iPhone, abra este site no Safari para instalar o app." : "Leva 10 segundos e o ícone da Pulse fica na tela do seu celular.";
+    $("#pwaPassos").innerHTML = passos.map((p) => `<li><span>${p}</span></li>`).join("");
+    try { dl.showModal(); } catch (e) { dl.setAttribute("open", ""); }
+  }
+  async function instalar() {
+    if (pedido) {
+      const p = pedido; pedido = null;
+      p.prompt();
+      try { await p.userChoice; } catch (e) {}
+      esconder();
+      return;
+    }
+    esconder();
+    instrucoes();
+  }
+  window.pulseInstalarApp = instalar;
+
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); pedido = e; if (location.hash.startsWith("#/app")) setTimeout(mostrarBanner, 1500); });
+  addEventListener("appinstalled", () => { pedido = null; esconder(); try { localStorage.setItem(K, String(Date.now() + 3650 * 864e5)); } catch (e) {} });
+  $("#pwaOk").addEventListener("click", instalar);
+  $("#pwaX").addEventListener("click", () => { try { localStorage.setItem(K, String(Date.now())); } catch (e) {} esconder(); });
+  $("#pwaDlOk").addEventListener("click", () => dl.close());
+  dl.addEventListener("click", (e) => { if (e.target === dl) dl.close(); });
+
+  // quando oferecer: ao abrir o app do cliente, depois de rolar boa parte do site ou após 25 segundos
+  addEventListener("hashchange", () => { if (location.hash.startsWith("#/app")) setTimeout(mostrarBanner, 1500); });
+  if (location.hash.startsWith("#/app")) setTimeout(mostrarBanner, 2500);
+  let rolou = false;
+  addEventListener("scroll", () => { if (!rolou && scrollY > document.documentElement.scrollHeight * 0.4) { rolou = true; mostrarBanner(); } }, { passive: true });
+  setTimeout(mostrarBanner, 25000);
+
+  // link "Baixar o app" no rodapé
+  const rod = document.querySelector("footer .wrap");
+  if (rod && !instalado()) {
+    const s = document.createElement("span");
+    s.innerHTML = '<button class="pwa-link" type="button">Baixar o app no celular</button>';
+    s.firstChild.addEventListener("click", instalar);
+    rod.appendChild(s);
+  }
+})();
 </script>
 </body>
 </html>

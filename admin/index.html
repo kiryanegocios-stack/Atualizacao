@@ -1,0 +1,2335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0C10">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Pulse Barbeiro</title>
+<link rel="manifest" href="/admin/manifest.webmanifest">
+<link rel="icon" href="/admin/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/admin/icone-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Barbeiro">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#0B0C10;--bg2:#101217;--card:#15181F;--card2:#1B1F28;--linha:rgba(255,255,255,.09);--linha2:rgba(255,255,255,.16);
+  --txt:#F3EFE6;--mut:#A9A49B;--mut2:#7D786F;
+  --ouro:#D4AF37;--ouro2:#F0D58A;--ouroG:linear-gradient(180deg,#FFE082 0%,#D4AF37 100%);
+  --verde:#3FB950;--azul:#58A6FF;--amb:#E3A008;--verm:#F05252;--cinza:#6E7681;
+  --r:16px;--sombra:0 22px 44px -18px rgba(0,0,0,.85);
+  --topo:64px;--abas:66px;--seg-b:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--txt);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--ouro2)}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+.disp{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;letter-spacing:.01em}
+.mut{color:var(--mut)}
+.peq{font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- entrar ---------- */
+.entrar{min-height:100dvh;display:grid;place-items:center;padding:28px 20px calc(28px + var(--seg-b));background:radial-gradient(120% 60% at 50% -10%,rgba(212,175,55,.22),transparent 60%),var(--bg)}
+.entrar-box{width:100%;max-width:380px}
+.marca{display:flex;flex-direction:column;align-items:center;margin-bottom:6px}
+.marca-p{font:400 64px/0.95 Anton,Impact,sans-serif;letter-spacing:.02em;background:var(--ouroG);-webkit-background-clip:text;background-clip:text;color:transparent}
+.marca-s{font-weight:700;font-size:12px;letter-spacing:.42em;color:var(--ouro2);margin-top:6px;padding-left:.42em}
+.entrar-sub{text-align:center;color:var(--mut);margin:14px 0 26px}
+.entrar form{display:grid;gap:14px}
+
+/* ---------- campos ---------- */
+.campo{display:grid;gap:6px;font-weight:600;font-size:13.5px;color:var(--mut)}
+.campo>span{display:flex;justify-content:space-between;gap:8px}
+.campo input,.campo select,.campo textarea,.inp{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--linha2);background:#0F1116;color:var(--txt);font-weight:500;font-size:16px;outline:none;transition:border-color .15s,box-shadow .15s}
+.campo textarea{min-height:88px;resize:vertical;line-height:1.4}
+.campo select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.campo input:focus,.campo select:focus,.campo textarea:focus,.inp:focus{border-color:var(--ouro);box-shadow:0 0 0 3px rgba(212,175,55,.22)}
+.campo small{font-weight:500;color:var(--mut2)}
+.linha2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.linha3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.chave{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:6px 0;border-bottom:1px solid var(--linha);font-weight:600}
+.chave:last-child{border-bottom:0}
+.chave small{display:block;font-weight:500;color:var(--mut)}
+.sw{position:relative;flex:none;width:52px;height:30px}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.sw i{position:absolute;inset:0;border-radius:99px;background:#2A2E37;transition:background .2s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#E8E4DA;transition:transform .2s}
+.sw input:checked+i{background:var(--ouro)}
+.sw input:checked+i::after{transform:translateX(22px);background:#141007}
+.sw input:focus-visible+i{box-shadow:0 0 0 3px rgba(212,175,55,.35)}
+
+/* ---------- botões ---------- */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 16px;border-radius:999px;border:1px solid var(--linha2);background:var(--card2);color:var(--txt);font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap;transition:transform .08s,opacity .15s,background .15s}
+.bt:active{transform:scale(.97)}
+.bt[disabled]{opacity:.55;pointer-events:none}
+.bt.ocupado{position:relative;color:transparent!important}
+.bt.ocupado::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--txt);border-right-color:transparent;animation:gira .7s linear infinite}
+.bt-ouro.ocupado::after{border-color:#141007;border-right-color:transparent}
+.bt-ouro{background:var(--ouroG);border-color:transparent;color:#141007}
+.bt-verde{background:rgba(63,185,80,.16);border-color:rgba(63,185,80,.5);color:#7EE38C}
+.bt-azul{background:rgba(88,166,255,.14);border-color:rgba(88,166,255,.45);color:#9CCBFF}
+.bt-verm{background:rgba(240,82,82,.12);border-color:rgba(240,82,82,.45);color:#FF9A9A}
+.bt-amb{background:rgba(227,160,8,.14);border-color:rgba(227,160,8,.5);color:#FFD166}
+.bt-lg{min-height:54px;font-size:16px;width:100%}
+.bt-bloco{width:100%}
+.bt-pq{min-height:36px;padding:6px 12px;font-size:13px}
+.bt svg{width:18px;height:18px;flex:none}
+.bt-link{background:none;border:0;padding:8px;color:var(--ouro2);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.bts{display:flex;flex-wrap:wrap;gap:8px}
+.bts .bt{flex:1 1 calc(50% - 8px)}
+.ic{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--txt)}
+.ic:active{background:rgba(255,255,255,.08)}
+.ic svg{width:22px;height:22px}
+.badge{position:absolute;top:4px;right:3px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--verm);color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* ---------- casca do app ---------- */
+.topo{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;min-height:var(--topo);padding:calc(8px + env(safe-area-inset-top,0px)) 8px 8px 16px;background:rgba(11,12,16,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--linha)}
+.topo-tit{flex:1;min-width:0}
+.topo h1{margin:0;font:400 27px/1 Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.topo-sub{display:block;margin-top:3px;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ao-vivo{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--mut2);padding:0 4px}
+.ao-vivo::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cinza)}
+.ao-vivo.on{color:#7EE38C}
+.ao-vivo.on::before{background:var(--verde);box-shadow:0 0 0 0 rgba(63,185,80,.6);animation:pulsa 2s infinite}
+@keyframes pulsa{70%{box-shadow:0 0 0 7px rgba(63,185,80,0)}100%{box-shadow:0 0 0 0 rgba(63,185,80,0)}}
+main{padding:14px 14px calc(var(--abas) + 96px + var(--seg-b));max-width:760px;margin:0 auto}
+.abas{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + var(--seg-b));background:rgba(13,14,19,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--linha)}
+.abas a{display:grid;justify-items:center;gap:3px;padding:7px 0 5px;border-radius:12px;color:var(--mut2);text-decoration:none;font-size:11.5px;font-weight:700}
+.abas a svg{width:24px;height:24px}
+.abas a.on{color:var(--ouro2)}
+.abas a.on svg{filter:drop-shadow(0 0 10px rgba(212,175,55,.45))}
+.fab{position:fixed;right:16px;bottom:calc(var(--abas) + 16px + var(--seg-b));z-index:31;width:60px;height:60px;border-radius:50%;border:0;background:var(--ouroG);color:#141007;box-shadow:0 14px 30px -8px rgba(212,175,55,.55),0 8px 20px -8px rgba(0,0,0,.9);display:grid;place-items:center}
+.fab svg{width:28px;height:28px}
+.fab:active{transform:scale(.95)}
+.carregando{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg)}
+.carregando::after{content:"";width:34px;height:34px;border-radius:50%;border:3px solid var(--ouro);border-right-color:transparent;animation:gira .8s linear infinite}
+
+/* ---------- blocos comuns ---------- */
+.sec{margin:22px 0 10px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sec h2{margin:0;font:400 20px/1.1 Anton,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.sec .mut{font-size:13px}
+.cartao{background:var(--card);border:1px solid var(--linha);border-radius:var(--r);padding:14px}
+.cartao+.cartao{margin-top:10px}
+.lista{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.vazio{padding:26px 16px;text-align:center;color:var(--mut);border:1px dashed var(--linha2);border-radius:var(--r)}
+.vazio b{display:block;color:var(--txt);margin-bottom:4px}
+.erro-caixa{padding:16px;border-radius:var(--r);background:rgba(240,82,82,.08);border:1px solid rgba(240,82,82,.35);color:#FFB4B4}
+.chip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid transparent}
+.c-ouro{background:rgba(212,175,55,.14);color:var(--ouro2);border-color:rgba(212,175,55,.35)}
+.c-verde{background:rgba(63,185,80,.14);color:#7EE38C;border-color:rgba(63,185,80,.35)}
+.c-azul{background:rgba(88,166,255,.13);color:#9CCBFF;border-color:rgba(88,166,255,.35)}
+.c-amb{background:rgba(227,160,8,.14);color:#FFD166;border-color:rgba(227,160,8,.4)}
+.c-verm{background:rgba(240,82,82,.13);color:#FF9A9A;border-color:rgba(240,82,82,.38)}
+.c-cinza{background:rgba(110,118,129,.16);color:#B5BCC6;border-color:rgba(110,118,129,.35)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.seg{display:flex;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--linha)}
+.seg button{flex:1;min-height:38px;border:0;border-radius:999px;background:transparent;color:var(--mut);font-weight:700;font-size:14px}
+.seg button.on{background:var(--card2);color:var(--txt);box-shadow:inset 0 0 0 1px var(--linha2)}
+.busca{position:relative}
+.busca svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--mut2)}
+.busca .inp{padding-left:42px}
+
+/* ---------- agenda ---------- */
+.dias{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -14px;padding:2px 14px 10px;scrollbar-width:none}
+.dias::-webkit-scrollbar{display:none}
+.dia{position:relative;flex:none;scroll-snap-align:center;width:58px;padding:8px 0 9px;border-radius:14px;border:1px solid var(--linha);background:var(--card);color:var(--txt);text-align:center}
+.dia small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.dia b{display:block;font-size:21px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.dia i{position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--ouro)}
+.dia.fechado{opacity:.45}
+.dia.on{background:var(--ouroG);border-color:transparent;color:#141007}
+.dia.on small{color:#3B2F0B}
+.dia.on i{background:#141007}
+.dia-cal{position:relative;display:grid;place-items:center}
+.dia-cal svg{width:22px;height:22px;color:var(--ouro2)}
+.dia-cal input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.ag-ctl{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.ag-ctl .seg{flex:1}
+.resumo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.res{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:10px 12px}
+.res small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.res b{display:block;font-size:19px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aviso-dia{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(110,118,129,.12);border:1px solid var(--linha2);color:var(--mut);margin:10px 0}
+.aviso-dia svg{width:20px;height:20px;flex:none}
+.atencao{border-radius:var(--r);border:1px solid rgba(227,160,8,.45);background:linear-gradient(180deg,rgba(227,160,8,.1),rgba(227,160,8,.03));padding:12px 14px;margin:12px 0}
+.atencao summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800;color:#FFD166;min-height:28px}
+.atencao summary::-webkit-details-marker{display:none}
+.atencao summary svg{width:18px;height:18px;flex:none}
+.atencao summary .abre{margin-left:auto;font-size:13px;font-weight:700;color:var(--mut)}
+.atencao[open] summary .abre::after{content:"esconder"}
+.atencao:not([open]) summary .abre::after{content:"mostrar"}
+.at-item{display:grid;gap:6px;padding:10px 0;border-top:1px solid rgba(227,160,8,.2)}
+.atencao[open] summary+.at-item{margin-top:6px}
+.at-item p{margin:0;font-size:14px}
+.bts3{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:8px}
+.bts3 .bt{min-height:38px;padding:6px 10px;font-size:13px}
+.tl{display:grid;gap:8px;margin-top:8px}
+.tl-hora{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;color:var(--txt);padding-top:12px}
+.tl-hora small{display:block;font-size:11.5px;font-weight:600;color:var(--mut2)}
+.tl-l{display:grid;grid-template-columns:54px 1fr;gap:10px}
+.ag{position:relative;display:block;width:100%;text-align:left;padding:12px 12px 12px 16px;border-radius:14px;border:1px solid var(--linha);background:var(--card);color:var(--txt);overflow:hidden}
+.ag::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--cor,var(--ouro))}
+.ag:active{background:var(--card2)}
+.ag-t{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ag-n{font-weight:800;font-size:16px;line-height:1.25}
+.ag-s{color:var(--mut);font-size:13.5px;margin-top:2px}
+.ag-v{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ag .chips{margin-top:8px}
+.ag.st-cancelled,.ag.st-expired{opacity:.6}
+.ag.st-completed{background:linear-gradient(90deg,rgba(63,185,80,.07),transparent 60%),var(--card)}
+.livre{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;border-radius:14px;border:1px dashed rgba(212,175,55,.32);color:var(--mut);font-size:13.5px}
+.livre b{color:var(--ouro2);font-weight:700}
+.bloq{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--linha);color:var(--mut);background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 8px,transparent 8px 16px),var(--bg2)}
+.bloq b{color:var(--txt)}
+.agora{display:flex;align-items:center;gap:8px;color:var(--verm);font-size:12px;font-weight:800}
+.agora::after{content:"";flex:1;height:2px;background:var(--verm);border-radius:2px}
+details.fora{margin-top:16px}
+details.fora summary{cursor:pointer;color:var(--mut);font-weight:700;font-size:14px;padding:8px 0;list-style:none}
+details.fora summary::-webkit-details-marker{display:none}
+details.fora summary::before{content:"▸ "}
+details.fora[open] summary::before{content:"▾ "}
+.grupo-dia{margin:18px 0 8px;font-weight:800;font-size:14px;color:var(--ouro2);display:flex;justify-content:space-between}
+.grupo-dia span{color:var(--mut);font-weight:600}
+.lin{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;padding:11px 12px;border-radius:12px;border:1px solid var(--linha);background:var(--card);color:var(--txt)}
+.lin b{font-variant-numeric:tabular-nums}
+.lin .mut{font-size:13px}
+
+/* semana (calendário) */
+.sem-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.sem-nav b{font-size:15px}
+.grade-wrap{overflow-x:auto;margin:0 -14px;padding:0 14px}
+.grade{display:grid;min-width:100%;border:1px solid var(--linha);border-radius:14px;background:var(--bg2);overflow:hidden}
+.grade-cab{display:contents}
+.gc{position:sticky;top:0;padding:8px 2px;text-align:center;font-size:11.5px;font-weight:800;color:var(--mut);border-bottom:1px solid var(--linha);background:var(--card);text-transform:uppercase;letter-spacing:.04em}
+.gc b{display:block;font-size:17px;color:var(--txt);letter-spacing:0}
+.gc.hoje b{color:var(--ouro2)}
+.gc button{all:unset;cursor:pointer;display:block}
+.gh{position:relative;border-right:1px solid var(--linha)}
+.gh span{position:absolute;right:5px;transform:translateY(-50%);font-size:10.5px;font-weight:700;color:var(--mut2);font-variant-numeric:tabular-nums}
+.gcol{position:relative;border-right:1px solid var(--linha);background-image:linear-gradient(var(--linha) 1px,transparent 1px);cursor:copy}
+.gcol:last-child{border-right:0}
+.gfora{position:absolute;left:0;right:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 6px,transparent 6px 12px)}
+.gb{position:absolute;left:2px;right:2px;padding:3px 4px;border-radius:7px;border:0;text-align:left;font-size:10.5px;line-height:1.2;overflow:hidden;color:#141007;background:var(--cor,var(--ouro));cursor:pointer}
+.gb b{display:block;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gb.claro{color:var(--txt)}
+.gbloq{position:absolute;left:0;right:0;background:repeating-linear-gradient(135deg,rgba(110,118,129,.35) 0 5px,rgba(110,118,129,.12) 5px 10px);border-top:1px solid var(--cinza);border-bottom:1px solid var(--cinza);cursor:pointer}
+.glinha{position:absolute;left:0;right:0;height:2px;background:var(--verm);z-index:2;pointer-events:none}
+
+/* ---------- folha (bottom sheet) ---------- */
+dialog{color:var(--txt)}
+.folha{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:640px;max-height:92dvh;padding:0;border:0;border-radius:22px 22px 0 0;background:var(--bg2);box-shadow:0 -20px 60px -10px rgba(0,0,0,.8);overflow:hidden;display:none;flex-direction:column}
+.folha[open]{display:flex;animation:sobe .22s cubic-bezier(.2,.8,.2,1)}
+.folha::backdrop{background:rgba(0,0,0,.62)}
+@keyframes sobe{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.folha-cab{flex:none;display:flex;align-items:center;gap:4px;padding:10px 8px 8px 8px;border-bottom:1px solid var(--linha);position:relative}
+.folha-cab::before{content:"";position:absolute;top:6px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:rgba(255,255,255,.18)}
+.folha-cab h2{flex:1;margin:8px 0 0;font:400 22px/1.1 Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:6px}
+.folha-cab .ic{margin-top:6px}
+.folha-corpo{flex:1;overflow-y:auto;padding:16px 16px calc(22px + var(--seg-b));display:grid;gap:14px;align-content:start;overscroll-behavior:contain}
+.folha-corpo>.bts{margin-top:4px}
+.info{display:grid;gap:0;background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:2px 14px}
+.info div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--linha)}
+.info div:last-child{border-bottom:0}
+.info dt,.info span:first-child{color:var(--mut);font-size:13.5px;flex:none}
+.info dd,.info span:last-child{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
+.nota{padding:12px 14px;border-radius:12px;background:rgba(212,175,55,.07);border:1px solid rgba(212,175,55,.22);font-size:14px;white-space:pre-wrap}
+.nota b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ouro2);margin-bottom:3px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+.slot{min-height:42px;border-radius:12px;border:1px solid var(--linha2);background:var(--card);font-weight:700;font-variant-numeric:tabular-nums}
+.slot.on{background:var(--ouroG);color:#141007;border-color:transparent}
+.opcoes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opcao{min-height:54px;border-radius:14px;border:1px solid var(--linha2);background:var(--card);font-weight:700}
+.opcao.on{border-color:var(--ouro);background:rgba(212,175,55,.14);color:var(--ouro2)}
+.res-cli{display:grid;gap:6px;max-height:240px;overflow:auto}
+.res-cli button{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;text-align:left;padding:11px 12px;border-radius:12px;border:1px solid var(--linha);background:var(--card)}
+.res-cli button.on{border-color:var(--ouro);background:rgba(212,175,55,.12)}
+.menu-acoes{display:grid;gap:8px}
+.menu-acoes button{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border-radius:14px;border:1px solid var(--linha);background:var(--card);text-align:left;font-weight:700;font-size:16px}
+.menu-acoes button small{display:block;font-weight:500;font-size:13px;color:var(--mut)}
+.menu-acoes svg{flex:none;width:26px;height:26px;color:var(--ouro2)}
+.selos{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:6px 2px}
+.selo{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(212,175,55,.35);display:grid;place-items:center;color:rgba(212,175,55,.35)}
+.selo svg{width:55%;height:55%}
+.selo.on{border:0;background:var(--ouroG);color:#141007;box-shadow:0 6px 16px -6px rgba(212,175,55,.6)}
+
+/* clientes */
+.cli{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;padding:12px;border-radius:14px;border:1px solid var(--linha);background:var(--card);color:var(--txt)}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#141007;background:var(--ouroG);font-size:15px}
+.av.sem{background:#2A2E37;color:var(--mut)}
+.cli-n{font-weight:800}
+.cli-s{font-size:13px;color:var(--mut);margin-top:1px}
+.cli-d{text-align:right;font-size:12.5px;color:var(--mut)}
+.cli-d b{display:block;font-size:14px;color:var(--ouro2)}
+.filtros{display:flex;gap:8px;overflow-x:auto;margin:10px -14px 4px;padding:0 14px 4px;scrollbar-width:none}
+.filtros::-webkit-scrollbar{display:none}
+.filtro{flex:none;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--linha2);background:transparent;color:var(--mut);font-weight:700;font-size:13.5px}
+.filtro.on{background:var(--txt);color:#141007;border-color:transparent}
+
+/* caixa */
+.total{padding:18px;border-radius:var(--r);background:radial-gradient(140% 120% at 100% 0%,rgba(212,175,55,.2),transparent 55%),var(--card);border:1px solid rgba(212,175,55,.3)}
+.total small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.total b{display:block;font:400 44px/1.05 Anton,Impact,sans-serif;letter-spacing:.01em;margin-top:6px;font-variant-numeric:tabular-nums}
+.total p{margin:6px 0 0;color:var(--mut);font-size:13.5px}
+.barras{display:grid;gap:10px}
+.barra{display:grid;gap:5px}
+.barra div{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.barra i{display:block;height:8px;border-radius:8px;background:#22262F;overflow:hidden}
+.barra i::after{content:"";display:block;height:100%;width:var(--p,0%);background:var(--ouroG);border-radius:8px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+
+/* ajustes */
+.aj{display:flex;align-items:center;gap:14px;width:100%;padding:15px 14px;border-radius:14px;border:1px solid var(--linha);background:var(--card);color:var(--txt);text-align:left}
+.aj svg{flex:none;width:24px;height:24px;color:var(--ouro2)}
+.aj div{flex:1;min-width:0}
+.aj b{display:block;font-weight:800}
+.aj small{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aj .seta{color:var(--mut2);font-size:20px}
+.svc{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--linha);background:var(--card);color:var(--txt)}
+.svc.off{opacity:.5}
+.svc b{font-weight:800}
+.svc span{grid-column:1;color:var(--mut);font-size:13px}
+.svc em{grid-row:1/3;grid-column:2;font-style:normal;font-weight:800;color:var(--ouro2);font-variant-numeric:tabular-nums}
+.hr{display:grid;gap:10px;padding:12px 0;border-bottom:1px solid var(--linha)}
+.hr:last-child{border-bottom:0}
+.hr-t{display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.hr input[type=time]{min-height:44px}
+
+/* ---------- confirmar e toasts ---------- */
+.conf{max-width:min(420px,calc(100% - 32px));padding:22px 20px 18px;border:1px solid var(--linha2);border-radius:20px;background:var(--bg2);box-shadow:var(--sombra)}
+.conf::backdrop{background:rgba(0,0,0,.7)}
+.conf p{margin:0 0 18px;font-size:16px;line-height:1.45}
+.conf-bts{display:flex;gap:10px}
+.conf-bts .bt{flex:1}
+.toasts{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:200;display:grid;gap:8px;max-width:520px;margin:0 auto;pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:14px;background:#1C2029;border:1px solid var(--linha2);box-shadow:var(--sombra);font-weight:600;font-size:14.5px;animation:desce .25s cubic-bezier(.2,.8,.2,1)}
+.toast.ok{border-color:rgba(63,185,80,.55)}
+.toast.erro{border-color:rgba(240,82,82,.6)}
+.toast.novo{border-color:var(--ouro);background:linear-gradient(180deg,#2A2414,#1C2029)}
+.toast span{flex:1}
+.toast button{flex:none;border:0;border-radius:99px;padding:8px 14px;background:var(--ouroG);color:#141007;font-weight:800}
+@keyframes desce{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}
+.avs{display:grid;gap:8px}
+.av-item{display:grid;gap:3px;width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--linha);background:var(--card);color:var(--txt)}
+.av-item.nl{border-color:rgba(212,175,55,.5);background:linear-gradient(90deg,rgba(212,175,55,.09),transparent 70%),var(--card)}
+.av-item b{font-weight:800}
+.av-item small{color:var(--mut2);font-size:12px}
+@media (min-width:700px){main{padding-left:20px;padding-right:20px}.dias,.filtros,.grade-wrap{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="carregando" class="carregando" role="status" aria-label="Carregando"></div>
+
+<section id="entrar" class="entrar" hidden>
+  <div class="entrar-box">
+    <div class="marca" aria-label="Pulse Barber Rio"><span class="marca-p">PULSE</span><span class="marca-s">BARBEIRO</span></div>
+    <p class="entrar-sub" id="entrarSub">Entre com a conta de barbeiro da Pulse.</p>
+    <form id="fEntrar" novalidate>
+      <label class="campo">E-mail<input type="email" name="email" autocomplete="username" inputmode="email" required></label>
+      <label class="campo">Senha<input type="password" name="senha" autocomplete="current-password" required minlength="6"></label>
+      <button class="bt bt-ouro bt-lg" type="submit">Entrar</button>
+      <button class="bt-link" type="button" data-acao="esqueci">Esqueci a senha</button>
+    </form>
+    <form id="fSenha" novalidate hidden>
+      <label class="campo">Senha nova<input type="password" name="senha" autocomplete="new-password" required minlength="8"></label>
+      <label class="campo">Repita a senha nova<input type="password" name="senha2" autocomplete="new-password" required minlength="8"></label>
+      <button class="bt bt-ouro bt-lg" type="submit">Salvar senha nova</button>
+    </form>
+    <p class="erro-caixa" id="msgEntrar" role="alert" hidden></p>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header class="topo">
+    <div class="topo-tit"><h1 id="titulo">Agenda</h1><span class="topo-sub" id="subtitulo"></span></div>
+    <span id="aoVivo" class="ao-vivo" title="Atualiza sozinho quando chega agendamento">ao vivo</span>
+    <button class="ic" type="button" data-acao="atualizar" aria-label="Atualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+    <button class="ic" type="button" data-acao="avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span id="sinoN" class="badge" hidden>0</span></button>
+  </header>
+  <main id="tela" tabindex="-1"></main>
+  <button id="fab" class="fab" type="button" data-acao="fab" aria-label="Novo encaixe ou bloqueio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <nav class="abas" aria-label="Seções">
+    <a href="#/agenda" data-aba="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h2M14 14h2M8 18h2"/></svg><span>Agenda</span></a>
+    <a href="#/clientes" data-aba="clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Clientes</span></a>
+    <a href="#/caixa" data-aba="caixa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 10v5M18 10v5"/></svg><span>Caixa</span></a>
+    <a href="#/ajustes" data-aba="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span>Ajustes</span></a>
+  </nav>
+</div>
+
+<dialog id="folha" class="folha" aria-labelledby="folhaTit">
+  <div class="folha-cab">
+    <button class="ic" type="button" data-acao="folha-voltar" id="folhaVoltar" aria-label="Voltar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <h2 id="folhaTit"></h2>
+    <button class="ic" type="button" data-acao="folha-fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="folha-corpo" id="folhaCorpo"></div>
+</dialog>
+
+<dialog id="conf" class="conf" aria-labelledby="confTxt">
+  <p id="confTxt"></p>
+  <div class="conf-bts"><button class="bt" type="button" data-r="0" id="confNao">Voltar</button><button class="bt bt-ouro" type="button" data-r="1" id="confSim">Confirmar</button></div>
+</dialog>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script>(() => {
+"use strict";
+/* ===== Pulse Barber Rio · App do barbeiro =====
+   Um arquivo só, sem bibliotecas. Fala direto com o Supabase (Auth + REST + Realtime)
+   usando as funções de barbeiro que já existem no banco (todas checam has_role admin). */
+
+const SB = { url: "https://thofnolvcgugosrqkqyc.supabase.co", chave: "sb_publishable_VyVOk8EAo80U7XgOFxQSSQ_NZiiz2bK" };
+const VAPID_PUBLICA = "BAvd8RbQ5-Xe6o5DECtRHc8pg5Z3fmtwFgzSnDBqm_t7zDoYsxXOcG6ODi5t6qNiTpIGS7mSPmrTg5EEssIPORM"; // conferida na hora de ativar (GET /functions/v1/push)
+const FUSO = "America/Sao_Paulo";
+const GUARDA = {
+  sessao: "pulse.barbeiro.sessao.v1",
+  radar: "pulse.barbeiro.radar.v1",
+  vistos: "pulse.barbeiro.vistos.v1",
+  ignorados: "pulse.barbeiro.ignorados.v1",
+  avisosVisto: "pulse.barbeiro.avisos-visto.v1",
+};
+
+/* ---------- utilidades ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+class Cru { constructor(s) { this.s = s; } toString() { return this.s; } }
+const cru = (s) => new Cru(String(s ?? ""));
+function val(v) {
+  if (v == null || v === false) return "";
+  if (v instanceof Cru) return v.s;
+  if (Array.isArray(v)) return v.map(val).join("");
+  return esc(v);
+}
+/* html`...` escapa tudo o que entra, menos o que já é cru(...) ou outro html`...` */
+const html = (partes, ...vals) => cru(partes.reduce((a, s, i) => a + s + (i < vals.length ? val(vals[i]) : ""), ""));
+const pinta = (el, conteudo) => { el.innerHTML = val(conteudo); return el; };
+const ler = (k, padrao) => { try { const v = localStorage.getItem(k); return v == null ? padrao : JSON.parse(v); } catch { return padrao; } };
+const gravar = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch { /* cheio ou bloqueado */ } };
+
+/* ---------- datas (sempre no fuso de São Paulo) ---------- */
+const fmtPartes = new Intl.DateTimeFormat("en-CA", { timeZone: FUSO, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+function partes(d) { const o = {}; for (const p of fmtPartes.formatToParts(new Date(d))) o[p.type] = p.value; if (o.hour === "24") o.hour = "00"; return o; }
+const diaDe = (d) => { const p = partes(d); return `${p.year}-${p.month}-${p.day}`; };
+const horaDe = (d) => { const p = partes(d); return `${p.hour}:${p.minute}`; };
+const minDoDia = (d) => { const p = partes(d); return Number(p.hour) * 60 + Number(p.minute); };
+const hoje = () => diaDe(Date.now());
+const isoDe = (dia, hora) => `${dia}T${hora}:00-03:00`;
+function somaDias(dia, n) { const [y, m, d] = dia.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10); }
+function dow(dia) { const [y, m, d] = dia.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); }
+const minDe = (hora) => { const [h, m] = String(hora).split(":").map(Number); return h * 60 + (m || 0); };
+const hm = (min) => `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
+const DIAS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+const DIAS_C = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+function fmtDia(dia, longo = false) {
+  const [, m, d] = dia.split("-").map(Number);
+  const w = dow(dia);
+  const rel = dia === hoje() ? "Hoje" : dia === somaDias(hoje(), 1) ? "Amanhã" : dia === somaDias(hoje(), -1) ? "Ontem" : "";
+  if (longo) return `${rel ? rel + ", " : DIAS[w] + ", "}${d} de ${MESES[m - 1]}`;
+  return rel ? `${rel}, ${d}/${String(m).padStart(2, "0")}` : `${DIAS_C[w]}, ${d}/${String(m).padStart(2, "0")}`;
+}
+const dataCurta = (dia) => { const [, m, d] = dia.split("-"); return `${d}/${m}`; };
+const dataLonga = (dia) => { const [y, m, d] = dia.split("-").map(Number); return `${d} de ${MESES[m - 1]} de ${y}`; };
+function inicioSemana(dia) { const w = dow(dia); return somaDias(dia, w === 0 ? -6 : 1 - w); }
+function haQuanto(iso) {
+  const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+  if (s < 60) return "agora";
+  if (s < 3600) return `há ${Math.floor(s / 60)} min`;
+  if (s < 86400) return `há ${Math.floor(s / 3600)} h`;
+  const d = diaDe(iso);
+  return `${fmtDia(d)} ${horaDe(iso)}`;
+}
+const duracao = (min) => min >= 60 ? `${Math.floor(min / 60)}h${min % 60 ? String(min % 60).padStart(2, "0") : ""}` : `${min} min`;
+
+/* ---------- dinheiro e texto ---------- */
+const fmtBRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+const brl = (c) => (c == null || Number.isNaN(c) ? "—" : fmtBRL.format(c / 100));
+function centavos(txt) {
+  const s = String(txt ?? "").replace(/[^\d,.-]/g, "").trim();
+  if (!s) return null;
+  const n = s.includes(",") ? Number(s.replace(/\./g, "").replace(",", ".")) : Number(s);
+  if (!Number.isFinite(n) || n < 0) return NaN;
+  return Math.round(n * 100);
+}
+const reais = (c) => (c == null ? "" : (c / 100).toFixed(2).replace(".", ","));
+const primeiroNome = (n) => String(n || "").trim().split(/\s+/)[0] || "";
+const iniciais = (n) => String(n || "?").trim().split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join("") || "?";
+function fone(n) {
+  let d = String(n || "").replace(/\D/g, "");
+  if (d.length > 11 && d.startsWith("55")) d = d.slice(2);
+  if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+  if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+  return d;
+}
+function linkWhats(n, texto) {
+  let d = String(n || "").replace(/\D/g, "");
+  if (!d) return null;
+  if (d.length <= 11) d = "55" + d;
+  return `https://wa.me/${d}${texto ? "?text=" + encodeURIComponent(texto) : ""}`;
+}
+const semAcento = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function slugDe(s) { return semAcento(s).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "servico"; }
+
+/* ---------- vocabulário da agenda ---------- */
+const STATUS = {
+  pending_payment: { rotulo: "Aguardando pagamento", cor: "amb", var: "--amb" },
+  confirmed: { rotulo: "Confirmado", cor: "ouro", var: "--ouro" },
+  arrived: { rotulo: "Chegou", cor: "azul", var: "--azul" },
+  completed: { rotulo: "Concluído", cor: "verde", var: "--verde" },
+  no_show: { rotulo: "Faltou", cor: "verm", var: "--verm" },
+  cancelled: { rotulo: "Cancelado", cor: "cinza", var: "--cinza" },
+  expired: { rotulo: "Expirou sem pagar", cor: "cinza", var: "--cinza" },
+};
+const PAGTO = {
+  paid: { rotulo: "Pago", cor: "verde" },
+  local: { rotulo: "Pago no local", cor: "verde" },
+  plano: { rotulo: "Plano", cor: "azul" },
+  pix_pending: { rotulo: "Pix a confirmar", cor: "amb" },
+  unpaid: { rotulo: "A pagar", cor: "cinza" },
+};
+const METODO = { pix: "Pix", cash: "Dinheiro", card: "Cartão" };
+const ATIVOS = ["pending_payment", "confirmed", "arrived", "completed", "no_show"];
+const OCUPA = ["pending_payment", "confirmed", "arrived", "completed"];
+const pago = (a) => ["paid", "local", "plano"].includes(a.payment_status);
+const valorDe = (a) => a.final_price_cents ?? a.price_cents ?? 0;
+const nomeDe = (a) => a?.customers?.full_name || a?.walkin_name || (a?.guest_email ? a.guest_email.split("@")[0] : "") || "Cliente";
+const whatsDe = (a) => a?.customers?.whatsapp || a?.walkin_whatsapp || "";
+const temApp = (a) => Boolean(a?.client_id || a?.customers?.user_id);
+const notaDe = (a) => { const n = a?.appointment_notes; return (Array.isArray(n) ? n[0]?.comment : n?.comment) || ""; };
+function extrasDe(a) {
+  const x = Array.isArray(a?.extras) ? a.extras : [];
+  return x.map((e) => (typeof e === "string" ? e : e?.name || e?.nome || e?.slug || "")).filter(Boolean);
+}
+const chipStatus = (st) => html`<span class="chip c-${STATUS[st]?.cor || "cinza"}">${STATUS[st]?.rotulo || st}</span>`;
+function chipPagto(a) {
+  if (["cancelled", "expired"].includes(a.status)) return "";
+  const p = PAGTO[a.payment_status || "unpaid"] || PAGTO.unpaid;
+  const met = pago(a) && a.payment_method && a.payment_status !== "plano" ? ` · ${METODO[a.payment_method] || a.payment_method}` : "";
+  return html`<span class="chip c-${p.cor}">${p.rotulo}${met}</span>`;
+}
+
+/* ---------- erros em português ---------- */
+const ERROS = {
+  FORBIDDEN: "Essa conta não tem acesso de barbeiro.",
+  NOT_AUTHENTICATED: "Sua sessão expirou. Entre de novo.",
+  SEM_SESSAO: "Sua sessão expirou. Entre de novo.",
+  NOT_FOUND: "Não encontrei esse registro. Atualize a tela.",
+  INVALID_STATUS: "Esse horário mudou de situação. Atualize a agenda e tente de novo.",
+  PAYMENT_REQUIRED: "Escolha como o cliente pagou.",
+  SLOT_TAKEN: "Esse horário já está ocupado.",
+  OUTSIDE_HOURS: "Fora do horário de funcionamento.",
+  INVALID_SLOT: "Esse horário não bate com a grade da agenda (ex.: 10:00, 10:30).",
+  PAST_SLOT: "Esse horário já passou.",
+  TOO_SOON: "Muito em cima da hora para esse horário.",
+  TOO_FAR: "Passa do limite de dias da agenda.",
+  CLOSED_DAY: "A barbearia está fechada nesse dia.",
+  BLOCKED: "Esse horário está bloqueado na agenda.",
+  CLIENT_REQUIRED: "Escolha um cliente ou escreva o nome dele.",
+  REASON_REQUIRED: "Escreva o motivo.",
+  REWARD_INVALID: "Código de prêmio inválido ou já usado.",
+  INVALID_PRICE: "Valor inválido.",
+  INVALID_PROVIDER: "Forma de pagamento inválida.",
+  SERVICE_UNAVAILABLE: "Esse serviço está desativado.",
+  POLICY_WINDOW: "Fora do prazo permitido para essa mudança.",
+  BOOKING_LIMIT: "Esse cliente já tem o máximo de horários marcados.",
+  LIMITE_RESERVAS: "Esse cliente já tem o máximo de horários marcados.",
+  INVALID_WHATSAPP: "WhatsApp inválido. Use DDD + número.",
+  INVALID_PHONE: "Telefone inválido. Use DDD + número.",
+  INVALID_NAME: "Nome inválido.",
+  INVALID_INPUT: "Confira os dados e tente de novo.",
+  DADOS_INVALIDOS: "Confira os dados e tente de novo.",
+  invalid_credentials: "E-mail ou senha incorretos.",
+  "Invalid login credentials": "E-mail ou senha incorretos.",
+  email_not_confirmed: "Confirme o e-mail da conta antes de entrar.",
+  "Email not confirmed": "Confirme o e-mail da conta antes de entrar.",
+  over_email_send_rate_limit: "Muitos pedidos seguidos. Espere um minuto e tente de novo.",
+  over_request_rate_limit: "Muitos pedidos seguidos. Espere um minuto e tente de novo.",
+  same_password: "A senha nova precisa ser diferente da antiga.",
+  weak_password: "Senha fraca. Use pelo menos 8 caracteres, com letras e números.",
+  REDE: "Sem conexão com a internet. Confira e tente de novo.",
+};
+class ErroApi extends Error {
+  constructor(codigo, status, bruto) { super(codigo); this.codigo = codigo; this.status = status; this.bruto = bruto; }
+  get texto() {
+    if (ERROS[this.codigo]) return ERROS[this.codigo];
+    if (this.codigo === "23P01" || /exclusion|no_overlap/i.test(this.bruto?.message || "")) return ERROS.SLOT_TAKEN;
+    if (this.codigo === "23505") return "Já existe um registro igual (nome ou endereço repetido).";
+    if (this.codigo === "23514") return "Algum valor está fora do permitido. Confira os campos.";
+    if (this.codigo === "42501" || this.status === 403) return "Sem permissão para isso com essa conta.";
+    if (this.status === 404 && this.bruto?.code === "PGRST202") return "Essa função ainda não existe no servidor.";
+    const m = this.bruto?.message || this.bruto?.msg || this.bruto?.error_description || this.codigo;
+    return `Não deu certo: ${String(m).slice(0, 160)}`;
+  }
+}
+function erroDe(dados, status) {
+  const d = dados && typeof dados === "object" ? dados : { message: String(dados || "") };
+  const msg = d.message || d.msg || d.error_description || "";
+  let codigo = d.error_code || d.code || d.error || "";
+  if ((codigo === "P0001" || !codigo) && /^[A-Z_]{3,}$/.test(msg)) codigo = msg;
+  if (ERROS[msg]) codigo = msg;
+  if (status === 401 && !codigo) codigo = "SEM_SESSAO";
+  return new ErroApi(String(codigo || status), status, d);
+}
+const textoErro = (e) => (e instanceof ErroApi ? e.texto : e?.name === "TypeError" ? ERROS.REDE : String(e?.message || e || "Erro"));
+
+/* ---------- API (Auth + REST) ---------- */
+const API = {
+  sessao: ler(GUARDA.sessao, null),
+  renovando: null,
+  get uid() { return this.sessao?.user?.id || null; },
+  get email() { return this.sessao?.user?.email || ""; },
+  guardar(r) {
+    this.sessao = r ? {
+      access_token: r.access_token,
+      refresh_token: r.refresh_token,
+      expires_at: r.expires_at || Math.floor(Date.now() / 1000) + Number(r.expires_in || 3600),
+      user: r.user ? { id: r.user.id, email: r.user.email } : this.sessao?.user,
+    } : null;
+    gravar(GUARDA.sessao, this.sessao);
+  },
+  async auth(caminho, { metodo = "POST", corpo, token } = {}) {
+    let r;
+    try {
+      r = await fetch(`${SB.url}/auth/v1/${caminho}`, {
+        method: metodo,
+        headers: { apikey: SB.chave, "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+        body: corpo ? JSON.stringify(corpo) : undefined,
+      });
+    } catch { throw new ErroApi("REDE", 0, null); }
+    const txt = await r.text();
+    let dados = null; try { dados = txt ? JSON.parse(txt) : null; } catch { dados = txt; }
+    if (!r.ok) throw erroDe(dados, r.status);
+    return dados;
+  },
+  async entrar(email, senha) { this.guardar(await this.auth("token?grant_type=password", { corpo: { email, password: senha } })); },
+  async renovar() {
+    if (!this.sessao?.refresh_token) throw new ErroApi("SEM_SESSAO", 401, null);
+    if (!this.renovando) {
+      this.renovando = this.auth("token?grant_type=refresh_token", { corpo: { refresh_token: this.sessao.refresh_token } })
+        .then((r) => this.guardar(r))
+        .catch((e) => { if (e.status === 400 || e.status === 401 || e.status === 403) { this.guardar(null); throw new ErroApi("SEM_SESSAO", 401, null); } throw e; })
+        .finally(() => { this.renovando = null; });
+    }
+    return this.renovando;
+  },
+  async token() {
+    if (!this.sessao) throw new ErroApi("SEM_SESSAO", 401, null);
+    if ((this.sessao.expires_at || 0) - 90 < Date.now() / 1000) await this.renovar();
+    return this.sessao.access_token;
+  },
+  async req(caminho, { metodo = "GET", corpo, cab = {}, de_novo = true } = {}) {
+    const t = await this.token();
+    let r;
+    try {
+      r = await fetch(SB.url + caminho, {
+        method: metodo,
+        headers: { apikey: SB.chave, Authorization: `Bearer ${t}`, ...(corpo !== undefined ? { "Content-Type": "application/json" } : {}), ...cab },
+        body: corpo !== undefined ? JSON.stringify(corpo) : undefined,
+      });
+    } catch { throw new ErroApi("REDE", 0, null); }
+    if (r.status === 401 && de_novo) { await this.renovar(); return this.req(caminho, { metodo, corpo, cab, de_novo: false }); }
+    const txt = await r.text();
+    let dados = null; try { dados = txt ? JSON.parse(txt) : null; } catch { dados = txt; }
+    if (!r.ok) throw erroDe(dados, r.status);
+    return dados;
+  },
+  rest(caminho, op) { return this.req(`/rest/v1/${caminho}`, op); },
+  rpc(nome, args = {}) { return this.req(`/rest/v1/rpc/${nome}`, { metodo: "POST", corpo: args }); },
+  async sair() {
+    const t = this.sessao?.access_token;
+    this.guardar(null);
+    if (t) this.auth("logout", { token: t }).catch(() => {});
+  },
+};
+const enc = encodeURIComponent;
+
+/* ---------- folha (bottom sheet) com pilha e botão voltar do Android ---------- */
+const Folha = {
+  el: null, corpo: null, tit: null, pilha: [],
+  iniciar() {
+    this.el = $("#folha"); this.corpo = $("#folhaCorpo"); this.tit = $("#folhaTit");
+    this.el.addEventListener("cancel", (e) => { e.preventDefault(); this.voltar(); });
+    this.el.addEventListener("click", (e) => { if (e.target === this.el) this.fechar(); });
+    window.addEventListener("popstate", () => this.sincronizar());
+    if (history.state?.folha) history.replaceState(null, "");
+  },
+  get aberta() { return this.el.open; },
+  /* abre uma folha nova (limpa a pilha) */
+  abrir(titulo, desenhar) {
+    const nova = { titulo, desenhar };
+    if (this.aberta) {
+      const n = history.state?.folha || 1;
+      this.pilha = [nova];
+      if (n > 1) { this.ignorarPop = true; history.go(-(n - 1)); }
+      this.mostrar();
+      return;
+    }
+    history.pushState({ folha: 1 }, "");
+    this.pilha = [nova];
+    this.mostrar();
+    this.el.showModal();
+  },
+  /* troca a tela do topo sem mexer no histórico (ex.: menu -> formulário) */
+  trocar(titulo, desenhar) {
+    if (!this.aberta) return this.abrir(titulo, desenhar);
+    this.pilha[this.pilha.length - 1] = { titulo, desenhar };
+    this.mostrar();
+  },
+  /* empilha uma tela dentro da folha aberta */
+  empilhar(titulo, desenhar) {
+    if (!this.aberta) return this.abrir(titulo, desenhar);
+    this.pilha.push({ titulo, desenhar });
+    history.pushState({ folha: this.pilha.length }, "");
+    this.mostrar();
+  },
+  /* redesenha a tela do topo (depois de salvar algo) */
+  redesenhar() { if (this.aberta && this.pilha.length) this.mostrar(); },
+  mostrar() {
+    const topo = this.pilha[this.pilha.length - 1];
+    if (!topo) return;
+    this.tit.textContent = topo.titulo;
+    $("#folhaVoltar").hidden = this.pilha.length < 2;
+    this.corpo.scrollTop = 0;
+    pinta(this.corpo, "");
+    const r = topo.desenhar(this.corpo);
+    if (r instanceof Cru || typeof r === "string") pinta(this.corpo, r);
+    const foco = $("[autofocus]", this.corpo);
+    if (foco && matchMedia("(pointer:fine)").matches) foco.focus();
+  },
+  voltar() { if (this.aberta) history.back(); },
+  fechar() {
+    if (!this.aberta) return;
+    const n = history.state?.folha || 0;
+    if (n > 0) history.go(-n); else this.fecharJa();
+  },
+  sincronizar() {
+    if (this.ignorarPop) { this.ignorarPop = false; return; }
+    if (!this.aberta) return;
+    const n = history.state?.folha || 0;
+    while (this.pilha.length > n) this.pilha.pop();
+    if (!this.pilha.length) this.fecharJa(); else this.mostrar();
+  },
+  fecharJa() { this.pilha = []; if (this.aberta) this.el.close(); pinta(this.corpo, ""); },
+  /* fecha e volta para a tela de trás quando a ação terminou */
+  async concluir(texto) { this.fechar(); if (texto) aviso(texto, { tipo: "ok" }); },
+};
+
+/* ---------- confirmação ---------- */
+function confirmar(texto, { sim = "Confirmar", nao = "Voltar", perigo = false } = {}) {
+  const d = $("#conf");
+  $("#confTxt").textContent = texto;
+  const bSim = $("#confSim"), bNao = $("#confNao");
+  bSim.textContent = sim; bNao.textContent = nao;
+  bSim.className = `bt ${perigo ? "bt-verm" : "bt-ouro"}`;
+  return new Promise((ok) => {
+    const fim = (v) => { d.removeEventListener("close", aoFechar); bSim.onclick = bNao.onclick = null; if (d.open) d.close(); ok(v); };
+    const aoFechar = () => fim(false);
+    bSim.onclick = () => fim(true);
+    bNao.onclick = () => fim(false);
+    d.addEventListener("close", aoFechar);
+    d.showModal();
+    bNao.focus();
+  });
+}
+
+/* ---------- avisos rápidos (toasts) ---------- */
+function aviso(texto, { tipo = "info", acao, tempo } = {}) {
+  const t = document.createElement("div");
+  t.className = `toast ${tipo}`;
+  t.setAttribute("role", tipo === "erro" ? "alert" : "status");
+  const s = document.createElement("span"); s.textContent = texto; t.append(s);
+  if (acao) {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = acao.rotulo;
+    b.addEventListener("click", () => { t.remove(); acao.fn(); });
+    t.append(b);
+  }
+  t.addEventListener("click", (e) => { if (e.target === t || e.target === s) t.remove(); });
+  const caixa = $("#toasts");
+  caixa.prepend(t);
+  while (caixa.children.length > 3) caixa.lastElementChild.remove();
+  setTimeout(() => t.remove(), tempo || (acao ? 9000 : tipo === "erro" ? 6500 : 3800));
+}
+const falhou = (e) => aviso(textoErro(e), { tipo: "erro" });
+
+/* ---------- botão ocupado enquanto o pedido roda ---------- */
+async function ocupado(bt, fn) {
+  if (bt?.disabled) return undefined;
+  if (bt) { bt.disabled = true; bt.classList.add("ocupado"); }
+  try { return await fn(); }
+  finally { if (bt && bt.isConnected) { bt.disabled = false; bt.classList.remove("ocupado"); } }
+}
+
+/* ---------- ações por delegação (sem onclick no HTML, compatível com CSP) ---------- */
+const ACOES = {};
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-acao]");
+  if (!el || el.disabled) return;
+  const fn = ACOES[el.dataset.acao];
+  if (!fn) return;
+  if (el.tagName === "A" && !el.target) e.preventDefault();
+  Promise.resolve(fn(el, e)).catch(falhou);
+});
+
+/* ---------- pedaços de interface ---------- */
+const ICONE = {
+  whats: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>',
+  calendario: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+  mais: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>',
+  bloq: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></svg>',
+  tesoura: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>',
+  relogio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+  regras: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  estrela: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>',
+  megafone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
+  sino: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
+  celular: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>',
+  sair: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>',
+  presente: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"/></svg>',
+  busca: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>',
+};
+const ic = (n) => cru(ICONE[n] || "");
+const vazio = (titulo, texto) => html`<div class="vazio"><b>${titulo}</b>${texto || ""}</div>`;
+const carregandoBloco = () => html`<div class="vazio">Carregando…</div>`;
+function erroBloco(e, acao = "atualizar") {
+  return html`<div class="erro-caixa"><b>Não consegui carregar.</b><br>${textoErro(e)}<div style="margin-top:12px"><button class="bt bt-pq" type="button" data-acao="${acao}">Tentar de novo</button></div></div>`;
+}
+const linhaInfo = (rot, valor) => (valor === "" || valor == null ? "" : html`<div><dt>${rot}</dt><dd>${valor}</dd></div>`);
+
+/* ---------- dados base (serviços, horário, regras) ---------- */
+const D = { servicos: [], horarios: [], config: {}, modelos: {}, baseEm: 0 };
+const AGS = new Map(); // último estado conhecido de cada horário, por id
+const CAMPOS = "id,code,client_id,customer_id,walkin_name,walkin_whatsapp,guest_email,service_id,service_name,duration_min,price_cents,final_price_cents,starts_at,ends_at,blocked_until,status,payment_status,payment_method,paid_at,hold_until,needs_attention,source,app_choice,extras,note,pref_drink,pref_mood,created_at,cancelled_by,cancelled_at,subscription_id,customers!appointments_customer_id_fkey(id,full_name,whatsapp,has_app,user_id,ficha_corte,pref_bebida,pref_vibe),appointment_notes!appointment_notes_appointment_id_fkey(comment)";
+const servicoPorId = (id) => D.servicos.find((s) => s.id === id);
+const horarioDoDia = (dia) => D.horarios.find((h) => h.weekday === dow(dia));
+const passo = () => Number(D.config.slot_step_min) || 30;
+const guardaAgs = (lista) => { for (const a of lista || []) AGS.set(a.id, a); return lista; };
+
+async function carregarBase(forcar = false) {
+  if (!forcar && D.baseEm && Date.now() - D.baseEm < 60000) return;
+  const [servicos, horarios, config, modelos] = await Promise.all([
+    API.rest("services?select=*&order=sort_order.asc,name.asc"),
+    API.rest("business_hours?select=*&order=weekday.asc"),
+    API.rest("shop_settings?select=*&id=eq.1"),
+    API.rest("message_templates?select=key,title,body").catch(() => []),
+  ]);
+  D.servicos = servicos || [];
+  D.horarios = horarios || [];
+  D.config = (config && config[0]) || {};
+  D.modelos = Object.fromEntries((modelos || []).map((m) => [m.key, m]));
+  D.baseEm = Date.now();
+}
+const agendaEntre = (ini, fim) => API.rest(`appointments?select=${CAMPOS}&starts_at=gte.${enc(isoDe(ini, "00:00"))}&starts_at=lt.${enc(isoDe(fim, "00:00"))}&order=starts_at.asc&limit=1000`).then(guardaAgs);
+const bloqueiosEntre = (ini, fim) => API.rest(`schedule_blocks?select=*&starts_at=lt.${enc(isoDe(fim, "00:00"))}&ends_at=gt.${enc(isoDe(ini, "00:00"))}&order=starts_at.asc`);
+async function buscarAg(id) {
+  const r = await API.rest(`appointments?select=${CAMPOS}&id=eq.${enc(id)}`);
+  if (!r?.length) throw new ErroApi("NOT_FOUND", 404, null);
+  AGS.set(r[0].id, r[0]);
+  return r[0];
+}
+async function buscarAtencao() {
+  const desde = new Date(Date.now() - 2 * 3600e3).toISOString();
+  const r = await API.rest(`appointments?select=${CAMPOS}&or=(status.eq.pending_payment,status.eq.expired,needs_attention.is.true,payment_status.eq.pix_pending)&starts_at=gte.${enc(desde)}&order=starts_at.asc&limit=40`);
+  guardaAgs(r);
+  const limite = Date.now() - 3 * 86400e3;
+  return (r || []).filter((a) => {
+    if (["cancelled", "completed", "no_show"].includes(a.status)) return false;
+    if (a.status === "expired") return new Date(a.created_at).getTime() > limite;
+    return true;
+  });
+}
+
+/* ---------- conta de minutos e vagas ---------- */
+function minNoDia(iso, dia) { const d = diaDe(iso); if (d < dia) return 0; if (d > dia) return 1440; return minDoDia(iso); }
+function cortar(janelas, ini, fim) {
+  if (!(fim > ini)) return janelas;
+  const r = [];
+  for (const [a, b] of janelas) {
+    if (fim <= a || ini >= b) { r.push([a, b]); continue; }
+    if (ini > a) r.push([a, ini]);
+    if (fim < b) r.push([fim, b]);
+  }
+  return r;
+}
+function livresDoDia(dia, ags, bloqs) {
+  const h = horarioDoDia(dia);
+  if (!h?.is_open || dia < hoje()) return [];
+  const st = passo();
+  let j = [[minDe(h.open_time), minDe(h.close_time)]];
+  if (h.break_start && h.break_end) j = cortar(j, minDe(h.break_start), minDe(h.break_end));
+  for (const a of ags) if (OCUPA.includes(a.status)) j = cortar(j, minNoDia(a.starts_at, dia), minNoDia(a.blocked_until || a.ends_at, dia));
+  for (const b of bloqs) j = cortar(j, minNoDia(b.starts_at, dia), minNoDia(b.ends_at, dia));
+  if (dia === hoje()) j = cortar(j, 0, Math.ceil((minDoDia(Date.now()) + 1) / st) * st);
+  return j.map(([i, f]) => [Math.ceil(i / st) * st, f]).filter(([i, f]) => f - i >= st);
+}
+
+/* ---------- tela Agenda ---------- */
+const AG = { dia: hoje(), modo: "dia", dados: null, atencao: [], pedido: 0 };
+
+function telaAgenda() {
+  definirTopo("Agenda", fmtDia(AG.dia, true));
+  pinta($("#tela"), html`
+    <div class="dias" id="agDias">${faixaDias()}</div>
+    <div class="ag-ctl"><div class="seg" role="tablist" aria-label="Ver agenda por">
+      ${[["dia", "Dia"], ["semana", "Semana"], ["proximos", "Próximos"]].map(([m, r]) => html`<button type="button" role="tab" aria-selected="${AG.modo === m}" class="${AG.modo === m ? "on" : ""}" data-acao="ag-modo" data-modo="${m}">${r}</button>`)}
+    </div></div>
+    <div id="agAtencao"></div>
+    <div id="agConteudo">${carregandoBloco()}</div>`);
+  rolarFaixa();
+  if (AG.dados && AG.dados.chave === chaveAgenda()) desenharAgenda();
+  carregarAgenda({ silencioso: Boolean(AG.dados) });
+}
+function faixaDias() {
+  let ini = somaDias(hoje(), -1);
+  if (AG.dia < ini || AG.dia > somaDias(ini, 20)) ini = somaDias(AG.dia, -3);
+  const dias = Array.from({ length: 22 }, (_, i) => somaDias(ini, i));
+  return html`${dias.map((d) => {
+    const h = horarioDoDia(d);
+    const [, , n] = d.split("-");
+    return html`<button type="button" class="dia ${d === AG.dia ? "on" : ""} ${h && !h.is_open ? "fechado" : ""}" data-acao="ag-dia" data-dia="${d}" aria-label="${fmtDia(d, true)}"><small>${d === hoje() ? "Hoje" : DIAS_C[dow(d)]}</small><b>${Number(n)}</b>${d === hoje() && d !== AG.dia ? html`<i></i>` : ""}</button>`;
+  })}<label class="dia dia-cal" aria-label="Escolher outra data">${ic("calendario")}<input type="date" id="agData" value="${AG.dia}"></label>`;
+}
+function rolarFaixa() {
+  const el = $("#agDias .dia.on");
+  if (el) el.scrollIntoView({ block: "nearest", inline: "center" });
+  const inp = $("#agData");
+  if (inp) inp.addEventListener("change", () => { if (inp.value) irParaDia(inp.value); });
+}
+function irParaDia(dia, modo) {
+  AG.dia = dia;
+  if (modo) AG.modo = modo;
+  if (rotaAtual() !== "agenda") { location.hash = "#/agenda"; return; }
+  telaAgenda();
+}
+function chaveAgenda() {
+  if (AG.modo === "dia") return `dia:${AG.dia}`;
+  if (AG.modo === "semana") return `semana:${inicioSemana(AG.dia)}`;
+  return `proximos:${hoje()}`;
+}
+async function carregarAgenda({ silencioso = false } = {}) {
+  const meu = ++AG.pedido;
+  const chave = chaveAgenda();
+  if (!silencioso && $("#agConteudo")) pinta($("#agConteudo"), carregandoBloco());
+  try {
+    await carregarBase();
+    let ini, fim;
+    if (AG.modo === "dia") { ini = AG.dia; fim = somaDias(AG.dia, 1); }
+    else if (AG.modo === "semana") { ini = inicioSemana(AG.dia); fim = somaDias(ini, 7); }
+    else { ini = hoje(); fim = somaDias(hoje(), 31); }
+    const [ags, bloqs, atencao] = await Promise.all([agendaEntre(ini, fim), bloqueiosEntre(ini, fim), buscarAtencao()]);
+    if (meu !== AG.pedido) return;
+    AG.dados = { chave, ini, fim, ags, bloqs };
+    AG.atencao = atencao;
+    if (rotaAtual() === "agenda" && $("#agConteudo")) {
+      const faixa = $("#agDias");
+      if (faixa && !faixa.dataset.ok) { pinta(faixa, faixaDias()); faixa.dataset.ok = "1"; rolarFaixa(); }
+      desenharAgenda();
+    }
+  } catch (e) {
+    if (meu === AG.pedido && $("#agConteudo") && !silencioso) pinta($("#agConteudo"), erroBloco(e));
+    else if (meu === AG.pedido && e.codigo !== "REDE") falhou(e);
+  }
+}
+function desenharAgenda() {
+  desenharAtencao();
+  const alvo = $("#agConteudo");
+  if (!alvo || !AG.dados) return;
+  if (AG.modo === "dia") pinta(alvo, desenharDia());
+  else if (AG.modo === "semana") pinta(alvo, desenharSemana());
+  else pinta(alvo, desenharProximos());
+}
+
+/* ---------- precisa de atenção ---------- */
+function motivoAtencao(a) {
+  if (a.status === "pending_payment") {
+    const ate = a.hold_until && new Date(a.hold_until) > Date.now() ? ` A vaga fica segura até ${horaDe(a.hold_until)}.` : "";
+    return `Reservou ${haQuanto(a.created_at)} e ainda não pagou.${ate} Pagou por Pix direto? Confirme aqui.`;
+  }
+  if (a.status === "expired") return `A reserva expirou sem pagamento (${haQuanto(a.created_at)}). Se ele pagou por Pix direto, confirme para recuperar o horário.`;
+  if (a.payment_status === "pix_pending") return "Disse que pagou por Pix. Confira no extrato do banco e confirme.";
+  return "Marcado para você revisar.";
+}
+function desenharAtencao() {
+  const el = $("#agAtencao");
+  if (!el) return;
+  const ign = new Set(ler(GUARDA.ignorados, []));
+  const itens = AG.atencao.filter((a) => !ign.has(`${a.id}:${a.status}`));
+  if (!itens.length) { pinta(el, ""); return; }
+  pinta(el, html`<details class="atencao" ${AG.modo === "dia" ? cru("open") : ""}>
+    <summary>${ic("sino")} Precisa da sua atenção (${itens.length})<span class="abre"></span></summary>
+    ${itens.map((a) => html`<div class="at-item">
+      <p><b>${nomeDe(a)}</b> · ${a.service_name} · ${fmtDia(diaDe(a.starts_at))} às ${horaDe(a.starts_at)} · ${brl(valorDe(a))}</p>
+      <p class="peq mut">${motivoAtencao(a)}</p>
+      <div class="bts3">
+        <button class="bt bt-verde" type="button" data-acao="pix-recebido" data-id="${a.id}">Recebi o Pix</button>
+        <button class="bt" type="button" data-acao="ver-ag" data-id="${a.id}">Ver</button>
+        <button class="bt" type="button" data-acao="ignorar" data-id="${a.id}" data-st="${a.status}">Ignorar</button>
+      </div></div>`)}
+  </details>`);
+}
+
+/* ---------- visão do dia ---------- */
+function desenharDia() {
+  const dia = AG.dia;
+  const { ags, bloqs } = AG.dados;
+  const h = horarioDoDia(dia);
+  const doDia = ags.filter((a) => diaDe(a.starts_at) === dia);
+  const principais = doDia.filter((a) => ATIVOS.includes(a.status));
+  const fora = doDia.filter((a) => !ATIVOS.includes(a.status));
+  const contam = principais.filter((a) => ["confirmed", "arrived", "completed"].includes(a.status));
+  const previsto = contam.reduce((s, a) => s + valorDe(a), 0);
+  const recebido = principais.filter(pago).reduce((s, a) => s + valorDe(a), 0);
+  const aguardando = principais.filter((a) => a.status === "pending_payment").length;
+  const bloqsDia = bloqs.filter((b) => minNoDia(b.ends_at, dia) > minNoDia(b.starts_at, dia));
+
+  const itens = [];
+  for (const a of principais) itens.push({ ini: minNoDia(a.starts_at, dia), fim: minNoDia(a.ends_at || a.blocked_until, dia), tipo: 1, a });
+  for (const b of bloqsDia) itens.push({ ini: minNoDia(b.starts_at, dia), fim: minNoDia(b.ends_at, dia), tipo: 0, b });
+  for (const [i, f] of livresDoDia(dia, principais, bloqsDia)) itens.push({ ini: i, fim: f, tipo: 2 });
+  if (dia === hoje()) itens.push({ ini: minDoDia(Date.now()), tipo: 3 });
+  itens.sort((x, y) => x.ini - y.ini || x.tipo - y.tipo);
+
+  const linha = (it) => {
+    if (it.tipo === 3) return html`<div class="agora">Agora · ${hm(it.ini)}</div>`;
+    if (it.tipo === 2) return html`<div class="tl-l"><div class="tl-hora mut">${hm(it.ini)}</div><div class="livre"><span>Livre até <b>${hm(it.fim)}</b> · ${duracao(it.fim - it.ini)}</span><button class="bt bt-pq" type="button" data-acao="encaixe" data-dia="${dia}" data-hora="${hm(it.ini)}">Encaixar</button></div></div>`;
+    if (it.tipo === 0) {
+      const b = it.b;
+      const diaTodo = it.ini === 0 && it.fim >= 1440;
+      return html`<div class="tl-l"><div class="tl-hora mut">${diaTodo ? "Dia" : hm(it.ini)}<small>${diaTodo ? "todo" : hm(Math.min(it.fim, 1439))}</small></div><button class="bloq" type="button" data-acao="ver-bloq" data-id="${b.id}"><span><b>Bloqueado</b> · ${TIPOS_BLOQ[b.kind] || "Outro"}${b.reason && b.reason !== TIPOS_BLOQ[b.kind] ? ` · ${b.reason}` : ""}</span><span aria-hidden="true">›</span></button></div>`;
+    }
+    return html`<div class="tl-l"><div class="tl-hora">${hm(it.ini)}<small>${hm(Math.min(it.fim, 1439))}</small></div>${cartaoAg(it.a)}</div>`;
+  };
+
+  return html`
+    <div class="resumo">
+      <div class="res"><small>Clientes</small><b>${contam.length}</b></div>
+      <div class="res"><small>Previsto</small><b>${brl(previsto)}</b></div>
+      <div class="res"><small>Recebido</small><b>${brl(recebido)}</b></div>
+    </div>
+    ${aguardando ? html`<p class="peq mut" style="margin:6px 2px 0">${aguardando} reserva(s) aguardando pagamento.</p>` : ""}
+    ${!h || !h.is_open ? html`<div class="aviso-dia">${ic("relogio")}<span>Fechado neste dia. Você ainda pode encaixar alguém se quiser.</span></div>` : ""}
+    ${itens.some((i) => i.tipo !== 3) ? html`<div class="tl">${itens.map(linha)}</div>` : vazio("Nenhum horário neste dia", h?.is_open ? "Toque no + para encaixar um cliente." : "")}
+    ${fora.length ? html`<details class="fora"><summary>Cancelados e expirados (${fora.length})</summary><div class="lista">${fora.map((a) => cartaoAg(a))}</div></details>` : ""}`;
+}
+function cartaoAg(a, { comDia = false } = {}) {
+  const st = STATUS[a.status] || {};
+  const ex = extrasDe(a);
+  return html`<button type="button" class="ag st-${a.status}" style="--cor:var(${st.var || "--ouro"})" data-acao="ver-ag" data-id="${a.id}">
+    <div class="ag-t"><div><div class="ag-n">${nomeDe(a)}</div><div class="ag-s">${comDia ? `${fmtDia(diaDe(a.starts_at))} ${horaDe(a.starts_at)} · ` : ""}${a.service_name}${ex.length ? ` + ${ex.join(", ")}` : ""} · ${duracao(a.duration_min)}</div></div><div class="ag-v">${brl(valorDe(a))}</div></div>
+    <div class="chips">${chipStatus(a.status)}${chipPagto(a)}${temApp(a) ? html`<span class="chip c-ouro">App</span>` : ""}${a.note || notaDe(a) ? html`<span class="chip c-cinza">Obs.</span>` : ""}</div>
+  </button>`;
+}
+
+/* ---------- visão da semana (calendário) ---------- */
+function desenharSemana() {
+  const ini = inicioSemana(AG.dia);
+  const dias = Array.from({ length: 7 }, (_, i) => somaDias(ini, i));
+  const { ags, bloqs } = AG.dados;
+  const ativos = ags.filter((a) => ATIVOS.includes(a.status));
+  let mostrar = dias.filter((d) => horarioDoDia(d)?.is_open || ativos.some((a) => diaDe(a.starts_at) === d));
+  if (!mostrar.length) mostrar = dias.filter((d) => dow(d) !== 0);
+  let min = 1440, max = 0;
+  for (const d of mostrar) { const h = horarioDoDia(d); if (h?.is_open) { min = Math.min(min, minDe(h.open_time)); max = Math.max(max, minDe(h.close_time)); } }
+  for (const a of ativos) { const d = diaDe(a.starts_at); if (!mostrar.includes(d)) continue; min = Math.min(min, minDoDia(a.starts_at)); max = Math.max(max, minNoDia(a.ends_at, d)); }
+  if (min >= max) { min = 9 * 60; max = 20 * 60; }
+  min = Math.floor(min / 60) * 60; max = Math.min(1440, Math.ceil(max / 60) * 60);
+  const PPM = 1.15, alt = Math.round((max - min) * PPM);
+  const y = (m) => Math.round((Math.max(min, Math.min(max, m)) - min) * PPM);
+  const total = ativos.filter((a) => ["confirmed", "arrived", "completed"].includes(a.status));
+  const [, mi, di] = ini.split("-").map(Number);
+  const fimS = somaDias(ini, 6); const [, mf, df] = fimS.split("-").map(Number);
+  const rotulo = mi === mf ? `${di} a ${df} de ${MESES[mf - 1]}` : `${di} de ${MESES[mi - 1]} a ${df} de ${MESES[mf - 1]}`;
+
+  const coluna = (d) => {
+    const h = horarioDoDia(d);
+    const sombra = [];
+    if (!h?.is_open) sombra.push([min, max]);
+    else {
+      if (minDe(h.open_time) > min) sombra.push([min, minDe(h.open_time)]);
+      if (minDe(h.close_time) < max) sombra.push([minDe(h.close_time), max]);
+      if (h.break_start && h.break_end) sombra.push([minDe(h.break_start), minDe(h.break_end)]);
+    }
+    const blocos = ativos.filter((a) => diaDe(a.starts_at) === d).map((a) => {
+      const t = y(minDoDia(a.starts_at)), hh = Math.max(20, y(minNoDia(a.ends_at, d)) - t - 1);
+      const claro = ["no_show"].includes(a.status);
+      return html`<button type="button" class="gb ${claro ? "claro" : ""}" style="top:${t}px;height:${hh}px;--cor:var(${STATUS[a.status]?.var || "--ouro"})" data-acao="ver-ag" data-id="${a.id}" aria-label="${horaDe(a.starts_at)} ${nomeDe(a)}">${horaDe(a.starts_at)}<b>${primeiroNome(nomeDe(a))}</b></button>`;
+    });
+    const bl = bloqs.filter((b) => minNoDia(b.ends_at, d) > minNoDia(b.starts_at, d)).map((b) => {
+      const t = y(minNoDia(b.starts_at, d)), hh = Math.max(6, y(minNoDia(b.ends_at, d)) - t);
+      return html`<span class="gbloq" style="top:${t}px;height:${hh}px" data-acao="ver-bloq" data-id="${b.id}" role="button" aria-label="Bloqueado"></span>`;
+    });
+    const agora = d === hoje() && minDoDia(Date.now()) >= min && minDoDia(Date.now()) <= max ? html`<i class="glinha" style="top:${y(minDoDia(Date.now()))}px"></i>` : "";
+    return html`<div class="gcol" style="height:${alt}px;background-size:100% ${Math.round(60 * PPM)}px" data-acao="grade" data-dia="${d}" data-min="${min}" data-ppm="${PPM}">${sombra.map(([a, b]) => html`<i class="gfora" style="top:${y(a)}px;height:${y(b) - y(a)}px"></i>`)}${bl}${blocos}${agora}</div>`;
+  };
+  const horas = [];
+  for (let m = min; m <= max; m += 60) horas.push(m);
+  return html`
+    <div class="sem-nav">
+      <button class="ic" type="button" data-acao="ag-semana" data-n="-7" aria-label="Semana anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <b>${rotulo}</b>
+      <button class="ic" type="button" data-acao="ag-semana" data-n="7" aria-label="Próxima semana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+    <p class="peq mut" style="margin:0 2px 10px">${total.length} cliente(s) · previsto ${brl(total.reduce((s, a) => s + valorDe(a), 0))} · toque num espaço vazio para encaixar.</p>
+    <div class="grade-wrap"><div class="grade" style="grid-template-columns:40px repeat(${mostrar.length},minmax(62px,1fr))">
+      <div class="gc"></div>
+      ${mostrar.map((d) => html`<div class="gc ${d === hoje() ? "hoje" : ""}"><button type="button" data-acao="ag-dia" data-dia="${d}" data-modo="dia">${DIAS_C[dow(d)]}<b>${Number(d.slice(8))}</b></button></div>`)}
+      <div class="gh" style="height:${alt}px">${horas.map((m) => html`<span style="top:${y(m)}px">${m === min ? "" : hm(m)}</span>`)}</div>
+      ${mostrar.map(coluna)}
+    </div></div>`;
+}
+
+/* ---------- próximos 30 dias (lista) ---------- */
+function desenharProximos() {
+  const agora = Date.now() - 30 * 60e3;
+  const lista = AG.dados.ags.filter((a) => ["pending_payment", "confirmed", "arrived"].includes(a.status) && new Date(a.ends_at || a.starts_at).getTime() > agora);
+  if (!lista.length) return vazio("Nenhum horário marcado nos próximos 30 dias", "Quando alguém agendar, aparece aqui na hora.");
+  const grupos = new Map();
+  for (const a of lista) { const d = diaDe(a.starts_at); if (!grupos.has(d)) grupos.set(d, []); grupos.get(d).push(a); }
+  return html`${[...grupos].map(([d, ags]) => html`
+    <div class="grupo-dia">${fmtDia(d, true)}<span>${ags.length} horário(s) · ${brl(ags.reduce((s, a) => s + valorDe(a), 0))}</span></div>
+    <div class="lista">${ags.map((a) => html`<button type="button" class="lin" data-acao="ver-ag" data-id="${a.id}"><b>${horaDe(a.starts_at)}</b><span><span style="display:block;font-weight:700">${nomeDe(a)}</span><span class="mut">${a.service_name} · ${brl(valorDe(a))}</span></span>${chipStatus(a.status)}</button>`)}</div>`)}`;
+}
+
+/* ---------- ações da agenda ---------- */
+ACOES["ag-dia"] = (el) => irParaDia(el.dataset.dia, el.dataset.modo);
+ACOES["ag-modo"] = (el) => { AG.modo = el.dataset.modo; telaAgenda(); };
+ACOES["ag-semana"] = (el) => { AG.dia = somaDias(inicioSemana(AG.dia), Number(el.dataset.n)); telaAgenda(); };
+ACOES.ignorar = (el) => {
+  const ign = ler(GUARDA.ignorados, []);
+  ign.push(`${el.dataset.id}:${el.dataset.st}`);
+  gravar(GUARDA.ignorados, ign.slice(-200));
+  desenharAtencao();
+};
+ACOES.grade = (el, e) => {
+  const r = el.getBoundingClientRect();
+  const st = passo();
+  const m = Math.floor((Number(el.dataset.min) + (e.clientY - r.top) / Number(el.dataset.ppm)) / st) * st;
+  const dia = el.dataset.dia;
+  if (new Date(isoDe(dia, hm(m))).getTime() <= Date.now()) { aviso("Esse horário já passou.", { tipo: "erro" }); return; }
+  abrirEncaixe({ dia, hora: hm(m) });
+};
+
+/* ---------- detalhe de um horário ---------- */
+function origemDe(a) {
+  if (a.source === "encaixe") return "Encaixe feito por você";
+  if (a.subscription_id) return "Plano de assinatura";
+  if (a.app_choice === "com_app") return "Site (criou conta no app)";
+  return "Site";
+}
+function textoModelo(chave, a) {
+  const m = D.modelos[chave];
+  if (!m) return null;
+  return m.body
+    .replaceAll("{nome}", primeiroNome(nomeDe(a)))
+    .replaceAll("{servico}", a.service_name || "")
+    .replaceAll("{data}", dataCurta(diaDe(a.starts_at)))
+    .replaceAll("{hora}", horaDe(a.starts_at))
+    .replaceAll("{codigo}", a.code || "");
+}
+function botoesWhats(a) {
+  const w = whatsDe(a);
+  if (!w) return "";
+  let chaves;
+  if (["confirmed", "pending_payment", "arrived"].includes(a.status)) chaves = ["confirm", "reminder_24h", "reminder_2h", "late", "waiting"];
+  else if (a.status === "completed") chaves = ["thanks", "comeback"];
+  else chaves = ["comeback"];
+  const bts = chaves.map((k) => { const t = textoModelo(k, a); return t ? html`<a class="bt bt-pq" href="${linkWhats(w, t)}" target="_blank" rel="noopener">${ic("whats")} ${D.modelos[k].title}</a>` : ""; });
+  return html`<div class="campo"><span>Mandar no WhatsApp · ${fone(w)}</span><div class="bts">${bts}<a class="bt bt-pq" href="${linkWhats(w, "")}" target="_blank" rel="noopener">${ic("whats")} Conversa</a></div></div>`;
+}
+function abrirAgendamento(id) {
+  const tem = AGS.get(id);
+  Folha.abrir(tem ? nomeDe(tem) : "Horário", (c) => {
+    buscarAg(id).then((a) => { if (Folha.aberta && Folha.pilha.length === 1) Folha.trocar(nomeDe(a), () => detalheAg(id)); })
+      .catch((e) => { if (!AGS.get(id)) pinta(c, erroBloco(e)); });
+    return AGS.get(id) ? detalheAg(id) : carregandoBloco();
+  });
+}
+function detalheAg(id) {
+  const a = AGS.get(id);
+  if (!a) return carregandoBloco();
+  const st = a.status;
+  const dia = diaDe(a.starts_at);
+  const ex = extrasDe(a);
+  const bt = (rot, acao, cls = "") => html`<button class="bt ${cls}" type="button" data-acao="${acao}" data-id="${a.id}">${rot}</button>`;
+  const acoes = [];
+  if (st === "confirmed" || st === "arrived") {
+    if (!pago(a)) acoes.push(bt("Recebi o Pix", "pix-recebido", "bt-verde"));
+    if (st === "confirmed") acoes.push(bt("Chegou", "status-chegou", "bt-azul"));
+    acoes.push(bt("Concluir", "concluir", "bt-ouro"));
+    acoes.push(bt("Faltou", "status-faltou", "bt-verm"));
+    acoes.push(bt("Remarcar", "remarcar"));
+    acoes.push(bt("Cancelar", "cancelar-ag", "bt-verm"));
+  } else if (st === "pending_payment") {
+    acoes.push(bt("Recebi o Pix", "pix-recebido", "bt-verde"));
+    acoes.push(bt("Cancelar reserva", "cancelar-ag", "bt-verm"));
+  } else if (st === "expired") {
+    acoes.push(bt("Recebi o Pix (recuperar horário)", "pix-recebido", "bt-verde"));
+  }
+  const pagamento = st === "completed"
+    ? `${brl(a.final_price_cents ?? a.price_cents)}${a.payment_method ? " · " + (METODO[a.payment_method] || a.payment_method) : ""}`
+    : (PAGTO[a.payment_status || "unpaid"] || PAGTO.unpaid).rotulo + (pago(a) && a.payment_method && a.payment_status !== "plano" ? ` · ${METODO[a.payment_method] || a.payment_method}` : "");
+  const prefs = [a.pref_drink || a.customers?.pref_bebida, a.pref_mood || a.customers?.pref_vibe].filter(Boolean);
+  return html`
+    <div class="chips">${chipStatus(st)}${chipPagto(a)}${temApp(a) ? html`<span class="chip c-ouro">Tem o app</span>` : ""}</div>
+    <dl class="info">
+      ${linhaInfo("Quando", `${fmtDia(dia, true)} · ${horaDe(a.starts_at)} às ${horaDe(a.ends_at)}`)}
+      ${linhaInfo("Serviço", `${a.service_name}${ex.length ? " + " + ex.join(", ") : ""} (${duracao(a.duration_min)})`)}
+      ${linhaInfo("Valor", brl(valorDe(a)))}
+      ${linhaInfo("Pagamento", pagamento)}
+      ${linhaInfo("WhatsApp", whatsDe(a) ? fone(whatsDe(a)) : "")}
+      ${linhaInfo("E-mail", a.guest_email || "")}
+      ${linhaInfo("Código", a.code || "")}
+      ${linhaInfo("Origem", origemDe(a))}
+      ${linhaInfo("Reservou", haQuanto(a.created_at))}
+    </dl>
+    ${a.note ? html`<div class="nota"><b>Recado do cliente</b>${a.note}</div>` : ""}
+    ${prefs.length ? html`<div class="nota"><b>Preferências</b>${prefs.join(" · ")}</div>` : ""}
+    ${a.customers?.ficha_corte ? html`<div class="nota"><b>Ficha de estilo do cliente</b>${a.customers.ficha_corte}</div>` : ""}
+    ${acoes.length ? html`<div class="bts">${acoes}</div>` : ""}
+    ${botoesWhats(a)}
+    <label class="campo">Comentário interno (só você vê)<textarea id="agComentario" maxlength="500" placeholder="Ex.: prefere máquina 2 nas laterais">${notaDe(a)}</textarea></label>
+    <button class="bt" type="button" data-acao="salvar-comentario" data-id="${a.id}">Salvar comentário</button>
+    ${a.customer_id ? html`<button class="bt-link" type="button" data-acao="ver-cliente" data-id="${a.customer_id}">Abrir ficha do cliente</button>` : ""}`;
+}
+/* depois de mudar algo: busca o horário de novo, redesenha a folha e a tela de trás */
+async function aposMudar(id, { voltar = false } = {}) {
+  try { if (id) await buscarAg(id); } catch { /* pode ter sumido */ }
+  if (voltar) Folha.voltar(); else Folha.redesenhar();
+  recarregarTela({ silencioso: true });
+}
+
+ACOES["ver-ag"] = (el) => abrirAgendamento(el.dataset.id);
+ACOES["pix-recebido"] = async (el) => {
+  const a = await buscarAg(el.dataset.id);
+  const v = valorDe(a);
+  const recuperar = a.status === "expired" ? " O horário volta para a agenda se ainda estiver livre." : "";
+  if (!await confirmar(`Confirmar que ${primeiroNome(nomeDe(a))} pagou ${brl(v)} por Pix direto?${recuperar}`, { sim: "Sim, recebi" })) return;
+  await ocupado(el, () => API.rpc("admin_record_payment", { _appointment_id: a.id, _method: "pix", _amount_cents: v, _provider: "pix_direto" }));
+  aviso("Pix confirmado. Horário garantido.", { tipo: "ok" });
+  await aposMudar(a.id);
+};
+ACOES["status-chegou"] = async (el) => {
+  await ocupado(el, () => API.rpc("set_appointment_status", { _appointment_id: el.dataset.id, _status: "arrived" }));
+  aviso("Marcado: cliente chegou.", { tipo: "ok" });
+  await aposMudar(el.dataset.id);
+};
+ACOES["status-faltou"] = async (el) => {
+  const a = AGS.get(el.dataset.id);
+  if (!await confirmar(`Marcar que ${primeiroNome(nomeDe(a))} faltou?`, { sim: "Marcar falta", perigo: true })) return;
+  await ocupado(el, () => API.rpc("set_appointment_status", { _appointment_id: a.id, _status: "no_show" }));
+  aviso("Falta registrada.", { tipo: "ok" });
+  await aposMudar(a.id);
+};
+ACOES["cancelar-ag"] = async (el) => {
+  const a = await buscarAg(el.dataset.id);
+  const pagou = pago(a) && a.payment_status !== "plano" ? ` Ele já pagou ${brl(valorDe(a))}: se for devolver, faça isso por fora.` : "";
+  if (!await confirmar(`Cancelar o horário de ${primeiroNome(nomeDe(a))} (${fmtDia(diaDe(a.starts_at))} às ${horaDe(a.starts_at)})? A vaga fica livre na agenda.${pagou}`, { sim: "Cancelar horário", nao: "Manter", perigo: true })) return;
+  await ocupado(el, () => API.rpc("cancel_appointment", { _appointment_id: a.id }));
+  const w = whatsDe(a);
+  aviso("Horário cancelado.", { tipo: "ok", acao: w ? { rotulo: "Avisar", fn: () => window.open(linkWhats(w, `Olá, ${primeiroNome(nomeDe(a))}! Precisei cancelar seu horário de ${dataCurta(diaDe(a.starts_at))} às ${horaDe(a.starts_at)}. Me chama aqui para marcarmos outro.`), "_blank", "noopener") } : null });
+  await aposMudar(a.id);
+};
+ACOES["salvar-comentario"] = async (el) => {
+  const txt = $("#agComentario").value.trim();
+  await ocupado(el, () => API.rpc("admin_set_comment", { _appointment_id: el.dataset.id, _comment: txt }));
+  aviso("Comentário salvo.", { tipo: "ok" });
+  try { await buscarAg(el.dataset.id); } catch { /* ok */ }
+};
+
+/* ---------- concluir atendimento ---------- */
+ACOES.concluir = (el) => { const id = el.dataset.id; Folha.empilhar("Concluir", () => formConcluir(id)); };
+function formConcluir(id) {
+  const a = AGS.get(id);
+  const jaPago = pago(a);
+  return html`
+    <p style="margin:0"><b>${nomeDe(a)}</b> · ${a.service_name} · ${horaDe(a.starts_at)}</p>
+    ${jaPago ? html`<div class="nota"><b>Já está pago</b>${(PAGTO[a.payment_status] || {}).rotulo || "Pago"}${a.payment_method ? " · " + (METODO[a.payment_method] || a.payment_method) : ""}</div>` : html`
+    <div class="campo"><span>Como ele pagou?</span><div class="opcoes" id="cMetodo">
+      <button type="button" class="opcao" data-acao="escolher" data-grupo="cMetodo" data-v="pix">Pix</button>
+      <button type="button" class="opcao" data-acao="escolher" data-grupo="cMetodo" data-v="cash">Dinheiro</button>
+      <button type="button" class="opcao" data-acao="escolher" data-grupo="cMetodo" data-v="card">Cartão</button>
+    </div></div>`}
+    <label class="campo"><span>${jaPago ? "Valor final" : "Valor recebido"} (R$)</span><input id="cValor" inputmode="decimal" autocomplete="off" value="${reais(valorDe(a))}"></label>
+    <p class="peq mut" style="margin:0">${temApp(a) ? "O cliente ganha 1 selo no cartão fidelidade." : "Ele ainda não tem conta no app: o atendimento fica guardado na ficha dele."}</p>
+    <button class="bt bt-ouro bt-lg" type="button" data-acao="concluir-ok" data-id="${a.id}">Concluir atendimento</button>`;
+}
+ACOES.escolher = (el) => {
+  const g = $(`#${el.dataset.grupo}`);
+  $$(".opcao", g).forEach((b) => { b.classList.toggle("on", b === el); b.setAttribute("aria-pressed", String(b === el)); });
+  g.dataset.v = el.dataset.v;
+};
+ACOES["concluir-ok"] = async (el) => {
+  const a = AGS.get(el.dataset.id);
+  const metodo = $("#cMetodo")?.dataset.v || null;
+  if (!pago(a) && !metodo) { aviso("Escolha como o cliente pagou.", { tipo: "erro" }); return; }
+  const v = centavos($("#cValor").value);
+  if (Number.isNaN(v)) { aviso("Valor inválido. Ex.: 40 ou 40,00", { tipo: "erro" }); return; }
+  const r = await ocupado(el, () => API.rpc("admin_concluir", { _appointment_id: a.id, _method: metodo, _amount_cents: v }));
+  let msg = `Atendimento concluído · ${brl(r?.valor_cents ?? v ?? valorDe(a))}.`;
+  if (r?.premio) msg = `Concluído! ${primeiroNome(nomeDe(a))} completou o cartão e ganhou: ${D.config.reward_text || "prêmio"} (código ${r.premio}).`;
+  else if (r?.tem_app) msg += ` Selos: ${r.selos} de ${r.meta}.`;
+  aviso(msg, { tipo: "ok", tempo: 8000 });
+  CLI.em = 0;
+  await aposMudar(a.id, { voltar: true });
+};
+
+/* ---------- remarcar ---------- */
+ACOES.remarcar = (el) => { const id = el.dataset.id; Folha.empilhar("Remarcar", (c) => formRemarcar(c, id)); };
+function formRemarcar(c, id) {
+  const a = AGS.get(id);
+  pinta(c, html`
+    <p style="margin:0" class="mut">Agora: <b style="color:var(--txt)">${fmtDia(diaDe(a.starts_at), true)} às ${horaDe(a.starts_at)}</b> · ${a.service_name}</p>
+    <label class="campo">Novo dia<input type="date" id="rDia" value="${diaDe(a.starts_at) < hoje() ? hoje() : diaDe(a.starts_at)}" min="${hoje()}"></label>
+    <div class="campo"><span>Horários livres</span><div class="slots" id="rSlots"></div></div>
+    <label class="campo"><span>Ou digite o horário <small>de ${passo()} em ${passo()} min</small></span><input type="time" id="rHora" step="${passo() * 60}"></label>
+    <button class="bt bt-ouro bt-lg" type="button" data-acao="remarcar-ok" data-id="${a.id}">Remarcar</button>`);
+  const svc = servicoPorId(a.service_id);
+  const extra = svc ? Math.max(0, (a.duration_min || 0) - (svc.duration_min || 0)) : 0;
+  const carregar = () => carregarSlots($("#rSlots", c), svc?.slug, $("#rDia", c).value, extra, $("#rHora", c));
+  $("#rDia", c).addEventListener("change", carregar);
+  carregar();
+}
+async function carregarSlots(alvo, slug, dia, extra, campoHora) {
+  if (!alvo) return;
+  if (!slug || !dia) { pinta(alvo, html`<p class="peq mut" style="margin:0">Digite o horário abaixo.</p>`); return; }
+  pinta(alvo, html`<p class="peq mut" style="margin:0">Procurando horários…</p>`);
+  try {
+    const r = await API.rpc("public_available_slots", { _service_slug: slug, _from: dia, _to: dia, _extra_min: extra || 0 });
+    const slots = (r || []).filter((x) => String(x.day) === dia).map((x) => x.slot);
+    if (!alvo.isConnected) return;
+    if (!slots.length) { pinta(alvo, html`<p class="peq mut" style="margin:0">Sem vaga pela agenda do site neste dia. Você pode digitar um horário abaixo.</p>`); return; }
+    pinta(alvo, html`${slots.map((s) => html`<button type="button" class="slot ${campoHora.value === s ? "on" : ""}" data-acao="slot" data-hora="${s}">${s}</button>`)}`);
+  } catch (e) { if (alvo.isConnected) pinta(alvo, html`<p class="peq" style="margin:0;color:#FF9A9A">${textoErro(e)}</p>`); }
+}
+ACOES.slot = (el) => {
+  const caixa = el.closest(".slots");
+  $$(".slot", caixa).forEach((b) => b.classList.toggle("on", b === el));
+  const campo = caixa.closest(".folha-corpo").querySelector('input[type="time"]');
+  if (campo) campo.value = el.dataset.hora;
+};
+function conferirHorario(dia, hora) {
+  if (!dia) return "Escolha o dia.";
+  if (!/^\d{2}:\d{2}$/.test(hora || "")) return "Escolha ou digite o horário.";
+  if (minDe(hora) % passo() !== 0) return ERROS.INVALID_SLOT;
+  if (new Date(isoDe(dia, hora)).getTime() <= Date.now()) return ERROS.PAST_SLOT;
+  return null;
+}
+ACOES["remarcar-ok"] = async (el) => {
+  const a = AGS.get(el.dataset.id);
+  const dia = $("#rDia").value, hora = $("#rHora").value;
+  const prob = conferirHorario(dia, hora);
+  if (prob) { aviso(prob, { tipo: "erro" }); return; }
+  await ocupado(el, () => API.rpc("admin_reschedule", { _appointment_id: a.id, _new_starts_at: isoDe(dia, hora) }));
+  const w = whatsDe(a);
+  aviso(`Remarcado para ${fmtDia(dia)} às ${hora}.${temApp(a) ? " Ele recebe o aviso no app." : ""}`, {
+    tipo: "ok",
+    acao: w ? { rotulo: "Avisar", fn: () => window.open(linkWhats(w, `Olá, ${primeiroNome(nomeDe(a))}! Seu horário de ${a.service_name} foi remarcado para ${dataCurta(dia)} às ${hora}. Qualquer coisa, me chama aqui.`), "_blank", "noopener") } : null,
+  });
+  if (AG.modo === "dia") AG.dia = dia;
+  await aposMudar(a.id, { voltar: true });
+};
+
+/* ---------- botão + (encaixe ou bloqueio) ---------- */
+ACOES.fab = () => Folha.abrir("Adicionar", () => html`<div class="menu-acoes">
+  <button type="button" data-acao="encaixe">${ic("mais")}<span>Novo encaixe<small>Marcar um cliente na agenda</small></span></button>
+  <button type="button" data-acao="bloquear">${ic("bloq")}<span>Bloquear horário<small>Almoço, folga, férias ou feriado</small></span></button>
+</div>`);
+
+/* ---------- encaixe ---------- */
+ACOES.encaixe = (el) => abrirEncaixe({ dia: el.dataset.dia, hora: el.dataset.hora });
+function abrirEncaixe({ dia, hora, clienteId } = {}) {
+  const st = {
+    dia: dia || (AG.dia >= hoje() ? AG.dia : hoje()),
+    hora: hora || "",
+    servico: (D.servicos.find((s) => s.active && s.is_popular && !s.is_addon) || D.servicos.find((s) => s.active && !s.is_addon) || {}).id || "",
+    cliente: clienteId || null,
+    novo: false,
+  };
+  const desenhar = (c) => desenharEncaixe(c, st);
+  if (Folha.aberta && Folha.pilha.length === 1 && Folha.tit.textContent === "Adicionar") Folha.trocar("Novo encaixe", desenhar);
+  else if (Folha.aberta) Folha.empilhar("Novo encaixe", desenhar);
+  else Folha.abrir("Novo encaixe", desenhar);
+}
+function rotuloServico(s) { return `${s.name} · ${duracao(s.duration_min)}${s.price_cents != null ? " · " + brl(s.price_cents) : ""}`; }
+function desenharEncaixe(c, st) {
+  const ativos = D.servicos.filter((s) => s.active);
+  const principais = ativos.filter((s) => !s.is_addon), adicionais = ativos.filter((s) => s.is_addon);
+  pinta(c, html`
+    <label class="campo">Serviço<select id="eServico">
+      ${principais.map((s) => html`<option value="${s.id}" ${s.id === st.servico ? cru("selected") : ""}>${rotuloServico(s)}</option>`)}
+      ${adicionais.length ? html`<optgroup label="Adicionais">${adicionais.map((s) => html`<option value="${s.id}" ${s.id === st.servico ? cru("selected") : ""}>${rotuloServico(s)}</option>`)}</optgroup>` : ""}
+    </select></label>
+    <label class="campo">Dia<input type="date" id="eDia" value="${st.dia}" min="${hoje()}"></label>
+    <div class="campo"><span>Horários livres</span><div class="slots" id="eSlots"></div></div>
+    <label class="campo"><span>Ou digite o horário <small>de ${passo()} em ${passo()} min</small></span><input type="time" id="eHora" step="${passo() * 60}" value="${st.hora}"></label>
+    <div class="campo"><span>Cliente <button class="bt-link" type="button" data-acao="encaixe-novo" style="padding:0">${st.novo ? "Buscar cliente da lista" : "Cliente novo"}</button></span>
+      <div id="eCliente"></div>
+    </div>
+    <label class="campo">Observação <textarea id="eNota" maxlength="300" placeholder="Opcional"></textarea></label>
+    <button class="bt bt-ouro bt-lg" type="button" data-acao="encaixe-ok">Marcar horário</button>`);
+  const atualizarSlots = () => {
+    st.servico = $("#eServico", c).value; st.dia = $("#eDia", c).value;
+    carregarSlots($("#eSlots", c), servicoPorId(st.servico)?.slug, st.dia, 0, $("#eHora", c));
+  };
+  $("#eServico", c).addEventListener("change", atualizarSlots);
+  $("#eDia", c).addEventListener("change", atualizarSlots);
+  $("#eHora", c).addEventListener("change", () => { st.hora = $("#eHora", c).value; $$("#eSlots .slot", c).forEach((b) => b.classList.toggle("on", b.dataset.hora === st.hora)); });
+  c._encaixe = st;
+  desenharCampoCliente(c, st);
+  atualizarSlots();
+}
+async function desenharCampoCliente(c, st) {
+  const alvo = $("#eCliente", c);
+  if (st.novo) {
+    pinta(alvo, html`<div style="display:grid;gap:10px"><input class="inp" id="eNome" placeholder="Nome do cliente" autocomplete="off" maxlength="80"><input class="inp" id="eWhats" placeholder="WhatsApp com DDD (opcional)" inputmode="tel" autocomplete="off" maxlength="20"></div>`);
+    return;
+  }
+  pinta(alvo, html`<div class="busca">${ic("busca")}<input class="inp" id="eBusca" placeholder="Buscar por nome ou WhatsApp" autocomplete="off"></div><div class="res-cli" id="eRes" style="margin-top:8px"></div>`);
+  const mostrar = () => {
+    const q = $("#eBusca", c)?.value || "";
+    const lista = filtrarClientes(q).slice(0, 30);
+    const sel = st.cliente;
+    pinta($("#eRes", c), lista.length ? html`${lista.map((x) => html`<button type="button" class="${x.id === sel ? "on" : ""}" data-acao="encaixe-cliente" data-id="${x.id}"><span><b>${x.full_name}</b><span class="peq mut" style="display:block">${x.whatsapp ? fone(x.whatsapp) : "sem WhatsApp"}</span></span>${x.user_id ? html`<span class="chip c-ouro">App</span>` : ""}</button>`)}` : html`<p class="peq mut" style="margin:4px 2px">${q ? "Ninguém com esse nome. Toque em “Cliente novo”." : "Digite para buscar."}</p>`);
+  };
+  $("#eBusca", c).addEventListener("input", mostrar);
+  try { await carregarClientes(); } catch (e) { pinta($("#eRes", c), html`<p class="peq" style="color:#FF9A9A">${textoErro(e)}</p>`); return; }
+  if (st.cliente && CLI.porId.get(st.cliente)) $("#eBusca", c).value = CLI.porId.get(st.cliente).full_name;
+  if ($("#eRes", c)) mostrar();
+}
+ACOES["encaixe-novo"] = () => { const c = $("#folhaCorpo"); const st = c._encaixe; st.novo = !st.novo; st.cliente = null; desenharEncaixe(c, st); };
+ACOES["encaixe-cliente"] = (el) => {
+  const c = $("#folhaCorpo"); const st = c._encaixe;
+  st.cliente = el.dataset.id;
+  $$("#eRes button", c).forEach((b) => b.classList.toggle("on", b === el));
+  const x = CLI.porId.get(st.cliente);
+  if (x) $("#eBusca", c).value = x.full_name;
+};
+ACOES["encaixe-ok"] = async (el) => {
+  const c = $("#folhaCorpo"); const st = c._encaixe;
+  const svc = servicoPorId($("#eServico", c).value);
+  const dia = $("#eDia", c).value, hora = $("#eHora", c).value;
+  if (!svc) { aviso("Escolha o serviço.", { tipo: "erro" }); return; }
+  const prob = conferirHorario(dia, hora);
+  if (prob) { aviso(prob, { tipo: "erro" }); return; }
+  const args = { _service_id: svc.id, _starts_at: isoDe(dia, hora), _note: $("#eNota", c).value.trim() || null };
+  let nome, whats;
+  if (st.novo) {
+    nome = $("#eNome", c).value.trim(); whats = $("#eWhats", c).value.replace(/\D/g, "");
+    if (nome.length < 2) { aviso(ERROS.CLIENT_REQUIRED, { tipo: "erro" }); return; }
+    if (whats && !/^(55)?\d{10,11}$/.test(whats)) { aviso(ERROS.INVALID_WHATSAPP, { tipo: "erro" }); return; }
+    args._walkin_name = nome; args._walkin_whatsapp = whats || null;
+  } else {
+    const x = st.cliente && CLI.porId.get(st.cliente);
+    if (!x) { aviso("Escolha o cliente da lista ou toque em “Cliente novo”.", { tipo: "erro" }); return; }
+    nome = x.full_name; whats = x.whatsapp;
+    if (x.user_id) args._client_id = x.user_id;
+    else { args._walkin_name = x.full_name; args._walkin_whatsapp = x.whatsapp || null; }
+  }
+  const novo = await ocupado(el, () => API.rpc("admin_create_appointment", args));
+  CLI.em = 0;
+  AG.dia = dia;
+  if (AG.modo === "proximos") AG.modo = "dia";
+  Folha.fechar();
+  const fake = { ...novo, service_name: svc.name, walkin_name: nome, starts_at: isoDe(dia, hora) };
+  aviso(`Encaixe marcado: ${primeiroNome(nome)} · ${fmtDia(dia)} às ${hora}.`, {
+    tipo: "ok",
+    acao: whats && D.modelos.confirm ? { rotulo: "Avisar", fn: () => window.open(linkWhats(whats, textoModelo("confirm", fake)), "_blank", "noopener") } : null,
+  });
+  if (rotaAtual() === "agenda") telaAgenda(); else location.hash = "#/agenda";
+};
+
+/* ---------- bloqueios ---------- */
+const TIPOS_BLOQ = { lunch: "Almoço", day_off: "Folga", vacation: "Férias", holiday: "Feriado", other: "Outro" };
+ACOES.bloquear = (el) => {
+  const st = { tipo: "lunch", dia: el?.dataset?.dia || (AG.dia >= hoje() ? AG.dia : hoje()) };
+  const desenhar = (c) => desenharBloqueio(c, st);
+  if (Folha.aberta && Folha.tit.textContent === "Adicionar") Folha.trocar("Bloquear horário", desenhar);
+  else if (Folha.aberta) Folha.empilhar("Bloquear horário", desenhar);
+  else Folha.abrir("Bloquear horário", desenhar);
+};
+function desenharBloqueio(c, st) {
+  const diaTodo = st.tipo !== "lunch" && st.tipo !== "other";
+  const h = horarioDoDia(st.dia);
+  pinta(c, html`
+    <div class="campo"><span>Tipo</span><div class="opcoes" id="bTipo" data-v="${st.tipo}" style="grid-template-columns:repeat(3,1fr)">
+      ${Object.entries(TIPOS_BLOQ).map(([k, r]) => html`<button type="button" class="opcao ${k === st.tipo ? "on" : ""}" data-acao="bloq-tipo" data-v="${k}">${r}</button>`)}
+    </div></div>
+    <label class="campo">${diaTodo ? "De (dia)" : "Dia"}<input type="date" id="bDia" value="${st.dia}" min="${hoje()}"></label>
+    <div class="chave"><span>Dia inteiro<small>Fecha a agenda o dia todo</small></span><label class="sw"><input type="checkbox" id="bTodo" ${diaTodo ? cru("checked") : ""}><i></i></label></div>
+    <div id="bHoras" class="linha2" ${diaTodo ? cru("hidden") : ""}>
+      <label class="campo">Das<input type="time" id="bIni" value="${st.tipo === "lunch" ? (h?.break_start?.slice(0, 5) || "12:00") : "12:00"}"></label>
+      <label class="campo">Até<input type="time" id="bFim" value="${st.tipo === "lunch" ? (h?.break_end?.slice(0, 5) || "13:00") : "13:00"}"></label>
+    </div>
+    <label class="campo" id="bAteDia" ${diaTodo ? "" : cru("hidden")}>Até o dia (inclusive)<input type="date" id="bFimDia" value="${st.dia}" min="${hoje()}"></label>
+    <label class="campo">Motivo<input class="inp" id="bMotivo" maxlength="120" value="${TIPOS_BLOQ[st.tipo]}"></label>
+    <p class="peq mut" style="margin:0">O bloqueio some da agenda do site na hora. Ele não cancela quem já está marcado.</p>
+    <button class="bt bt-ouro bt-lg" type="button" data-acao="bloq-ok">Bloquear</button>`);
+  $("#bTodo", c).addEventListener("change", () => { const t = $("#bTodo", c).checked; $("#bHoras", c).hidden = t; $("#bAteDia", c).hidden = !t; });
+  $("#bDia", c).addEventListener("change", () => { st.dia = $("#bDia", c).value; if ($("#bFimDia", c).value < st.dia) $("#bFimDia", c).value = st.dia; });
+  c._bloq = st;
+}
+ACOES["bloq-tipo"] = (el) => { const c = $("#folhaCorpo"); const st = c._bloq; st.tipo = el.dataset.v; st.dia = $("#bDia", c).value || st.dia; desenharBloqueio(c, st); };
+ACOES["bloq-ok"] = async (el) => {
+  const c = $("#folhaCorpo"); const st = c._bloq;
+  const dia = $("#bDia", c).value;
+  if (!dia) { aviso("Escolha o dia.", { tipo: "erro" }); return; }
+  let ini, fim;
+  if ($("#bTodo", c).checked) {
+    const fimDia = $("#bFimDia", c).value || dia;
+    if (fimDia < dia) { aviso("O último dia não pode ser antes do primeiro.", { tipo: "erro" }); return; }
+    ini = isoDe(dia, "00:00"); fim = isoDe(somaDias(fimDia, 1), "00:00");
+  } else {
+    const a = $("#bIni", c).value, b = $("#bFim", c).value;
+    if (!a || !b || minDe(b) <= minDe(a)) { aviso("O fim precisa ser depois do início.", { tipo: "erro" }); return; }
+    ini = isoDe(dia, a); fim = isoDe(dia, b);
+  }
+  const motivo = $("#bMotivo", c).value.trim() || TIPOS_BLOQ[st.tipo];
+  const conflito = await API.rest(`appointments?select=id&status=in.(pending_payment,confirmed,arrived)&starts_at=lt.${enc(fim)}&blocked_until=gt.${enc(ini)}`);
+  if (conflito?.length && !await confirmar(`Tem ${conflito.length} cliente(s) marcado(s) nesse período. O bloqueio não cancela eles. Bloquear mesmo assim?`, { sim: "Bloquear" })) return;
+  await ocupado(el, () => API.rest("schedule_blocks", { metodo: "POST", corpo: { starts_at: ini, ends_at: fim, kind: st.tipo, reason: motivo, created_by: API.uid }, cab: { Prefer: "return=minimal" } }));
+  Folha.fechar();
+  aviso("Horário bloqueado.", { tipo: "ok" });
+  recarregarTela({ silencioso: true });
+};
+ACOES["ver-bloq"] = async (el) => {
+  const id = el.dataset.id;
+  let b = AG.dados?.bloqs.find((x) => x.id === id);
+  if (!b) { const r = await API.rest(`schedule_blocks?select=*&id=eq.${enc(id)}`); b = r?.[0]; }
+  if (!b) { aviso("Esse bloqueio já foi removido.", { tipo: "erro" }); return; }
+  Folha.abrir("Bloqueio", () => html`
+    <dl class="info">
+      ${linhaInfo("Tipo", TIPOS_BLOQ[b.kind] || "Outro")}
+      ${linhaInfo("De", `${fmtDia(diaDe(b.starts_at), true)} ${horaDe(b.starts_at)}`)}
+      ${linhaInfo("Até", `${fmtDia(diaDe(b.ends_at), true)} ${horaDe(b.ends_at)}`)}
+      ${linhaInfo("Motivo", b.reason || "")}
+    </dl>
+    <button class="bt bt-verm bt-lg" type="button" data-acao="bloq-remover" data-id="${b.id}">Remover bloqueio</button>`);
+};
+ACOES["bloq-remover"] = async (el) => {
+  if (!await confirmar("Remover esse bloqueio? O horário volta a aparecer livre no site.", { sim: "Remover", perigo: true })) return;
+  await ocupado(el, () => API.rest(`schedule_blocks?id=eq.${enc(el.dataset.id)}`, { metodo: "DELETE", cab: { Prefer: "return=minimal" } }));
+  Folha.fechar();
+  aviso("Bloqueio removido.", { tipo: "ok" });
+  recarregarTela({ silencioso: true });
+};
+
+/* ---------- clientes ---------- */
+const CLI = { lista: [], porId: new Map(), stats: new Map(), selos: new Map(), premios: new Map(), em: 0, filtro: "todos", busca: "" };
+
+async function carregarClientes(forcar = false) {
+  if (!forcar && CLI.em && Date.now() - CLI.em < 120000) return;
+  const [lista, ags, selos, premios] = await Promise.all([
+    API.rest("customers?select=id,full_name,whatsapp,email,user_id,has_app,member_code,member_since,notes,ficha_corte,pref_bebida,pref_vibe,created_at,source&order=full_name.asc&limit=3000"),
+    API.rest("appointments?select=customer_id,status,final_price_cents,price_cents,starts_at&customer_id=not.is.null&status=in.(completed,no_show,cancelled,confirmed,arrived)&order=starts_at.desc&limit=6000"),
+    API.rest("loyalty_stamps?select=client_id&reward_id=is.null&limit=10000"),
+    API.rest("loyalty_rewards?select=id,client_id,code,description,status,created_at&status=eq.available&limit=2000"),
+  ]);
+  const stats = new Map();
+  const agora = Date.now();
+  for (const a of ags || []) {
+    const s = stats.get(a.customer_id) || { visitas: 0, gasto: 0, ultima: null, faltas: 0, cancelou: 0, proximo: null };
+    const t = new Date(a.starts_at).getTime();
+    if (a.status === "completed") { s.visitas++; s.gasto += a.final_price_cents ?? a.price_cents ?? 0; if (!s.ultima || t > s.ultima) s.ultima = t; }
+    else if (a.status === "no_show") s.faltas++;
+    else if (a.status === "cancelled") s.cancelou++;
+    else if (t > agora && (!s.proximo || t < s.proximo)) s.proximo = t;
+    stats.set(a.customer_id, s);
+  }
+  const contSelos = new Map();
+  for (const s of selos || []) contSelos.set(s.client_id, (contSelos.get(s.client_id) || 0) + 1);
+  const porCli = new Map();
+  for (const p of premios || []) { if (!porCli.has(p.client_id)) porCli.set(p.client_id, []); porCli.get(p.client_id).push(p); }
+  CLI.lista = lista || [];
+  CLI.porId = new Map(CLI.lista.map((c) => [c.id, c]));
+  CLI.stats = stats; CLI.selos = contSelos; CLI.premios = porCli;
+  CLI.em = Date.now();
+}
+function filtrarClientes(q) {
+  const t = semAcento(q).trim();
+  const dig = q.replace(/\D/g, "");
+  if (!t) return CLI.lista;
+  return CLI.lista.filter((c) => semAcento(c.full_name).includes(t) || (dig.length >= 3 && String(c.whatsapp || "").includes(dig)) || semAcento(c.email).includes(t));
+}
+const diasDesde = (t) => Math.floor((Date.now() - t) / 86400e3);
+
+function telaClientes() {
+  definirTopo("Clientes", "");
+  pinta($("#tela"), html`
+    <div class="busca">${ic("busca")}<input class="inp" id="cBusca" type="search" placeholder="Buscar por nome ou WhatsApp" autocomplete="off" value="${CLI.busca}"></div>
+    <div class="filtros" role="tablist">
+      ${[["todos", "Todos"], ["app", "Com app"], ["premio", "Com prêmio"], ["sumidos", "Sumidos (30+ dias)"]].map(([k, r]) => html`<button type="button" class="filtro ${CLI.filtro === k ? "on" : ""}" data-acao="cli-filtro" data-f="${k}">${r}</button>`)}
+    </div>
+    <div class="bts" style="margin:6px 0 4px"><button class="bt bt-pq" type="button" data-acao="validar-premio">${ic("presente")} Validar código de prêmio</button></div>
+    <div id="cLista">${carregandoBloco()}</div>`);
+  $("#cBusca").addEventListener("input", (e) => { CLI.busca = e.target.value; desenharListaClientes(); });
+  carregarClientes().then(desenharListaClientes).catch((e) => pinta($("#cLista"), erroBloco(e)));
+}
+function desenharListaClientes() {
+  const alvo = $("#cLista");
+  if (!alvo) return;
+  let lista = filtrarClientes(CLI.busca);
+  const meta = Number(D.config.stamps_required) || 10;
+  if (CLI.filtro === "app") lista = lista.filter((c) => c.user_id);
+  else if (CLI.filtro === "premio") lista = lista.filter((c) => c.user_id && CLI.premios.get(c.user_id)?.length);
+  else if (CLI.filtro === "sumidos") lista = lista.filter((c) => { const s = CLI.stats.get(c.id); return s?.ultima && diasDesde(s.ultima) >= 30 && !s.proximo; })
+    .sort((a, b) => CLI.stats.get(a.id).ultima - CLI.stats.get(b.id).ultima);
+  definirTopo("Clientes", `${CLI.lista.length} cliente(s) na ficha`);
+  if (!lista.length) {
+    pinta(alvo, CLI.filtro === "sumidos" ? vazio("Ninguém sumido", "Todo mundo que já veio voltou nos últimos 30 dias ou já tem horário marcado.") : vazio("Nenhum cliente encontrado", CLI.busca ? "Confira o nome ou o número." : "Os clientes aparecem aqui quando agendam."));
+    return;
+  }
+  pinta(alvo, html`<div class="lista">${lista.slice(0, 300).map((c) => {
+    const s = CLI.stats.get(c.id) || {};
+    const selos = c.user_id ? (CLI.selos.get(c.user_id) || 0) : null;
+    const premio = c.user_id && CLI.premios.get(c.user_id)?.length;
+    const sub = [c.whatsapp ? fone(c.whatsapp) : "", s.visitas ? `${s.visitas} visita(s)` : "nunca concluiu", s.ultima ? (diasDesde(s.ultima) < 1 ? "veio hoje" : `última há ${diasDesde(s.ultima)} dia(s)`) : ""].filter(Boolean).join(" · ");
+    return html`<button type="button" class="cli" data-acao="ver-cliente" data-id="${c.id}">
+      <span class="av ${c.user_id ? "" : "sem"}">${iniciais(c.full_name)}</span>
+      <span><span class="cli-n">${c.full_name}</span><span class="cli-s" style="display:block">${sub}</span></span>
+      <span class="cli-d">${premio ? html`<b>🎁 Prêmio</b>` : selos != null ? html`<b>${selos}/${meta}</b>selos` : html`<b>—</b>sem app`}</span>
+    </button>`;
+  })}</div>${lista.length > 300 ? html`<p class="peq mut">Mostrando 300 de ${lista.length}. Use a busca.</p>` : ""}`);
+}
+ACOES["cli-filtro"] = (el) => { CLI.filtro = el.dataset.f; $$(".filtro").forEach((b) => b.classList.toggle("on", b === el)); desenharListaClientes(); };
+
+/* ---------- ficha do cliente ---------- */
+ACOES["ver-cliente"] = async (el) => {
+  const id = el.dataset.id;
+  await carregarClientes();
+  if (!CLI.porId.get(id)) await carregarClientes(true);
+  const c = CLI.porId.get(id);
+  if (!c) { aviso("Não encontrei esse cliente.", { tipo: "erro" }); return; }
+  const desenhar = (corpo) => desenharCliente(corpo, id);
+  if (Folha.aberta) Folha.empilhar(c.full_name, desenhar); else Folha.abrir(c.full_name, desenhar);
+};
+function desenharCliente(corpo, id) {
+  const c = CLI.porId.get(id);
+  const s = CLI.stats.get(id) || { visitas: 0, gasto: 0, faltas: 0, cancelou: 0 };
+  const meta = Number(D.config.stamps_required) || 10;
+  const n = c.user_id ? (CLI.selos.get(c.user_id) || 0) : 0;
+  const premios = c.user_id ? (CLI.premios.get(c.user_id) || []) : [];
+  const w = c.whatsapp;
+  pinta(corpo, html`
+    <div class="chips">${c.user_id ? html`<span class="chip c-ouro">Tem o app</span>` : html`<span class="chip c-cinza">Sem app</span>`}${c.member_code ? html`<span class="chip c-cinza">${c.member_code}</span>` : ""}${s.proximo ? html`<span class="chip c-verde">Próximo: ${fmtDia(diaDe(s.proximo))} ${horaDe(s.proximo)}</span>` : ""}</div>
+    <dl class="info">
+      ${linhaInfo("WhatsApp", w ? fone(w) : "—")}
+      ${linhaInfo("E-mail", c.email || "")}
+      ${linhaInfo("Cliente desde", c.member_since || c.created_at ? dataLonga(diaDe(c.member_since || c.created_at)) : "")}
+      ${linhaInfo("Visitas concluídas", String(s.visitas))}
+      ${linhaInfo("Total gasto", brl(s.gasto))}
+      ${linhaInfo("Ticket médio", s.visitas ? brl(Math.round(s.gasto / s.visitas)) : "—")}
+      ${linhaInfo("Última visita", s.ultima ? `${fmtDia(diaDe(s.ultima), true)}${diasDesde(s.ultima) >= 2 ? ` (há ${diasDesde(s.ultima)} dias)` : ""}` : "—")}
+      ${linhaInfo("Faltas / cancelamentos", `${s.faltas} / ${s.cancelou}`)}
+    </dl>
+    ${c.user_id ? html`<section class="cartao">
+      <div class="sec" style="margin:0 0 6px"><h2>Cartão fidelidade</h2><span class="mut">${n} de ${meta}</span></div>
+      <div class="selos" aria-label="${n} de ${meta} selos">${Array.from({ length: meta }, (_, i) => html`<span class="selo ${i < n ? "on" : ""}">${ic("tesoura")}</span>`)}</div>
+      <p class="peq mut" style="margin:6px 0 10px">Ao completar ${meta} selos ele ganha: ${D.config.reward_text || "um prêmio"}. Cada atendimento concluído já dá 1 selo sozinho.</p>
+      <button class="bt bt-bloco" type="button" data-acao="dar-selo" data-id="${c.id}">Dar 1 selo extra</button>
+      ${premios.map((p) => html`<div class="nota" style="margin-top:10px"><b>Prêmio disponível</b>${p.description} · código <b style="display:inline;color:var(--txt)">${p.code}</b><div style="margin-top:8px"><button class="bt bt-pq bt-ouro" type="button" data-acao="usar-premio" data-code="${p.code}" data-cli="${c.id}">Usar o prêmio agora</button></div></div>`)}
+    </section>` : html`<div class="nota"><b>Cartão fidelidade</b>Ele ainda não tem conta no app, então não junta selos. Convide pelo WhatsApp: no site ele cria a conta em 1 minuto.</div>`}
+    ${c.ficha_corte || c.pref_bebida || c.pref_vibe ? html`<div class="nota"><b>Ficha de estilo (preenchida pelo cliente)</b>${[c.ficha_corte, c.pref_bebida && `Bebida: ${c.pref_bebida}`, c.pref_vibe && `Clima: ${c.pref_vibe}`].filter(Boolean).join("\n")}</div>` : ""}
+    <label class="campo">Suas anotações sobre ele<textarea id="cNotas" maxlength="1000" placeholder="Ex.: degradê navalhado, conversa pouco">${c.notes || ""}</textarea></label>
+    <button class="bt" type="button" data-acao="salvar-notas" data-id="${c.id}">Salvar anotações</button>
+    <div class="bts">${w ? html`<a class="bt" href="${linkWhats(w, "")}" target="_blank" rel="noopener">${ic("whats")} WhatsApp</a>` : ""}${w && s.ultima && D.modelos.comeback ? html`<a class="bt" href="${linkWhats(w, D.modelos.comeback.body.replaceAll("{nome}", primeiroNome(c.full_name)))}" target="_blank" rel="noopener">Chamar de volta</a>` : ""}<button class="bt bt-ouro" type="button" data-acao="encaixe-cliente-ficha" data-id="${c.id}">Marcar horário</button></div>
+    <div class="sec"><h2>Histórico</h2></div>
+    <div id="cHist">${carregandoBloco()}</div>`);
+  API.rest(`appointments?select=${CAMPOS}&customer_id=eq.${enc(id)}&order=starts_at.desc&limit=40`).then((hist) => {
+    guardaAgs(hist);
+    const alvo = $("#cHist", corpo);
+    if (!alvo) return;
+    pinta(alvo, hist?.length ? html`<div class="lista">${hist.map((a) => cartaoAg(a, { comDia: true }))}</div>` : vazio("Nenhum horário ainda", ""));
+  }).catch((e) => { const alvo = $("#cHist", corpo); if (alvo) pinta(alvo, erroBloco(e)); });
+}
+ACOES["salvar-notas"] = async (el) => {
+  const id = el.dataset.id;
+  const notas = $("#cNotas").value.trim();
+  await ocupado(el, () => API.rest(`customers?id=eq.${enc(id)}`, { metodo: "PATCH", corpo: { notes: notas || null }, cab: { Prefer: "return=minimal" } }));
+  const c = CLI.porId.get(id); if (c) c.notes = notas;
+  aviso("Anotações salvas.", { tipo: "ok" });
+};
+ACOES["dar-selo"] = async (el) => {
+  const c = CLI.porId.get(el.dataset.id);
+  if (!c?.user_id) return;
+  Folha.empilhar("Dar selo extra", () => html`
+    <p style="margin:0">Dar 1 selo extra para <b>${c.full_name}</b>.</p>
+    <label class="campo">Motivo (aparece no histórico do cliente)<input class="inp" id="sMotivo" maxlength="120" value="Cortesia da casa" autofocus></label>
+    <button class="bt bt-ouro bt-lg" type="button" data-acao="dar-selo-ok" data-id="${c.id}">Dar selo</button>`);
+};
+ACOES["dar-selo-ok"] = async (el) => {
+  const c = CLI.porId.get(el.dataset.id);
+  const motivo = $("#sMotivo").value.trim();
+  if (!motivo) { aviso(ERROS.REASON_REQUIRED, { tipo: "erro" }); return; }
+  await ocupado(el, () => API.rpc("admin_grant_stamp", { _client_id: c.user_id, _reason: motivo }));
+  await carregarClientes(true);
+  const premio = CLI.premios.get(c.user_id)?.length;
+  aviso(premio ? `Selo dado. ${primeiroNome(c.full_name)} completou o cartão e tem prêmio disponível!` : `Selo dado. Agora: ${CLI.selos.get(c.user_id) || 0} de ${Number(D.config.stamps_required) || 10}.`, { tipo: "ok", tempo: 6000 });
+  Folha.voltar();
+};
+ACOES["usar-premio"] = async (el) => {
+  const code = el.dataset.code;
+  if (!await confirmar(`Usar agora o prêmio ${code}? Depois de usado, o código não vale mais.`, { sim: "Usar prêmio" })) return;
+  const r = await ocupado(el, () => API.rpc("redeem_reward", { _code: code }));
+  aviso(`Prêmio usado: ${r?.description || code}.`, { tipo: "ok" });
+  await carregarClientes(true);
+  Folha.redesenhar();
+};
+ACOES["validar-premio"] = () => Folha.abrir("Validar prêmio", () => html`
+  <p class="mut" style="margin:0">O cliente mostra o código do prêmio no app (ex.: VIP-AB12CD).</p>
+  <label class="campo">Código<input class="inp" id="pCodigo" autocomplete="off" autocapitalize="characters" placeholder="VIP-" autofocus></label>
+  <button class="bt bt-ouro bt-lg" type="button" data-acao="validar-premio-ok">Validar e usar</button>`);
+ACOES["validar-premio-ok"] = async (el) => {
+  const code = $("#pCodigo").value.trim().toUpperCase();
+  if (code.length < 4) { aviso("Digite o código.", { tipo: "erro" }); return; }
+  const r = await ocupado(el, () => API.rpc("redeem_reward", { _code: code }));
+  await carregarClientes(true).catch(() => {});
+  const dono = CLI.lista.find((c) => c.user_id && c.user_id === r?.client_id);
+  Folha.fechar();
+  aviso(`Prêmio válido e usado: ${r?.description || ""}${dono ? ` (${dono.full_name})` : ""}.`, { tipo: "ok", tempo: 8000 });
+};
+ACOES["encaixe-cliente-ficha"] = (el) => abrirEncaixe({ clienteId: el.dataset.id });
+
+/* ---------- caixa ---------- */
+const CX = { periodo: "hoje", ref: hoje() };
+function intervaloCaixa() {
+  if (CX.periodo === "hoje") return { ini: CX.ref, fim: somaDias(CX.ref, 1), rotulo: fmtDia(CX.ref, true) };
+  if (CX.periodo === "semana") {
+    const ini = inicioSemana(CX.ref), fim = somaDias(ini, 7);
+    return { ini, fim, rotulo: `${dataCurta(ini)} a ${dataCurta(somaDias(fim, -1))}` };
+  }
+  const [y, m] = CX.ref.split("-").map(Number);
+  const ini = `${y}-${String(m).padStart(2, "0")}-01`;
+  const prox = m === 12 ? `${y + 1}-01-01` : `${y}-${String(m + 1).padStart(2, "0")}-01`;
+  return { ini, fim: prox, rotulo: `${MESES[m - 1][0].toUpperCase()}${MESES[m - 1].slice(1)} de ${y}` };
+}
+function formaDe(p) {
+  if (p.kind && p.kind !== "servico") return "Planos e outros";
+  if (p.provider === "infinitepay") return "Online (InfinitePay)";
+  if (p.provider === "pix_direto") return "Pix direto";
+  if (p.method === "pix") return "Pix no local";
+  if (p.method === "cash") return "Dinheiro";
+  if (p.method === "card") return "Cartão";
+  return "Outros";
+}
+function telaCaixa() {
+  definirTopo("Caixa", "");
+  const { rotulo } = intervaloCaixa();
+  pinta($("#tela"), html`
+    <div class="seg" role="tablist" style="margin-bottom:10px">${[["hoje", "Hoje"], ["semana", "Semana"], ["mes", "Mês"]].map(([k, r]) => html`<button type="button" class="${CX.periodo === k ? "on" : ""}" data-acao="cx-periodo" data-p="${k}">${r}</button>`)}</div>
+    <div class="sem-nav">
+      <button class="ic" type="button" data-acao="cx-mover" data-n="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <b>${rotulo}</b>
+      <button class="ic" type="button" data-acao="cx-mover" data-n="1" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+    <div id="cxConteudo">${carregandoBloco()}</div>`);
+  carregarCaixa();
+}
+async function carregarCaixa() {
+  const { ini, fim } = intervaloCaixa();
+  const alvo = $("#cxConteudo");
+  try {
+    const [pags, ags] = await Promise.all([
+      API.rest(`payments?select=id,amount_cents,paid_amount_cents,method,provider,kind,paid_at,appointment_id,appointments!payments_appointment_id_fkey(service_name,starts_at,walkin_name,customers!appointments_customer_id_fkey(full_name)),customers!payments_customer_id_fkey(full_name)&paid_at=gte.${enc(isoDe(ini, "00:00"))}&paid_at=lt.${enc(isoDe(fim, "00:00"))}&order=paid_at.desc&limit=2000`),
+      API.rest(`appointments?select=id,status,final_price_cents,price_cents&starts_at=gte.${enc(isoDe(ini, "00:00"))}&starts_at=lt.${enc(isoDe(fim, "00:00"))}&status=in.(completed,no_show,cancelled,confirmed,arrived)&limit=3000`),
+    ]);
+    if (!alvo.isConnected) return;
+    const valor = (p) => p.paid_amount_cents ?? p.amount_cents ?? 0;
+    const total = pags.reduce((s, p) => s + valor(p), 0);
+    const formas = new Map();
+    for (const p of pags) formas.set(formaDe(p), (formas.get(formaDe(p)) || 0) + valor(p));
+    const concl = ags.filter((a) => a.status === "completed");
+    const faturado = concl.reduce((s, a) => s + (a.final_price_cents ?? a.price_cents ?? 0), 0);
+    const faltas = ags.filter((a) => a.status === "no_show").length;
+    const canc = ags.filter((a) => a.status === "cancelled").length;
+    const aFazer = ags.filter((a) => ["confirmed", "arrived"].includes(a.status));
+    const ordem = [...formas].sort((a, b) => b[1] - a[1]);
+    pinta(alvo, html`
+      <div class="total"><small>Entrou no caixa</small><b>${brl(total)}</b><p>${pags.length} pagamento(s) registrados${aFazer.length ? ` · ainda falta atender ${aFazer.length} (${brl(aFazer.reduce((s, a) => s + (a.final_price_cents ?? a.price_cents ?? 0), 0))})` : ""}</p></div>
+      ${ordem.length ? html`<div class="sec"><h2>Por forma de pagamento</h2></div><div class="cartao barras">${ordem.map(([f, v]) => html`<div class="barra"><div><span>${f}</span><span class="num">${brl(v)}</span></div><i style="--p:${total ? Math.round((v / total) * 100) : 0}%"></i></div>`)}</div>` : ""}
+      <div class="sec"><h2>Atendimentos</h2></div>
+      <div class="kpis">
+        <div class="res"><small>Concluídos</small><b>${concl.length}</b></div>
+        <div class="res"><small>Ticket médio</small><b>${concl.length ? brl(Math.round(faturado / concl.length)) : "—"}</b></div>
+        <div class="res"><small>Faltas</small><b>${faltas}</b></div>
+        <div class="res"><small>Cancelados</small><b>${canc}</b></div>
+      </div>
+      <div class="sec"><h2>Pagamentos</h2><span class="mut">${pags.length}</span></div>
+      ${pags.length ? html`<div class="lista">${pags.slice(0, 200).map((p) => {
+        const nome = p.customers?.full_name || p.appointments?.customers?.full_name || p.appointments?.walkin_name || "Cliente";
+        return html`<button type="button" class="lin" ${p.appointment_id ? cru(`data-acao="ver-ag" data-id="${esc(p.appointment_id)}"`) : ""}><b>${horaDe(p.paid_at)}</b><span><span style="display:block;font-weight:700">${nome}</span><span class="mut">${CX.periodo !== "hoje" ? fmtDia(diaDe(p.paid_at)) + " · " : ""}${p.appointments?.service_name || "Pagamento"} · ${formaDe(p)}</span></span><b class="num">${brl(valor(p))}</b></button>`;
+      })}</div>` : vazio("Nenhum pagamento neste período", "Os pagamentos online entram sozinhos. Os do local entram quando você conclui o atendimento.")}`);
+  } catch (e) { if (alvo.isConnected) pinta(alvo, erroBloco(e)); }
+}
+ACOES["cx-periodo"] = (el) => { CX.periodo = el.dataset.p; CX.ref = hoje(); telaCaixa(); };
+ACOES["cx-mover"] = (el) => {
+  const n = Number(el.dataset.n);
+  if (CX.periodo === "hoje") CX.ref = somaDias(CX.ref, n);
+  else if (CX.periodo === "semana") CX.ref = somaDias(CX.ref, 7 * n);
+  else { const [y, m] = CX.ref.split("-").map(Number); const d = new Date(Date.UTC(y, m - 1 + n, 1)); CX.ref = d.toISOString().slice(0, 10); }
+  telaCaixa();
+};
+
+/* ---------- ajustes ---------- */
+function telaAjustes() {
+  definirTopo("Ajustes", API.email);
+  const h = D.horarios.filter((x) => x.is_open).map((x) => DIAS_C[x.weekday]).join(", ");
+  const item = (icone, titulo, sub, acao) => html`<button type="button" class="aj" data-acao="${acao}">${ic(icone)}<div><b>${titulo}</b><small>${sub}</small></div><span class="seta" aria-hidden="true">›</span></button>`;
+  pinta($("#tela"), html`
+    <div class="sec" style="margin-top:6px"><h2>Barbearia</h2></div>
+    <div class="lista">
+      ${item("tesoura", "Serviços e preços", `${D.servicos.filter((s) => s.active).length} serviço(s) ativo(s)`, "aj-servicos")}
+      ${item("relogio", "Horário de funcionamento", h ? `Aberto: ${h}` : "Defina os dias e horários", "aj-horarios")}
+      ${item("bloq", "Folgas e bloqueios", "Almoço, folga, férias, feriado", "aj-bloqueios")}
+      ${item("regras", "Regras da agenda", `De ${passo()} em ${passo()} min · até ${D.config.horizon_days ?? 30} dias`, "aj-regras")}
+      ${item("estrela", "Cartão fidelidade", `${D.config.stamps_required ?? 10} selos = ${D.config.reward_text || "prêmio"}`, "aj-fidelidade")}
+      ${item("megafone", "Aviso no site", D.config.banner_text ? D.config.banner_text : "Nenhum aviso agora", "aj-aviso")}
+    </div>
+    <div class="sec"><h2>Este celular</h2></div>
+    <div class="lista">
+      ${item("sino", "Avisos no celular", textoEstadoPush(), "aj-push")}
+      ${modoApp() ? "" : item("celular", "Instalar o app do barbeiro", "Ícone na tela, abre direto na agenda", "instalar")}
+      ${item("sair", "Sair da conta", API.email, "sair")}
+    </div>
+    <p class="peq mut" style="text-align:center;margin:26px 0 0">Pulse Barber Rio · app do barbeiro · v1</p>`);
+  carregarBase().then(() => { if (rotaAtual() === "ajustes" && !Folha.aberta) { /* atualiza os resumos */ const t = $("#tela"); if (t && !t.dataset.ok) { t.dataset.ok = "1"; telaAjustes(); } } }).catch(() => {});
+}
+
+/* serviços */
+ACOES["aj-servicos"] = () => Folha.abrir("Serviços e preços", () => html`
+  <p class="peq mut" style="margin:0">O que você mudar aqui aparece no site na hora (preço, duração, serviço ligado ou desligado).</p>
+  <div class="lista">${D.servicos.map((s) => html`<button type="button" class="svc ${s.active ? "" : "off"}" data-acao="svc-editar" data-id="${s.id}"><b>${s.name}${s.is_popular ? " ★" : ""}${s.is_addon ? " (adicional)" : ""}</b><span>${duracao(s.duration_min)}${s.active ? "" : " · desligado"}</span><em>${s.price_cents != null ? brl(s.price_cents) : "a combinar"}</em></button>`)}</div>
+  <button class="bt bt-ouro bt-lg" type="button" data-acao="svc-editar">+ Novo serviço</button>`);
+ACOES["svc-editar"] = (el) => {
+  const s = el.dataset.id ? servicoPorId(el.dataset.id) : null;
+  Folha.empilhar(s ? "Editar serviço" : "Novo serviço", () => html`
+    <label class="campo">Nome<input class="inp" id="sNome" maxlength="60" value="${s?.name || ""}" autofocus></label>
+    <label class="campo">Descrição <textarea id="sDesc" maxlength="300" placeholder="Opcional">${s?.description || ""}</textarea></label>
+    <div class="linha2">
+      <label class="campo">Duração (min)<input class="inp" id="sDur" type="number" inputmode="numeric" min="5" step="5" value="${s?.duration_min ?? 30}"></label>
+      <label class="campo">Preço (R$)<input class="inp" id="sPreco" inputmode="decimal" placeholder="a combinar" value="${s?.price_cents != null ? reais(s.price_cents) : ""}"></label>
+    </div>
+    <label class="campo">Ordem na lista<input class="inp" id="sOrdem" type="number" inputmode="numeric" value="${s?.sort_order ?? (D.servicos.length + 1) * 10}"></label>
+    <div class="cartao" style="padding:4px 14px">
+      <div class="chave"><span>Ligado<small>Aparece no site para agendar</small></span><label class="sw"><input type="checkbox" id="sAtivo" ${s?.active === false ? "" : cru("checked")}><i></i></label></div>
+      <div class="chave"><span>Mais pedido ★<small>Destaque no site</small></span><label class="sw"><input type="checkbox" id="sPop" ${s?.is_popular ? cru("checked") : ""}><i></i></label></div>
+      <div class="chave"><span>Adicional<small>Complemento de outro serviço (ex.: sobrancelha)</small></span><label class="sw"><input type="checkbox" id="sAdd" ${s?.is_addon ? cru("checked") : ""}><i></i></label></div>
+    </div>
+    <button class="bt bt-ouro bt-lg" type="button" data-acao="svc-salvar" data-id="${s?.id || ""}">Salvar</button>`);
+};
+ACOES["svc-salvar"] = async (el) => {
+  const id = el.dataset.id;
+  const nome = $("#sNome").value.trim();
+  const dur = Number($("#sDur").value);
+  const preco = centavos($("#sPreco").value);
+  if (nome.length < 2) { aviso("Escreva o nome do serviço.", { tipo: "erro" }); return; }
+  if (!Number.isInteger(dur) || dur < 5 || dur % 5 !== 0) { aviso("A duração precisa ser de 5 em 5 minutos (ex.: 30, 45).", { tipo: "erro" }); return; }
+  if (Number.isNaN(preco)) { aviso("Preço inválido. Ex.: 40 ou 40,00. Deixe vazio para “a combinar”.", { tipo: "erro" }); return; }
+  const corpo = {
+    name: nome, description: $("#sDesc").value.trim() || null, duration_min: dur, price_cents: preco,
+    sort_order: Number($("#sOrdem").value) || 0, active: $("#sAtivo").checked, is_popular: $("#sPop").checked, is_addon: $("#sAdd").checked,
+  };
+  await ocupado(el, async () => {
+    if (id) await API.rest(`services?id=eq.${enc(id)}`, { metodo: "PATCH", corpo, cab: { Prefer: "return=minimal" } });
+    else {
+      let slug = slugDe(nome), n = 2;
+      while (D.servicos.some((s) => s.slug === slug)) slug = `${slugDe(nome)}-${n++}`;
+      await API.rest("services", { metodo: "POST", corpo: { ...corpo, slug }, cab: { Prefer: "return=minimal" } });
+    }
+    await carregarBase(true);
+  });
+  aviso("Serviço salvo. Já está valendo no site.", { tipo: "ok" });
+  Folha.voltar();
+};
+
+/* horário de funcionamento */
+ACOES["aj-horarios"] = () => Folha.abrir("Horário de funcionamento", () => {
+  const dias = [1, 2, 3, 4, 5, 6, 0].map((w) => D.horarios.find((h) => h.weekday === w) || { weekday: w, is_open: false, open_time: "10:00", close_time: "20:00" });
+  const t = (v) => (v ? String(v).slice(0, 5) : "");
+  return html`
+    <p class="peq mut" style="margin:0">O site só oferece horários dentro destes intervalos. Intervalo é opcional (ex.: almoço todo dia).</p>
+    <div class="cartao" style="padding:2px 14px">${dias.map((h) => html`<div class="hr" data-w="${h.weekday}">
+      <div class="hr-t"><span>${DIAS[h.weekday]}</span><label class="sw"><input type="checkbox" class="hAberto" ${h.is_open ? cru("checked") : ""} aria-label="Aberto ${DIAS[h.weekday]}"><i></i></label></div>
+      <div class="linha2"><label class="campo">Abre<input type="time" class="hAbre" value="${t(h.open_time) || "10:00"}"></label><label class="campo">Fecha<input type="time" class="hFecha" value="${t(h.close_time) || "20:00"}"></label></div>
+      <div class="linha2"><label class="campo">Intervalo de<input type="time" class="hPi" value="${t(h.break_start)}"></label><label class="campo">até<input type="time" class="hPf" value="${t(h.break_end)}"></label></div>
+    </div>`)}</div>
+    <button class="bt bt-ouro bt-lg" type="button" data-acao="horarios-salvar">Salvar horários</button>`;
+});
+ACOES["horarios-salvar"] = async (el) => {
+  const linhas = $$(".hr[data-w]");
+  const mudar = [];
+  for (const l of linhas) {
+    const w = Number(l.dataset.w);
+    const c = { is_open: $(".hAberto", l).checked, open_time: $(".hAbre", l).value, close_time: $(".hFecha", l).value, break_start: $(".hPi", l).value || null, break_end: $(".hPf", l).value || null };
+    if (!c.open_time || !c.close_time || minDe(c.close_time) <= minDe(c.open_time)) { aviso(`${DIAS[w]}: o horário de fechar precisa ser depois do de abrir.`, { tipo: "erro" }); return; }
+    if (Boolean(c.break_start) !== Boolean(c.break_end)) { aviso(`${DIAS[w]}: preencha o começo e o fim do intervalo, ou deixe os dois vazios.`, { tipo: "erro" }); return; }
+    if (c.break_start && (minDe(c.break_end) <= minDe(c.break_start) || minDe(c.break_start) < minDe(c.open_time) || minDe(c.break_end) > minDe(c.close_time))) { aviso(`${DIAS[w]}: o intervalo precisa ficar dentro do horário de funcionamento.`, { tipo: "erro" }); return; }
+    const atual = D.horarios.find((h) => h.weekday === w);
+    const t = (v) => (v ? String(v).slice(0, 5) : null);
+    if (!atual) mudar.push({ w, c, novo: true });
+    else if (atual.is_open !== c.is_open || t(atual.open_time) !== c.open_time || t(atual.close_time) !== c.close_time || t(atual.break_start) !== c.break_start || t(atual.break_end) !== c.break_end) mudar.push({ w, c });
+  }
+  if (!mudar.length) { aviso("Nada mudou."); return; }
+  await ocupado(el, async () => {
+    for (const m of mudar) {
+      if (m.novo) await API.rest("business_hours", { metodo: "POST", corpo: { weekday: m.w, ...m.c }, cab: { Prefer: "return=minimal" } });
+      else await API.rest(`business_hours?weekday=eq.${m.w}`, { metodo: "PATCH", corpo: m.c, cab: { Prefer: "return=minimal" } });
+    }
+    await carregarBase(true);
+  });
+  aviso("Horários salvos. O site já usa os novos horários.", { tipo: "ok" });
+  Folha.fechar();
+  recarregarTela({ silencioso: true });
+};
+
+/* folgas e bloqueios (lista) */
+ACOES["aj-bloqueios"] = () => Folha.abrir("Folgas e bloqueios", (c) => {
+  API.rest(`schedule_blocks?select=*&ends_at=gt.${enc(new Date().toISOString())}&order=starts_at.asc&limit=100`).then((bl) => {
+    if (!c.isConnected) return;
+    pinta(c, html`
+      <button class="bt bt-ouro bt-lg" type="button" data-acao="bloquear">+ Novo bloqueio</button>
+      ${bl.length ? html`<div class="lista">${bl.map((b) => html`<button type="button" class="bloq" data-acao="ver-bloq" data-id="${b.id}"><span><b>${TIPOS_BLOQ[b.kind] || "Outro"}</b> · ${fmtDia(diaDe(b.starts_at))} ${horaDe(b.starts_at)} até ${fmtDia(diaDe(b.ends_at))} ${horaDe(b.ends_at)}${b.reason ? ` · ${b.reason}` : ""}</span><span aria-hidden="true">›</span></button>`)}</div>` : vazio("Nenhum bloqueio marcado", "Use para almoço, folga, férias e feriados.")}`);
+  }).catch((e) => { if (c.isConnected) pinta(c, erroBloco(e)); });
+  return carregandoBloco();
+});
+
+/* regras da agenda */
+ACOES["aj-regras"] = () => Folha.abrir("Regras da agenda", () => {
+  const c = D.config;
+  const num = (id, rot, v, dica, min = 0) => html`<label class="campo"><span>${rot} <small>${dica}</small></span><input class="inp" id="${id}" type="number" inputmode="numeric" min="${min}" value="${v ?? ""}"></label>`;
+  return html`
+    <label class="campo"><span>Grade de horários <small>de quanto em quanto tempo</small></span><select id="rPasso">${[10, 15, 20, 30, 60].map((m) => html`<option value="${m}" ${Number(c.slot_step_min) === m ? cru("selected") : ""}>${m} minutos</option>`)}</select></label>
+    <div class="linha2">${num("rFolga", "Folga entre clientes", c.buffer_min, "min")}${num("rAntes", "Antecedência mínima", c.min_advance_min, "min")}</div>
+    <div class="linha2">${num("rDias", "Agenda aberta por", c.horizon_days, "dias", 1)}${num("rMax", "Horários futuros por cliente", c.max_future_bookings, "máx.", 1)}</div>
+    <div class="linha2">${num("rCanc", "Cancelar até", c.cancel_policy_hours, "horas antes")}${num("rRem", "Remarcar até", c.reschedule_policy_hours, "horas antes")}</div>
+    <p class="peq mut" style="margin:0">Essas regras valem para o cliente no site. Você, no app, pode encaixar e remarcar sem essas travas.</p>
+    <button class="bt bt-ouro bt-lg" type="button" data-acao="regras-salvar">Salvar regras</button>`;
+});
+ACOES["regras-salvar"] = async (el) => {
+  const v = (id) => { const n = Number($(id).value); return Number.isFinite(n) && n >= 0 ? Math.round(n) : null; };
+  const corpo = { slot_step_min: v("#rPasso"), buffer_min: v("#rFolga"), min_advance_min: v("#rAntes"), horizon_days: v("#rDias"), max_future_bookings: v("#rMax"), cancel_policy_hours: v("#rCanc"), reschedule_policy_hours: v("#rRem") };
+  if (Object.values(corpo).some((x) => x == null)) { aviso("Preencha todos os campos com números.", { tipo: "erro" }); return; }
+  if (corpo.horizon_days < 1 || corpo.max_future_bookings < 1) { aviso("Dias de agenda e horários por cliente precisam ser pelo menos 1.", { tipo: "erro" }); return; }
+  await salvarConfig(el, corpo, "Regras salvas.");
+};
+async function salvarConfig(el, corpo, msg) {
+  await ocupado(el, async () => {
+    await API.rest("shop_settings?id=eq.1", { metodo: "PATCH", corpo, cab: { Prefer: "return=minimal" } });
+    await carregarBase(true);
+  });
+  aviso(msg, { tipo: "ok" });
+  Folha.fechar();
+  if (rotaAtual() === "ajustes") telaAjustes();
+}
+
+/* fidelidade */
+ACOES["aj-fidelidade"] = () => Folha.abrir("Cartão fidelidade", () => html`
+  <label class="campo"><span>Selos para ganhar o prêmio</span><input class="inp" id="fMeta" type="number" inputmode="numeric" min="3" max="30" value="${D.config.stamps_required ?? 10}"></label>
+  <label class="campo"><span>Prêmio</span><input class="inp" id="fPremio" maxlength="80" value="${D.config.reward_text || ""}" placeholder="Ex.: 1 corte de cortesia"></label>
+  <p class="peq mut" style="margin:0">Cada atendimento concluído de quem tem o app vale 1 selo. Mudar a quantidade vale para os próximos prêmios.</p>
+  <button class="bt bt-ouro bt-lg" type="button" data-acao="fidelidade-salvar">Salvar</button>`);
+ACOES["fidelidade-salvar"] = async (el) => {
+  const meta = Number($("#fMeta").value);
+  const premio = $("#fPremio").value.trim();
+  if (!Number.isInteger(meta) || meta < 3 || meta > 30) { aviso("Use entre 3 e 30 selos.", { tipo: "erro" }); return; }
+  if (premio.length < 3) { aviso("Escreva qual é o prêmio.", { tipo: "erro" }); return; }
+  await salvarConfig(el, { stamps_required: meta, reward_text: premio }, "Cartão fidelidade salvo.");
+};
+
+/* aviso no site */
+ACOES["aj-aviso"] = () => Folha.abrir("Aviso no site", () => html`
+  <label class="campo"><span>Texto do aviso <small>aparece no topo do site</small></span><textarea id="aTexto" maxlength="140" placeholder="Ex.: Agenda de Natal aberta! Garanta seu horário.">${D.config.banner_text || ""}</textarea></label>
+  <label class="campo"><span>Mostrar até <small>opcional</small></span><input type="date" id="aAte" value="${D.config.banner_until || ""}"></label>
+  <div class="bts"><button class="bt" type="button" data-acao="aviso-limpar">Tirar o aviso</button><button class="bt bt-ouro" type="button" data-acao="aviso-salvar">Salvar aviso</button></div>`);
+ACOES["aviso-salvar"] = async (el) => {
+  const t = $("#aTexto").value.trim();
+  if (!t) { aviso("Escreva o aviso ou toque em “Tirar o aviso”.", { tipo: "erro" }); return; }
+  await salvarConfig(el, { banner_text: t, banner_until: $("#aAte").value || null }, "Aviso publicado no site.");
+};
+ACOES["aviso-limpar"] = async (el) => salvarConfig(el, { banner_text: null, banner_until: null }, "Aviso retirado do site.");
+
+ACOES.sair = async () => {
+  if (!await confirmar("Sair da conta neste celular? Você para de receber os avisos aqui até entrar de novo.", { sim: "Sair" })) return;
+  await desinscreverPush().catch(() => {});
+  await API.sair();
+  location.replace(location.pathname);
+};
+
+/* ---------- ao vivo: Realtime do Supabase (mesmo canal que o site usa) ---------- */
+const VIVO = { ws: null, ref: 0, batida: null, tentativas: 0, timer: null, debounce: null };
+function conectarAoVivo() {
+  if (VIVO.ws && VIVO.ws.readyState <= 1) return;
+  clearTimeout(VIVO.timer);
+  let ws;
+  try { ws = new WebSocket(`${SB.url.replace(/^http/, "ws")}/realtime/v1/websocket?apikey=${enc(SB.chave)}&vsn=1.0.0`); }
+  catch { agendarReconexao(); return; }
+  VIVO.ws = ws;
+  const envia = (topic, event, payload = {}) => { try { ws.send(JSON.stringify({ topic, event, payload, ref: String(++VIVO.ref) })); } catch { /* fechado */ } };
+  ws.onopen = () => {
+    VIVO.tentativas = 0;
+    envia("realtime:pulse-agenda", "phx_join", { config: { broadcast: { self: false }, presence: { key: "" }, private: false } });
+    clearInterval(VIVO.batida);
+    VIVO.batida = setInterval(() => envia("phoenix", "heartbeat"), 25000);
+  };
+  ws.onmessage = (ev) => {
+    let m; try { m = JSON.parse(ev.data); } catch { return; }
+    if (m.event === "phx_reply" && m.topic === "realtime:pulse-agenda") marcarAoVivo(m.payload?.status === "ok");
+    if (m.event === "broadcast" && m.payload?.event === "mudou") {
+      clearTimeout(VIVO.debounce);
+      VIVO.debounce = setTimeout(() => { radar(); recarregarTela({ silencioso: true }); }, 700);
+    }
+  };
+  ws.onclose = () => { marcarAoVivo(false); clearInterval(VIVO.batida); agendarReconexao(); };
+  ws.onerror = () => { try { ws.close(); } catch { /* ok */ } };
+}
+function agendarReconexao() {
+  clearTimeout(VIVO.timer);
+  if (document.hidden) return;
+  const espera = Math.min(30000, 1000 * 2 ** Math.min(VIVO.tentativas++, 5));
+  VIVO.timer = setTimeout(conectarAoVivo, espera);
+}
+function marcarAoVivo(on) { const el = $("#aoVivo"); if (el) { el.classList.toggle("on", on); el.title = on ? "Ao vivo: atualiza sozinho" : "Sem conexão ao vivo: atualiza a cada 30 s"; } }
+
+/* ---------- radar: descobre reservas, pagamentos e cancelamentos novos ---------- */
+const RADAR = { rodando: false };
+async function radar() {
+  if (RADAR.rodando || !API.sessao) return;
+  RADAR.rodando = true;
+  try {
+    const agora = Date.now();
+    let marco = ler(GUARDA.radar, null);
+    if (!marco) { gravar(GUARDA.radar, new Date(agora).toISOString()); return; }
+    const desde = new Date(new Date(marco).getTime() - 120000).toISOString();
+    const r = await API.rest(`appointments?select=${CAMPOS}&or=(created_at.gt.${enc(desde)},paid_at.gt.${enc(desde)},cancelled_at.gt.${enc(desde)})&order=created_at.asc&limit=50`);
+    const vistos = new Set(ler(GUARDA.vistos, []));
+    let maior = new Date(marco).getTime();
+    const novos = [];
+    for (const a of guardaAgs(r) || []) {
+      const evs = [];
+      if (new Date(a.created_at).getTime() > new Date(desde).getTime() && a.source !== "encaixe") evs.push(["novo", a.created_at]);
+      if (a.paid_at && a.payment_status === "paid" && new Date(a.paid_at).getTime() > new Date(desde).getTime()) evs.push(["pago", a.paid_at]);
+      if (a.status === "cancelled" && a.cancelled_at && a.cancelled_by !== API.uid && new Date(a.cancelled_at).getTime() > new Date(desde).getTime()) evs.push(["cancelou", a.cancelled_at]);
+      for (const [tipo, quando] of evs) {
+        maior = Math.max(maior, Math.min(agora, new Date(quando).getTime()));
+        const k = `${a.id}:${tipo}`;
+        if (vistos.has(k)) continue;
+        vistos.add(k);
+        novos.push({ tipo, a });
+      }
+    }
+    gravar(GUARDA.vistos, [...vistos].slice(-300));
+    gravar(GUARDA.radar, new Date(maior).toISOString());
+    for (const n of novos.slice(-5)) alertar(n.tipo, n.a);
+    if (novos.length) atualizarSino();
+  } catch (e) { if (e?.codigo === "SEM_SESSAO") sessaoExpirou(); }
+  finally { RADAR.rodando = false; }
+}
+function alertar(tipo, a) {
+  const quem = primeiroNome(nomeDe(a));
+  const quando = `${fmtDia(diaDe(a.starts_at))} às ${horaDe(a.starts_at)}`;
+  let titulo, texto;
+  if (tipo === "pago") { titulo = "Pagamento confirmado"; texto = `${quem} pagou ${a.service_name} · ${quando}`; }
+  else if (tipo === "cancelou") { titulo = "Cliente cancelou"; texto = `${quem} cancelou ${a.service_name} · ${quando}`; }
+  else if (a.status === "pending_payment") { titulo = "Nova reserva"; texto = `${quem} · ${a.service_name} · ${quando} (aguardando pagamento)`; }
+  else if (a.status === "expired" || a.status === "cancelled") return;
+  else { titulo = "Novo agendamento"; texto = `${quem} · ${a.service_name} · ${quando}`; }
+  aviso(`${titulo}: ${texto}`, { tipo: "novo", acao: { rotulo: "Ver", fn: () => abrirAgendamento(a.id) }, tempo: 12000 });
+  tocar();
+  if (navigator.vibrate) navigator.vibrate([180, 90, 180]);
+  if (document.hidden && "Notification" in window && Notification.permission === "granted" && navigator.serviceWorker?.controller) {
+    navigator.serviceWorker.ready.then((reg) => reg.showNotification(titulo, { body: texto, tag: `pulse-${a.id}-${tipo}`, icon: "/admin/icone-192.png", badge: "/admin/favicon-32.png", data: { link: "/admin/" } })).catch(() => {});
+  }
+}
+let audio = null;
+function tocar() {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === "suspended") audio.resume();
+    const t = audio.currentTime;
+    for (const [f, d] of [[880, 0], [1320, 0.16]]) {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t + d); g.gain.exponentialRampToValueAtTime(0.25, t + d + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.22);
+      o.connect(g).connect(audio.destination); o.start(t + d); o.stop(t + d + 0.25);
+    }
+  } catch { /* sem som */ }
+}
+document.addEventListener("pointerdown", () => { try { if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === "suspended") audio.resume(); } catch { /* ok */ } }, { once: true });
+
+/* ---------- sino: avisos guardados no banco (tabela notifications) ---------- */
+const AVISOS = { lista: [] };
+async function atualizarSino() {
+  try {
+    AVISOS.lista = await API.rest("notifications?select=id,title,body,link,read_at,created_at&order=created_at.desc&limit=40") || [];
+    const n = AVISOS.lista.filter((x) => !x.read_at).length;
+    const b = $("#sinoN");
+    if (b) { b.hidden = !n; b.textContent = n > 9 ? "9+" : String(n); }
+    if ("setAppBadge" in navigator) { if (n) navigator.setAppBadge(n).catch(() => {}); else navigator.clearAppBadge?.().catch(() => {}); }
+  } catch { /* fica como está */ }
+}
+ACOES.avisos = () => Folha.abrir("Avisos", () => {
+  const lista = AVISOS.lista;
+  const naoLidos = lista.filter((x) => !x.read_at).map((x) => x.id);
+  if (naoLidos.length) {
+    API.rest(`notifications?id=in.(${naoLidos.join(",")})`, { metodo: "PATCH", corpo: { read_at: new Date().toISOString() }, cab: { Prefer: "return=minimal" } })
+      .then(() => { for (const x of lista) if (naoLidos.includes(x.id)) x.read_at = new Date().toISOString(); const b = $("#sinoN"); if (b) b.hidden = true; navigator.clearAppBadge?.().catch(() => {}); })
+      .catch(() => {});
+  }
+  if (!lista.length) return vazio("Nenhum aviso ainda", "Cada reserva nova, pagamento e cancelamento aparece aqui.");
+  return html`<div class="avs">${lista.map((x) => html`<div class="av-item ${x.read_at ? "" : "nl"}"><b>${x.title}</b><span>${x.body}</span><small>${haQuanto(x.created_at)}</small></div>`)}</div>`;
+});
+
+/* ---------- avisos com o app fechado (Web Push) ---------- */
+const suportaPush = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+function textoEstadoPush() {
+  if (!suportaPush()) return /iphone|ipad/i.test(navigator.userAgent) && !modoApp() ? "No iPhone: instale o app primeiro" : "Este navegador não recebe avisos";
+  if (Notification.permission === "denied") return "Bloqueado nas configurações do celular";
+  return ler("pulse.barbeiro.push.v1", false) && Notification.permission === "granted" ? "Ligados neste celular" : "Desligados neste celular";
+}
+const bytesDe = (b64) => { const s = atob(b64.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((b64.length + 3) % 4)); return Uint8Array.from(s, (c) => c.charCodeAt(0)); };
+const b64De = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+async function chavePublicaPush() {
+  try {
+    const r = await fetch(`${SB.url}/functions/v1/push`, { cache: "no-store" });
+    if (r.ok) { const j = await r.json(); if (j?.chave) return j.chave; }
+  } catch { /* usa a guardada */ }
+  return VAPID_PUBLICA;
+}
+async function ativarPush() {
+  if (!suportaPush()) throw new Error(/iphone|ipad/i.test(navigator.userAgent) ? "No iPhone, primeiro instale o app na tela de início (Compartilhar → Adicionar à Tela de Início) e abra por lá. Precisa do iOS 16.4 ou mais novo." : "Este navegador não recebe avisos. Use o Chrome no Android.");
+  const perm = await Notification.requestPermission();
+  if (perm !== "granted") throw new Error("Você não permitiu os avisos. Para ligar depois: configurações do celular → Notificações → Chrome (ou o app Barbeiro) → Permitir.");
+  const reg = await navigator.serviceWorker.ready;
+  const chave = await chavePublicaPush();
+  let sub = await reg.pushManager.getSubscription();
+  if (sub) {
+    const atual = sub.options?.applicationServerKey ? b64De(sub.options.applicationServerKey) : null;
+    if (atual && atual !== chave) { await sub.unsubscribe(); sub = null; }
+  }
+  if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytesDe(chave) });
+  const j = sub.toJSON();
+  await API.rest(`push_subscriptions?endpoint=eq.${enc(j.endpoint)}`, { metodo: "DELETE", cab: { Prefer: "return=minimal" } });
+  await API.rest("push_subscriptions", { metodo: "POST", corpo: { user_id: API.uid, endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth }, cab: { Prefer: "return=minimal" } });
+  gravar("pulse.barbeiro.push.v1", true);
+}
+async function desinscreverPush() {
+  if (!suportaPush()) return;
+  const reg = await navigator.serviceWorker.getRegistration("/admin/");
+  const sub = await reg?.pushManager.getSubscription();
+  if (sub) {
+    await API.rest(`push_subscriptions?endpoint=eq.${enc(sub.endpoint)}`, { metodo: "DELETE", cab: { Prefer: "return=minimal" } }).catch(() => {});
+    await sub.unsubscribe().catch(() => {});
+  }
+  gravar("pulse.barbeiro.push.v1", null);
+}
+ACOES["aj-push"] = () => Folha.abrir("Avisos no celular", () => {
+  const ligado = ler("pulse.barbeiro.push.v1", false) && suportaPush() && Notification.permission === "granted";
+  return html`
+    <div class="nota"><b>Como funciona</b>Quando um cliente reserva, paga ou cancela, este celular toca e mostra o aviso, mesmo com o app fechado. Com o app aberto, o aviso aparece na hora na tela.</div>
+    <dl class="info">${linhaInfo("Situação", textoEstadoPush())}</dl>
+    ${ligado ? html`<div class="bts"><button class="bt bt-ouro" type="button" data-acao="push-testar">Mandar aviso de teste</button><button class="bt" type="button" data-acao="push-desligar">Desligar</button></div>`
+      : html`<button class="bt bt-ouro bt-lg" type="button" data-acao="push-ligar">Ligar avisos neste celular</button>`}
+    <p class="peq mut" style="margin:0">Dica: no Android, deixe a economia de bateria desligada para o Chrome (ou para o app Barbeiro) para os avisos chegarem na hora.</p>`;
+});
+ACOES["push-ligar"] = async (el) => {
+  try { await ocupado(el, ativarPush); } catch (e) { aviso(e instanceof ErroApi ? e.texto : e.message, { tipo: "erro", tempo: 9000 }); return; }
+  aviso("Avisos ligados neste celular.", { tipo: "ok" });
+  Folha.redesenhar();
+  if (rotaAtual() === "ajustes") telaAjustes();
+};
+ACOES["push-desligar"] = async (el) => {
+  await ocupado(el, desinscreverPush);
+  aviso("Avisos desligados neste celular.", { tipo: "ok" });
+  Folha.redesenhar();
+  if (rotaAtual() === "ajustes") telaAjustes();
+};
+ACOES["push-testar"] = async (el) => {
+  await ocupado(el, () => API.rpc("admin_testar_push"));
+  aviso("Aviso de teste enviado. Ele chega em alguns segundos (pode bloquear a tela para ver).", { tipo: "ok", tempo: 7000 });
+  setTimeout(atualizarSino, 2500);
+};
+
+/* ---------- instalar o app ---------- */
+let pedidoInstalar = null;
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); pedidoInstalar = e; });
+window.addEventListener("appinstalled", () => { pedidoInstalar = null; aviso("App do barbeiro instalado. Abra pelo ícone na tela.", { tipo: "ok" }); });
+const modoApp = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+ACOES.instalar = async () => {
+  if (pedidoInstalar) {
+    pedidoInstalar.prompt();
+    const r = await pedidoInstalar.userChoice.catch(() => null);
+    pedidoInstalar = null;
+    if (r?.outcome === "accepted") return;
+  }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  Folha.abrir("Instalar o app", () => html`
+    <p class="mut" style="margin:0">Leva 10 segundos e o ícone dourado “Barbeiro” fica na tela do seu celular, abrindo direto na agenda.</p>
+    <ol style="margin:0;padding-left:20px;display:grid;gap:10px">${ios
+      ? html`<li>Abra este endereço no <b>Safari</b>.</li><li>Toque em <b>Compartilhar</b> (o quadrado com a seta para cima).</li><li>Escolha <b>Adicionar à Tela de Início</b> e toque em <b>Adicionar</b>.</li>`
+      : html`<li>Abra este endereço no <b>Chrome</b>.</li><li>Toque nos <b>três pontinhos</b> lá em cima.</li><li>Escolha <b>Instalar app</b> (ou “Adicionar à tela inicial”) e confirme.</li>`}</ol>
+    <button class="bt bt-ouro bt-lg" type="button" data-acao="folha-fechar">Entendi</button>`);
+};
+
+/* ---------- casca: topo, rotas, recarregar ---------- */
+const ROTAS = { agenda: telaAgenda, clientes: telaClientes, caixa: telaCaixa, ajustes: telaAjustes };
+const rotaAtual = () => { const r = (location.hash.match(/^#\/(\w+)/) || [])[1]; return ROTAS[r] ? r : "agenda"; };
+function definirTopo(titulo, sub) { $("#titulo").textContent = titulo; $("#subtitulo").textContent = sub || ""; document.title = `${titulo} · Pulse Barbeiro`; }
+function mostrarRota() {
+  if (!API.sessao || $("#app").hidden) return;
+  const r = rotaAtual();
+  $$(".abas a").forEach((a) => { const on = a.dataset.aba === r; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  $("#fab").hidden = r !== "agenda";
+  window.scrollTo(0, 0);
+  ROTAS[r]();
+}
+function recarregarTela({ silencioso = false } = {}) {
+  const r = rotaAtual();
+  if (r === "agenda") return carregarAgenda({ silencioso });
+  if (r === "clientes") return carregarClientes(true).then(desenharListaClientes).catch((e) => { if (!silencioso) falhou(e); });
+  if (r === "caixa") return carregarCaixa();
+  if (r === "ajustes") return carregarBase(true).then(() => { if (!Folha.aberta) telaAjustes(); }).catch(() => {});
+  return undefined;
+}
+ACOES.atualizar = async (el) => {
+  await ocupado(el, async () => { D.baseEm = 0; CLI.em = 0; await Promise.all([recarregarTela(), radar(), atualizarSino()]); });
+};
+ACOES["folha-voltar"] = () => Folha.voltar();
+ACOES["folha-fechar"] = () => Folha.fechar();
+window.addEventListener("hashchange", () => { if (Folha.aberta) Folha.fecharJa(); mostrarRota(); });
+
+/* ---------- entrar / sair ---------- */
+function msgEntrar(texto) { const p = $("#msgEntrar"); p.textContent = texto || ""; p.hidden = !texto; }
+function mostrarEntrar(texto) {
+  $("#carregando").hidden = true;
+  $("#app").hidden = true;
+  $("#entrar").hidden = false;
+  msgEntrar(texto);
+}
+function sessaoExpirou() { API.guardar(null); mostrarEntrar("Sua sessão expirou. Entre de novo."); }
+$("#fEntrar").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.currentTarget;
+  const email = f.email.value.trim(), senha = f.senha.value;
+  if (!email || !senha) { msgEntrar("Preencha o e-mail e a senha."); return; }
+  msgEntrar("");
+  const bt = $("button[type=submit]", f);
+  try {
+    await ocupado(bt, async () => {
+      await API.entrar(email, senha);
+      if (!await ehBarbeiro()) { await API.sair(); throw new ErroApi("FORBIDDEN", 403, null); }
+    });
+    f.reset();
+    abrirApp();
+  } catch (err) { msgEntrar(err?.codigo === "FORBIDDEN" ? "Essa conta é de cliente. Entre com a conta de barbeiro da Pulse." : textoErro(err)); }
+});
+ACOES.esqueci = async (el) => {
+  const email = $("#fEntrar").email.value.trim();
+  if (!email) { msgEntrar("Escreva seu e-mail acima e toque de novo em “Esqueci a senha”."); return; }
+  try {
+    await ocupado(el, () => API.auth(`recover?redirect_to=${enc(location.origin + "/admin/")}`, { corpo: { email } }));
+    msgEntrar("");
+    aviso("Se esse e-mail tiver conta, chega um link para criar uma senha nova. Confira o spam também.", { tipo: "ok", tempo: 9000 });
+  } catch (err) { msgEntrar(textoErro(err)); }
+};
+$("#fSenha").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.currentTarget;
+  if (f.senha.value.length < 8) { msgEntrar("A senha precisa ter pelo menos 8 caracteres."); return; }
+  if (f.senha.value !== f.senha2.value) { msgEntrar("As duas senhas não estão iguais."); return; }
+  try {
+    await ocupado($("button[type=submit]", f), async () => {
+      await API.req("/auth/v1/user", { metodo: "PUT", corpo: { password: f.senha.value } });
+    });
+    f.reset();
+    f.hidden = true; $("#fEntrar").hidden = false; $("#entrarSub").textContent = "Entre com a conta de barbeiro da Pulse.";
+    aviso("Senha nova salva.", { tipo: "ok" });
+    if (await ehBarbeiro().catch(() => false)) abrirApp(); else { await API.sair(); mostrarEntrar("Senha salva. Essa conta não é de barbeiro."); }
+  } catch (err) { msgEntrar(textoErro(err)); }
+});
+async function ehBarbeiro() {
+  const r = await API.rest(`user_roles?select=role&user_id=eq.${enc(API.uid)}&role=eq.admin`);
+  return Array.isArray(r) && r.length > 0;
+}
+/* link de recuperação de senha do Supabase volta com #access_token=...&type=recovery */
+function tratarRetornoDoEmail() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (!h.get("access_token")) {
+    if (h.get("error_description")) { history.replaceState(null, "", location.pathname); return { erro: h.get("error_description").replace(/\+/g, " ") }; }
+    return null;
+  }
+  API.guardar({ access_token: h.get("access_token"), refresh_token: h.get("refresh_token"), expires_in: Number(h.get("expires_in") || 3600), user: null });
+  history.replaceState(null, "", location.pathname);
+  return { tipo: h.get("type") };
+}
+
+/* ---------- abrir o app ---------- */
+let intervaloRadar = null;
+async function abrirApp() {
+  $("#entrar").hidden = true;
+  $("#carregando").hidden = true;
+  $("#app").hidden = false;
+  if (!location.hash.startsWith("#/")) history.replaceState(null, "", `${location.pathname}#/agenda`);
+  mostrarRota();
+  carregarBase().then(() => { if (rotaAtual() === "ajustes" && !Folha.aberta) telaAjustes(); }).catch(() => {});
+  conectarAoVivo();
+  radar();
+  atualizarSino();
+  clearInterval(intervaloRadar);
+  intervaloRadar = setInterval(() => { if (!document.hidden) { radar(); atualizarSino(); if (!(VIVO.ws && VIVO.ws.readyState === 1)) recarregarTela({ silencioso: true }); } }, 30000);
+  const q = new URLSearchParams(location.search);
+  if (q.get("acao") === "encaixe") { await carregarBase().catch(() => {}); abrirEncaixe({}); }
+  if (q.has("origem") || q.has("acao")) history.replaceState(null, "", location.pathname + location.hash);
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden || !API.sessao || $("#app").hidden) return;
+  conectarAoVivo();
+  radar();
+  atualizarSino();
+  recarregarTela({ silencioso: true });
+});
+
+async function iniciar() {
+  Folha.iniciar();
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/admin/sw.js", { scope: "/admin/" }).catch(() => {});
+  navigator.serviceWorker?.addEventListener("message", (e) => { if (e.data?.tipo === "abrir" && API.sessao) { location.hash = "#/agenda"; recarregarTela({ silencioso: true }); } });
+  const volta = tratarRetornoDoEmail();
+  if (volta?.erro) { mostrarEntrar(`O link do e-mail não vale mais (${volta.erro}). Peça outro em “Esqueci a senha”.`); return; }
+  if (!API.sessao) { mostrarEntrar(); return; }
+  try {
+    if (volta) {
+      const u = await API.req("/auth/v1/user");
+      API.sessao.user = { id: u.id, email: u.email }; gravar(GUARDA.sessao, API.sessao);
+      if (volta.tipo === "recovery") {
+        mostrarEntrar();
+        $("#fEntrar").hidden = true; $("#fSenha").hidden = false;
+        $("#entrarSub").textContent = "Crie uma senha nova para a sua conta.";
+        return;
+      }
+    }
+    if (!await ehBarbeiro()) { await API.sair(); mostrarEntrar("Essa conta é de cliente. Entre com a conta de barbeiro da Pulse."); return; }
+    abrirApp();
+  } catch (e) {
+    if (e?.codigo === "SEM_SESSAO" || e?.status === 401) { API.guardar(null); mostrarEntrar("Sua sessão expirou. Entre de novo."); return; }
+    if (e?.codigo === "REDE" && API.sessao) { abrirApp(); aviso("Sem internet agora. Mostrando o que der; tente atualizar daqui a pouco.", { tipo: "erro" }); return; }
+    mostrarEntrar(textoErro(e));
+  }
+}
+iniciar();
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "Pulse Barber Rio",
+  "short_name": "Pulse Barber",
+  "description": "Agende seu horário, pague pelo app e acompanhe seus selos do cartão fidelidade.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "/?origem=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0C10",
+  "theme_color": "#0B0C10",
+  "categories": ["lifestyle", "beauty", "shopping"],
+  "icons": [
+    { "src": "/assets/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icone-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/assets/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Agendar horário", "short_name": "Agendar", "url": "/?origem=app&atalho=agendar", "icons": [{ "src": "/assets/icone-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Meus horários e selos", "short_name": "Meu app", "url": "/?origem=app#/app", "icons": [{ "src": "/assets/icone-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}
