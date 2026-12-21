@@ -1421,13 +1421,17 @@ const NV = (() => {
     return renovando;
   }
   // Volta do Google ou do link antigo de senha: o Supabase devolve a sessão no fim do endereço (#access_token=...)
-  // Link de senha do e-mail da Pulse: #redefinir=<código>. O código só é usado quando a pessoa salva a senha nova,
-  // assim o verificador de links do e-mail não gasta o link antes dela.
-  let tipoRetorno = "", erroRetorno = "", codigoSenha = "";
+  // Links dos e-mails da Pulse: #redefinir=<código> (senha nova: o código só é usado quando a pessoa salva a senha,
+  // assim o verificador de links do e-mail não gasta o link antes dela) e #confirmar=<código> (ativar a conta).
+  let tipoRetorno = "", erroRetorno = "", codigoSenha = "", codigoConfirmar = "";
   (function lerRetorno() {
     const h = location.hash.replace(/^#/, "");
-    const r = /^redefinir=([A-Za-z0-9_-]{20,200})$/.exec(h);
-    if (r) { codigoSenha = r[1]; try { history.replaceState(null, "", location.pathname + location.search + "#/app"); } catch (e) {} return; }
+    const r = /^(redefinir|confirmar)=([A-Za-z0-9_-]{20,200})$/.exec(h);
+    if (r) {
+      if (r[1] === "redefinir") codigoSenha = r[2]; else codigoConfirmar = r[2];
+      try { history.replaceState(null, "", location.pathname + location.search + "#/app"); } catch (e) {}
+      return;
+    }
     if (!/(^|&)(access_token|error)=/.test(h)) return;
     const q = new URLSearchParams(h);
     if (q.get("access_token")) { guardar({ access_token: q.get("access_token"), refresh_token: q.get("refresh_token"), expires_in: q.get("expires_in"), expires_at: q.get("expires_at") }); tipoRetorno = q.get("type") || "login"; }
@@ -1440,13 +1444,20 @@ const NV = (() => {
     get sessao() { return sessao; },
     tipoRetorno: () => tipoRetorno, erroRetorno: () => erroRetorno,
     temCodigoSenha: () => !!codigoSenha,
+    temCodigoConfirmar: () => !!codigoConfirmar,
     on: f => { ouvintes.add(f); return () => ouvintes.delete(f); },
     token,
     api: (rota, op = {}) => req(API + rota, op),
     async rest(caminho, op = {}) { const t = op.anon ? null : await token(); return req(U + "/rest/v1/" + caminho, Object.assign({}, op, { token: t })); },
     async rpc(nome, args) { return req(U + "/rest/v1/rpc/" + nome, { method: "POST", body: args || {}, token: await token() }); },
     async entrar(email, senha) { const s = await req(U + "/auth/v1/token?grant_type=password", { method: "POST", body: { email, password: senha } }); guardar(s); return s; },
-    async cadastrar(email, senha, dados, volta) { const s = await req(U + "/auth/v1/signup?redirect_to=" + encodeURIComponent(volta), { method: "POST", body: { email, password: senha, data: dados } }); if (s && s.access_token) guardar(s); return s; },
+    // cadastro pelo app: a conta é criada e o link de ativação sai num e-mail da Pulse (também reenvia a ativação)
+    async criarConta(email, senha, nome, whatsapp) { return req(U + "/functions/v1/senha", { method: "POST", body: { acao: "cadastro", email, senha, nome: nome || "", whatsapp: whatsapp || "" } }); },
+    async confirmarConta() {
+      const c = codigoConfirmar; codigoConfirmar = "";
+      const s = await req(U + "/auth/v1/verify", { method: "POST", body: { type: "signup", token_hash: c } });
+      guardar(s); return s;
+    },
     async usuario() { const t = await token(); if (!t) return null; const u = await req(U + "/auth/v1/user", { token: t }); if (sessao) { sessao.user = u; store.set(KS, sessao); } return u; },
     async novaSenha(senha) { return req(U + "/auth/v1/user", { method: "PUT", body: { password: senha }, token: await token() }); },
     // "Esqueci a senha": o e-mail sai da barbearia (função "senha"), com a marca Pulse e o link para este site
@@ -2219,10 +2230,18 @@ async function authNuvem(m, senha) {
     store.set(K_PERFIL, perfil);
     if (!pend) {
       let r;
-      try { r = await NV.cadastrar(email, senha, { full_name: nome, whatsapp: wa }, voltaSite() + "#/app"); }
-      catch (e) { const msg = msgAuth(e); erro(/senha/i.test(msg) ? auSenha : auEmail, /senha/i.test(msg) ? "#eAuSenha" : "#eAuEmail", msg); if (/Já existe/.test(msg)) modoAuth("entrar"); return; }
-      if (!NV.sessao) { toast(`Enviamos um link de confirmação para ${email}. Abra o e-mail e depois entre aqui.`); modoAuth("entrar"); auEmail.value = email; return; }
-      await concluirLoginNuvem(); return;
+      try { r = await NV.criarConta(email, senha, nome, wa); }
+      catch (e) { erro(auEmail, "#eAuEmail", e.status === 400 ? "Confira o e-mail e a senha." : msgAuth(e)); return; }
+      if (r && r.ok === false) {
+        if (r.motivo === "EXISTE") { modoAuth("entrar"); auEmail.value = email; auSenha.value = ""; erro(auSenha, "#eAuSenha", "Você já tem conta com este e-mail. Digite a senha dela para entrar, ou toque em “Esqueci a senha”."); auSenha.focus(); return; }
+        if (r.motivo === "SENHA_FRACA") { erro(auSenha, "#eAuSenha", "Senha fraca. Use pelo menos 6 caracteres, com letras e números."); auSenha.focus(); return; }
+        if (r.motivo === "LIMITE") { toast("Muitas tentativas seguidas. Espere alguns minutos e tente de novo."); return; }
+        if (r.motivo === "SEM_EMAIL") { toast("O cadastro pelo app ainda está sendo ligado. Por enquanto, sua conta é criada quando você marca um horário pelo site."); return; }
+        toast("Não deu para criar a conta agora. Tente de novo daqui a pouco."); return;
+      }
+      modoAuth("entrar"); auEmail.value = email; auSenha.value = "";
+      toast(`Pronto! Mandamos um e-mail da Pulse Barber Rio para ${email}. Toque no link do e-mail para ativar sua conta (veja também o spam).`);
+      return;
     }
     // 1) reserva o horário (fica guardado 15 min para o pagamento)
     let t = S.tkAuth && Agenda.buscar(S.tkAuth);
@@ -2239,7 +2258,15 @@ async function authNuvem(m, senha) {
   // entrar
   if (!erro(auEmail, "#eAuEmail", !emailOk(email) ? "Informe o e-mail da sua conta." : "")) { auEmail.focus(); return; }
   if (!erro(auSenha, "#eAuSenha", senha ? "" : "Digite sua senha.")) { auSenha.focus(); return; }
-  try { await NV.entrar(email, senha); } catch (e) { erro(auSenha, "#eAuSenha", msgAuth(e)); auSenha.focus(); return; }
+  try { await NV.entrar(email, senha); }
+  catch (e) {
+    if (/not confirmed/i.test(e.message || "")) {
+      const r = await NV.criarConta(email, senha).catch(() => null);
+      erro(auEmail, "#eAuEmail", r && r.ok ? "Sua conta ainda não foi ativada. Mandamos de novo o e-mail da Pulse com o link para ativar (veja também o spam)." : "Sua conta ainda não foi ativada. Abra o link do e-mail de ativação que mandamos.");
+      return;
+    }
+    erro(auSenha, "#eAuSenha", msgAuth(e)); auSenha.focus(); return;
+  }
   await concluirLoginNuvem();
 }
 async function concluirLoginNuvem() {
@@ -2997,11 +3024,19 @@ async function iniciarNuvem() {
   }, 20000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) { Disp.velho(); Agenda.recarregar(); if (conta) carregarFidelidade(); } });
   if (NV.erroRetorno()) toast("Não deu para entrar: " + NV.erroRetorno());
+  let ativou = null;   // link "Ativar minha conta" do e-mail da Pulse
+  if (NV.temCodigoConfirmar()) { try { await NV.confirmarConta(); ativou = true; } catch (e) { ativou = e; } }
   try { await carregarContaNuvem(); } catch (e) { console.warn("[conta]", e); }
   S.carregandoConta = false;
   await Agenda.recarregar();
   renderApp();
   retornoPagamento();
+  if (ativou === true && conta) { S.pend = false; S.authWa = ""; await concluirLoginNuvem(); toast(`Conta ativada! Bem-vindo ao app, ${primeiroNome(conta.nome)}!`); return; }
+  if (ativou && ativou !== true) {
+    abrirLogin("entrar");
+    erro(auEmail, "#eAuEmail", ativou.status >= 400 && ativou.status < 500 ? "Esse link de ativação já foi usado ou venceu. Se a conta já foi ativada, é só entrar com seu e-mail e senha." : "Sem conexão agora. Abra o link do e-mail de novo daqui a pouco.");
+    return;
+  }
   const tipo = NV.tipoRetorno();
   if ((tipo === "recovery" && conta) || NV.temCodigoSenha()) { S.pend = false; S.authWa = ""; S.authModo = "nova"; abrir("auth"); return; }
   // voltou do Google: retoma o horário que estava escolhido
