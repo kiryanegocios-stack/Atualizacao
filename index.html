@@ -3,10 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Agendamento Pulse Barber Rio</title>
-<meta name="claude:search" content="Site de barbearia com galeria de estilos, menu de serviços com preços, mapa e WhatsApp, e agendamento em 4 passos com login no app (Google ou e-mail) e pagamento InfinitePay com QR Code Pix. Agenda única na nuvem, a mesma do painel do barbeiro, com horários livres em tempo real. App do cliente claro com abas: próximo corte, cartão fidelidade com selos, sorteio do mês, histórico de gastos e ficha de estilo. Visual escuro com dourado.">
-<meta name="description" content="Pulse Barber Rio: barbearia com atendimento exclusivo e hora marcada em São João de Meriti. Agende online, pague pelo app e acumule selos no cartão fidelidade.">
+<title>Pulse Barber Rio · Barbearia em São João de Meriti (Agostinho Porto) | Agende online</title>
+<meta name="description" content="Barbearia com hora marcada em São João de Meriti - RJ, no Agostinho Porto. Corte, barba, combo e sobrancelha. Agende online em 30 segundos, pague por Pix ou cartão e acumule selos no cartão fidelidade.">
 <meta name="theme-color" content="#0B0C10">
+<!-- Fontes da própria casa (mesmo endereço do site): o texto aparece sem esperar o Google Fonts -->
+<link rel="preload" href="/assets/fontes/anton-v27-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fontes/inter-v21-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fontes/cormorant-v21-marca.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Foto do topo: começa a baixar antes de tudo, no tamanho certo para cada tela -->
+<link rel="preload" as="image" fetchpriority="high" imagesizes="(max-aspect-ratio: 3/4) 125vw, 100vw" imagesrcset="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=640&q=70 640w, https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=960&q=70 960w, https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1280&q=70 1280w, https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1600&q=70 1600w">
+<link rel="preconnect" href="https://images.unsplash.com">
+<!-- Agenda e pagamentos (Supabase): conexão aberta cedo, o catálogo e os horários chegam mais rápido -->
+<link rel="preconnect" href="https://thofnolvcgugosrqkqyc.supabase.co" crossorigin>
+<link rel="canonical" href="https://pulsebarberrio.pages.dev/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="geo.region" content="BR-RJ">
+<meta name="geo.placename" content="São João de Meriti">
+<meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/icone-180.png">
@@ -15,14 +28,75 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pulse Barber">
 <meta name="application-name" content="Pulse Barber">
-<meta property="og:title" content="Agendamento Pulse Barber Rio">
-<meta property="og:description" content="Escolha serviço, dia e horário e receba seu ticket com QR Code e confirmação pelo WhatsApp.">
-<meta property="og:locale" content="pt_BR">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta property="og:site_name" content="Pulse Barber Rio">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://pulsebarberrio.pages.dev/">
+<meta property="og:title" content="Pulse Barber Rio · Barbearia em São João de Meriti">
+<meta property="og:description" content="Corte, barba e combo com hora marcada no Agostinho Porto. Agende online em 30 segundos e receba seu ticket na hora.">
+<meta property="og:image" content="https://pulsebarberrio.pages.dev/assets/og-pulse.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pulse Barber Rio, barbearia em São João de Meriti. Agende online em 30 segundos.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pulse Barber Rio · Barbearia em São João de Meriti">
+<meta name="twitter:description" content="Corte, barba e combo com hora marcada no Agostinho Porto. Agende online em 30 segundos.">
+<meta name="twitter:image" content="https://pulsebarberrio.pages.dev/assets/og-pulse.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "@id": "https://pulsebarberrio.pages.dev/#barbearia",
+  "name": "Pulse Barber Rio",
+  "description": "Barbearia com hora marcada em São João de Meriti - RJ, no Agostinho Porto. Corte, barba, combo, sobrancelha e estética masculina.",
+  "url": "https://pulsebarberrio.pages.dev/",
+  "image": "https://pulsebarberrio.pages.dev/assets/og-pulse.jpg",
+  "logo": "https://pulsebarberrio.pages.dev/assets/icone-512.png",
+  "telephone": "+55 21 98122-6584",
+  "priceRange": "R$ 10 - R$ 250",
+  "currenciesAccepted": "BRL",
+  "paymentAccepted": "Pix, cartão de crédito, cartão de débito, dinheiro",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Avenida Doutor Délio Guaraná, 395, Casa 5",
+    "addressLocality": "São João de Meriti",
+    "addressRegion": "RJ",
+    "postalCode": "25545-100",
+    "addressCountry": "BR"
+  },
+  "areaServed": ["São João de Meriti", "Agostinho Porto", "Baixada Fluminense"],
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=Avenida%20Doutor%20D%C3%A9lio%20Guaran%C3%A1%2C%20395%2C%20S%C3%A3o%20Jo%C3%A3o%20de%20Meriti%20-%20RJ",
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "opens": "10:00",
+    "closes": "20:00"
+  }],
+  "potentialAction": { "@type": "ReserveAction", "name": "Agendar horário", "target": "https://pulsebarberrio.pages.dev/?agendar=1" },
+  "makesOffer": [
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Corte simples" }, "price": "20.00", "priceCurrency": "BRL" },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Corte normal" }, "price": "40.00", "priceCurrency": "BRL" },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Corte infantil" }, "price": "45.00", "priceCurrency": "BRL" },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Corte “Nevou” (platinado)" }, "price": "100.00", "priceCurrency": "BRL" },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Barboterapia" }, "price": "30.00", "priceCurrency": "BRL" },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Combo Corte + Barba" }, "price": "70.00", "priceCurrency": "BRL" },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pezinho" }, "price": "15.00", "priceCurrency": "BRL" },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sobrancelha" }, "price": "10.00", "priceCurrency": "BRL" },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Micropigmentação de sobrancelha" }, "price": "250.00", "priceCurrency": "BRL" },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pigmentação" }, "price": "25.00", "priceCurrency": "BRL" },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Alisamento capilar" }, "price": "30.00", "priceCurrency": "BRL" },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hidratação" }, "price": "45.00", "priceCurrency": "BRL" }
+  ]
+}
+</script>
+<style>
+/* Fontes servidas pelo próprio site (antes vinham do Google Fonts e travavam a primeira pintura).
+   Só o alfabeto latino, que cobre o português. A Cormorant tem só as letras de "Barber Rio". */
+@font-face{font-family:Anton;font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fontes/anton-v27-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fontes/inter-v21-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:600;font-display:swap;src:url(/assets/fontes/cormorant-v21-marca.woff2) format("woff2");unicode-range:U+20,U+42,U+52,U+61-62,U+65,U+69,U+6F,U+72}
+</style>
 <style>
 /* VOICE occasion: barbearia de hora marcada, luxo discreto, noite
    IDEA o ticket impresso da casa (cartão de embarque) e o letreiro dourado sobre vitrine preta
@@ -166,7 +240,7 @@ main{padding-top:var(--top)}
 <section class="hero scroll-mt-28" id="inicio">
   <div class="hero-art" aria-hidden="true"></div>
   <!-- Foto do Hero (Unsplash). Se um dia quiser usar uma foto real da barbearia, troque só o src. -->
-  <img class="hero-img" id="heroImg" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1600&q=85" alt="Barbeiro finalizando um corte masculino com precisão" fetchpriority="high">
+  <img class="hero-img" id="heroImg" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1280&q=70" srcset="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=640&q=70 640w, https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=960&q=70 960w, https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1280&q=70 1280w, https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1600&q=70 1600w" sizes="(max-aspect-ratio: 3/4) 125vw, 100vw" alt="Barbeiro finalizando um corte masculino com precisão" fetchpriority="high">
   <div class="hero-in">
     <h1 class="mark">PULSE<i>Barber Rio</i></h1>
     <p class="lead">Atendimento exclusivo, com hora marcada. Agende em 30 segundos e receba seu ticket na hora.</p>
@@ -489,7 +563,7 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.66);-webkit-backdrop-filter:blur(4
 .hint{font-size:13px;color:var(--mut)}
 .blk{margin-top:26px}
 .blk > h3{font-size:16px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.link{border:0;background:none;color:var(--gold2);font-weight:600;font-size:14px;cursor:pointer;min-height:40px;padding:0}
+.link{border:0;background:none;color:var(--gold2);font-weight:600;font-size:14px;cursor:pointer;min-height:44px;padding:0}
 .opts{display:grid;gap:8px}
 .opt{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);cursor:pointer;transition:border-color .2s}
 .opt:hover{border-color:var(--sec-bd)}
@@ -1151,7 +1225,7 @@ const SERVICOS = [
 ];
 // Fotos da galeria (Unsplash, alta resolução). Para trocar uma foto, troque só o código "photo-..." em "img".
 // Se uma foto não carregar, o card mostra o desenho dourado no lugar (nunca fica imagem quebrada).
-const unsplash = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1000&q=85`;
+const unsplash = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1000&q=70`;
 const GALERIA = [
   { cat: "fade", badge: "Fade & Corte", titulo: "Mid Fade + Textura", svc: "corte-normal", art: "i-scissors", img: unsplash("photo-1622286342621-4bd786c2447c"), alt: "Barbeiro fazendo um degradê na máquina" },
   { cat: "barba", badge: "Barba Terapia", titulo: "Barboterapia na navalha", svc: "barba-completa", art: "i-razor", img: unsplash("photo-1517832606699-7ae9b720a186"), alt: "Cliente fazendo a barba na navalha" },
@@ -1540,6 +1614,10 @@ window.PulseAgenda = Object.assign({}, Agenda, { slots: slotsDoDia, servicos: SE
 /* ---------- galeria ---------- */
 const bento = $("#bento");
 const esconderSeFalhar = img => { const off = () => { img.hidden = true; }; if (img.complete && !img.naturalWidth) off(); else img.addEventListener("error", off, { once: true }); };
+// Foto do Unsplash em 3 tamanhos: o celular baixa a menor que fica nítida na tela dele. Foto de outro lugar: usa só o src.
+const tamanhosFoto = url => /^https:\/\/images\.unsplash\.com\//.test(url) && /[?&]w=\d+/.test(url)
+  ? ` srcset="${[480, 720, 1000].map(w => esc(url.replace(/([?&])w=\d+/, `$1w=${w}`)) + ` ${w}w`).join(", ")}" sizes="(min-width: 900px) 34vw, 84vw"`
+  : "";
 function renderGaleria(cat) {
   const list = GALERIA.filter(g => cat === "todos" || g.cat === cat);
   bento.dataset.n = list.length;
@@ -1548,7 +1626,7 @@ function renderGaleria(cat) {
     const sub = s ? `${s.nome} · ${brl(s.preco)} · ${durTxt(s.min)}` : "Atendimento exclusivo, um cliente por vez";
     return `<article class="card" style="--d:${i}" data-book="${esc(g.svc)}">
       <div class="art" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#${g.art}"/></svg></div>
-      <img src="${esc(g.img)}" alt="${esc(g.alt)}" loading="${i < 2 ? "eager" : "lazy"}">
+      <img src="${esc(g.img)}"${tamanhosFoto(g.img)} alt="${esc(g.alt)}" loading="lazy" decoding="async">
       <div class="shade"></div><span class="badge">${esc(g.badge)}</span>
       <div class="cap"><h3>${esc(g.titulo)}</h3><p>${esc(sub)}</p><button class="micro" type="button" data-book="${esc(g.svc)}">${s ? "Agendar este visual" : "Agendar horário"} <svg class="ic"><use href="#i-arrow"/></svg></button></div>
     </article>`;
@@ -1777,7 +1855,15 @@ const travar = () => document.documentElement.classList.add("lock");
 const destravar = () => { if (!sheet.open && ax.hidden) document.documentElement.classList.remove("lock"); };
 function abrir(pane) {
   if (!sheet.open) { try { sheet.showModal(); } catch (e) { sheet.setAttribute("open", ""); } travar(); }
+  ligarTempoReal();
   mostrar(pane);
+}
+/* aviso em tempo real da agenda: só liga quando o cliente abre o agendamento ou o app.
+   Quem só está olhando o site não abre conexão extra (a página carrega mais leve no celular). */
+function ligarTempoReal() {
+  if (ligarTempoReal.feito || !MODO_NUVEM) return;
+  ligarTempoReal.feito = true;
+  NV.tempoReal(() => { Disp.velho(); if (sheet.open && S.pane === "horario" && S.svc) Disp.pedir(S.svc, true); Agenda.recarregar(); if (conta) carregarFidelidade(); });
 }
 function mostrar(pane) {
   if (pane === "app") { fechar(); irApp("inicio"); return; }
@@ -1799,6 +1885,8 @@ sheet.addEventListener("close", () => { S.pend = false; S.authWa = ""; S.depois 
 sheet.addEventListener("click", e => { if (e.target === sheet) fechar(); });
 function agendar(svcId) {
   if (svcById(svcId)) { S.svc = svcId; S.svcAberto = false; } else if (!S.svc) S.svcAberto = true;
+  // já busca os horários livres enquanto o cliente preenche nome e WhatsApp: no passo 2 eles aparecem na hora
+  if (MODO_NUVEM && svcById(S.svc)) Disp.pedir(S.svc);
   S.hora = "";
   abrir(perfil ? "horario" : "dados");
 }
@@ -2497,7 +2585,7 @@ function rota() {
   ultimaRota = location.hash;
   S.aba = ABAS.includes(m[2]) ? m[2] : "inicio";
   const abrindo = ax.hidden;
-  ax.hidden = false; travar();
+  ax.hidden = false; travar(); ligarTempoReal();
   if (!S.appPagar) ax.scrollTop = 0;
   renderApp();
   if (abrindo && !conta && !S.carregandoConta && !sheet.open) abrirLogin();
@@ -2871,7 +2959,7 @@ async function iniciarNuvem() {
   $("label[for=inEmail]").innerHTML = 'E-mail <small>(comprovante e acesso ao app)</small>';
   $("#auDica span").textContent = "Senha protegida. Sua conta fica salva na nuvem: entre de qualquer celular.";
   carregarCatalogo();
-  NV.tempoReal(() => { Disp.velho(); if (sheet.open && S.pane === "horario" && S.svc) Disp.pedir(S.svc, true); Agenda.recarregar(); if (conta) carregarFidelidade(); });
+  if (sheet.open || appVisivel()) ligarTempoReal();   // senão liga quando o cliente abrir o agendamento ou o app
   setInterval(() => {
     if (document.hidden) return;
     if (sheet.open && S.pane === "horario" && S.svc) Disp.pedir(S.svc, true);
@@ -2900,7 +2988,20 @@ async function iniciarNuvem() {
 renderGaleria("todos");
 if (!MODO_NUVEM) retornoPagamento();
 rota();
-if (MODO_NUVEM) iniciarNuvem();
+const nuvemPronta = MODO_NUVEM ? iniciarNuvem() : Promise.resolve();
+// link direto para agendar (bio do Instagram, Google, WhatsApp): pulsebarberrio.pages.dev/?agendar=1 abre o agendamento
+// (com &servico=combo-pulse já vem com o serviço escolhido). Se o cliente já tem conta, espera ela carregar
+// (no máximo 3 s) para pular o passo dos dados.
+(() => {
+  let q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
+  if (q.get("agendar") !== "1") return;
+  const svc = q.get("servico") || "";
+  q.delete("agendar"); q.delete("servico");
+  try { history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); } catch (e) {}
+  const abrirAgendamento = () => { if (!appVisivel() && !sheet.open) agendar(svc); };
+  if (!S.carregandoConta) { abrirAgendamento(); return; }
+  Promise.race([nuvemPronta.catch(() => {}), new Promise(r => setTimeout(r, 3000))]).then(abrirAgendamento);
+})();
 }
 </script>
 <!-- ===== App instalável (PWA): instalar no celular, abrir direto no app, funcionar sem internet ===== -->
