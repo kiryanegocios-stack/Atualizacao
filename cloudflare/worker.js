@@ -19,7 +19,9 @@ const REDIRECIONA = {
   "/admin/index.html": ["/admin/", 301],
   // links do site antigo: o app do cliente agora abre em /#/app
   "/app": ["/#/app", 302], "/app/": ["/#/app", 302], "/app/index.html": ["/#/app", 302],
-  "/entrar": ["/#/app", 302], "/entrar/": ["/#/app", 302]
+  "/entrar": ["/#/app", 302], "/entrar/": ["/#/app", 302],
+  // volta do pagamento da InfinitePay (o servidor manda para /retorno.html?order_nsu=...): a página inicial confere
+  "/retorno.html": ["/", 302], "/retorno": ["/", 302], "/retorno/": ["/", 302]
 };
 const TIPOS = {
   html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", webmanifest: "application/manifest+json; charset=utf-8",

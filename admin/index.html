@@ -566,6 +566,8 @@ const ERROS = {
   over_request_rate_limit: "Muitos pedidos seguidos. Espere um minuto e tente de novo.",
   same_password: "A senha nova precisa ser diferente da antiga.",
   weak_password: "Senha fraca. Use pelo menos 8 caracteres, com letras e números.",
+  otp_expired: "Esse link já foi usado ou venceu. Escreva seu e-mail e toque em “Esqueci a senha” para receber outro.",
+  LINK_VENCIDO: "Esse link já foi usado ou venceu. Escreva seu e-mail e toque em “Esqueci a senha” para receber outro.",
   REDE: "Sem conexão com a internet. Confira e tente de novo.",
 };
 class ErroApi extends Error {
@@ -2240,14 +2242,33 @@ $("#fEntrar").addEventListener("submit", async (e) => {
     abrirApp();
   } catch (err) { msgEntrar(err?.codigo === "FORBIDDEN" ? "Essa conta é de cliente. Entre com a conta de barbeiro da Pulse." : textoErro(err)); }
 });
+/* "Esqueci a senha": o e-mail sai da barbearia (função "senha"), com a marca Pulse e o link para /admin/ */
+async function pedirLinkSenha(email) {
+  let r;
+  try {
+    r = await fetch(`${SB.url}/functions/v1/senha`, {
+      method: "POST",
+      headers: { apikey: SB.chave, "Content-Type": "application/json" },
+      body: JSON.stringify({ email, app: "barbeiro" }),
+    });
+  } catch { throw new ErroApi("REDE", 0, null); }
+  const dados = await r.json().catch(() => null);
+  if (!r.ok) throw erroDe(dados, r.status);
+  return dados;
+}
 ACOES.esqueci = async (el) => {
-  const email = $("#fEntrar").email.value.trim();
+  const email = $("#fEntrar").email.value.trim().toLowerCase();
   if (!email) { msgEntrar("Escreva seu e-mail acima e toque de novo em “Esqueci a senha”."); return; }
   try {
-    await ocupado(el, () => API.auth(`recover?redirect_to=${enc(location.origin + "/admin/")}`, { corpo: { email } }));
+    const r = await ocupado(el, () => pedirLinkSenha(email));
+    if (r === undefined) return;
+    if (r?.ok === false) {
+      msgEntrar(r.motivo === "SEM_EMAIL" ? "O envio de e-mail da barbearia ainda não foi ligado. Peça ao dono da Pulse para ligar." : "Não deu para enviar o e-mail agora. Tente de novo daqui a pouco.");
+      return;
+    }
     msgEntrar("");
-    aviso("Se esse e-mail tiver conta, chega um link para criar uma senha nova. Confira o spam também.", { tipo: "ok", tempo: 9000 });
-  } catch (err) { msgEntrar(textoErro(err)); }
+    aviso("Se esse e-mail tiver conta, chega um e-mail da Pulse Barber Rio com o link para criar a senha nova. Confira o spam também.", { tipo: "ok", tempo: 9000 });
+  } catch (err) { msgEntrar(err?.status === 400 ? "Confira o e-mail digitado." : textoErro(err)); }
 };
 $("#fSenha").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -2256,20 +2277,37 @@ $("#fSenha").addEventListener("submit", async (e) => {
   if (f.senha.value !== f.senha2.value) { msgEntrar("As duas senhas não estão iguais."); return; }
   try {
     await ocupado($("button[type=submit]", f), async () => {
+      if (codigoSenha) {   // veio pelo link do e-mail: o código vira sessão só agora, na hora de salvar
+        try { API.guardar(await API.auth("verify", { corpo: { type: "recovery", token_hash: codigoSenha } })); codigoSenha = ""; }
+        catch (err) { if (err?.status >= 400 && err.status < 500) { codigoSenha = ""; throw new ErroApi("LINK_VENCIDO", err.status, null); } throw err; }
+      }
       await API.req("/auth/v1/user", { metodo: "PUT", corpo: { password: f.senha.value } });
     });
     f.reset();
     f.hidden = true; $("#fEntrar").hidden = false; $("#entrarSub").textContent = "Entre com a conta de barbeiro da Pulse.";
     aviso("Senha nova salva.", { tipo: "ok" });
     if (await ehBarbeiro().catch(() => false)) abrirApp(); else { await API.sair(); mostrarEntrar("Senha salva. Essa conta não é de barbeiro."); }
-  } catch (err) { msgEntrar(textoErro(err)); }
+  } catch (err) {
+    if (err?.codigo === "LINK_VENCIDO") { f.reset(); f.hidden = true; $("#fEntrar").hidden = false; $("#entrarSub").textContent = "Entre com a conta de barbeiro da Pulse."; }
+    msgEntrar(textoErro(err));
+  }
 });
 async function ehBarbeiro() {
   const r = await API.rest(`user_roles?select=role&user_id=eq.${enc(API.uid)}&role=eq.admin`);
   return Array.isArray(r) && r.length > 0;
 }
-/* link de recuperação de senha do Supabase volta com #access_token=...&type=recovery */
+/* link de senha do e-mail da Pulse: #redefinir=<código> (o código só é usado quando a pessoa salva a senha nova,
+   assim o verificador de links do e-mail não gasta o link antes dela).
+   link antigo do Supabase: volta com #access_token=...&type=recovery */
+let codigoSenha = "";
+function mostrarFormSenha() {
+  mostrarEntrar();
+  $("#fEntrar").hidden = true; $("#fSenha").hidden = false;
+  $("#entrarSub").textContent = "Crie uma senha nova para a sua conta.";
+}
 function tratarRetornoDoEmail() {
+  const c = /^#redefinir=([A-Za-z0-9_-]{20,200})$/.exec(location.hash);
+  if (c) { codigoSenha = c[1]; history.replaceState(null, "", location.pathname); return { tipo: "recovery", codigo: true }; }
   const h = new URLSearchParams(location.hash.slice(1));
   if (!h.get("access_token")) {
     if (h.get("error_description")) { history.replaceState(null, "", location.pathname); return { erro: h.get("error_description").replace(/\+/g, " ") }; }
@@ -2312,17 +2350,13 @@ async function iniciar() {
   navigator.serviceWorker?.addEventListener("message", (e) => { if (e.data?.tipo === "abrir" && API.sessao) { location.hash = "#/agenda"; recarregarTela({ silencioso: true }); } });
   const volta = tratarRetornoDoEmail();
   if (volta?.erro) { mostrarEntrar(`O link do e-mail não vale mais (${volta.erro}). Peça outro em “Esqueci a senha”.`); return; }
+  if (volta?.codigo) { mostrarFormSenha(); return; }
   if (!API.sessao) { mostrarEntrar(); return; }
   try {
     if (volta) {
       const u = await API.req("/auth/v1/user");
       API.sessao.user = { id: u.id, email: u.email }; gravar(GUARDA.sessao, API.sessao);
-      if (volta.tipo === "recovery") {
-        mostrarEntrar();
-        $("#fEntrar").hidden = true; $("#fSenha").hidden = false;
-        $("#entrarSub").textContent = "Crie uma senha nova para a sua conta.";
-        return;
-      }
+      if (volta.tipo === "recovery") { mostrarFormSenha(); return; }
     }
     if (!await ehBarbeiro()) { await API.sair(); mostrarEntrar("Essa conta é de cliente. Entre com a conta de barbeiro da Pulse."); return; }
     abrirApp();

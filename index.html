@@ -1420,10 +1420,14 @@ const NV = (() => {
       .finally(() => { renovando = null; });
     return renovando;
   }
-  // Volta do Google ou do link "esqueci a senha": o Supabase devolve a sessão no fim do endereço (#access_token=...)
-  let tipoRetorno = "", erroRetorno = "";
+  // Volta do Google ou do link antigo de senha: o Supabase devolve a sessão no fim do endereço (#access_token=...)
+  // Link de senha do e-mail da Pulse: #redefinir=<código>. O código só é usado quando a pessoa salva a senha nova,
+  // assim o verificador de links do e-mail não gasta o link antes dela.
+  let tipoRetorno = "", erroRetorno = "", codigoSenha = "";
   (function lerRetorno() {
     const h = location.hash.replace(/^#/, "");
+    const r = /^redefinir=([A-Za-z0-9_-]{20,200})$/.exec(h);
+    if (r) { codigoSenha = r[1]; try { history.replaceState(null, "", location.pathname + location.search + "#/app"); } catch (e) {} return; }
     if (!/(^|&)(access_token|error)=/.test(h)) return;
     const q = new URLSearchParams(h);
     if (q.get("access_token")) { guardar({ access_token: q.get("access_token"), refresh_token: q.get("refresh_token"), expires_in: q.get("expires_in"), expires_at: q.get("expires_at") }); tipoRetorno = q.get("type") || "login"; }
@@ -1435,6 +1439,7 @@ const NV = (() => {
     ligado: MODO_NUVEM,
     get sessao() { return sessao; },
     tipoRetorno: () => tipoRetorno, erroRetorno: () => erroRetorno,
+    temCodigoSenha: () => !!codigoSenha,
     on: f => { ouvintes.add(f); return () => ouvintes.delete(f); },
     token,
     api: (rota, op = {}) => req(API + rota, op),
@@ -1444,7 +1449,13 @@ const NV = (() => {
     async cadastrar(email, senha, dados, volta) { const s = await req(U + "/auth/v1/signup?redirect_to=" + encodeURIComponent(volta), { method: "POST", body: { email, password: senha, data: dados } }); if (s && s.access_token) guardar(s); return s; },
     async usuario() { const t = await token(); if (!t) return null; const u = await req(U + "/auth/v1/user", { token: t }); if (sessao) { sessao.user = u; store.set(KS, sessao); } return u; },
     async novaSenha(senha) { return req(U + "/auth/v1/user", { method: "PUT", body: { password: senha }, token: await token() }); },
-    async recuperar(email, volta) { return req(U + "/auth/v1/recover?redirect_to=" + encodeURIComponent(volta), { method: "POST", body: { email } }); },
+    // "Esqueci a senha": o e-mail sai da barbearia (função "senha"), com a marca Pulse e o link para este site
+    async pedirSenha(email) { return req(U + "/functions/v1/senha", { method: "POST", body: { email, app: "cliente" } }); },
+    async usarCodigoSenha() {
+      const s = await req(U + "/auth/v1/verify", { method: "POST", body: { type: "recovery", token_hash: codigoSenha } })
+        .catch(e => { if (e.status >= 400) codigoSenha = ""; throw e; });
+      codigoSenha = ""; guardar(s); return s;
+    },
     async ajustes() { return req(U + "/auth/v1/settings"); },
     google(volta) { location.href = U + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(volta); },
     async sair() { const t = sessao && sessao.access_token; guardar(null); if (t) { try { await req(U + "/auth/v1/logout", { method: "POST", token: t }); } catch (e) {} } },
@@ -1564,7 +1575,7 @@ const Disp = { dados: {}, pedidos: {}, aoMudar: null,
 };
 
 let toastT;
-const toast = msg => { const t = $("#toast"), dlg = document.getElementById("sheet"), host = dlg && dlg.open ? dlg : document.body; if (t.parentNode !== host) host.appendChild(t); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3600); };
+const toast = msg => { const t = $("#toast"), dlg = document.getElementById("sheet"), host = dlg && dlg.open ? dlg : document.body; if (t.parentNode !== host) host.appendChild(t); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), Math.max(3600, String(msg).length * 65)); };
 
 /* ---------- horários ---------- */
 const NOMES_DIA = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
@@ -2171,13 +2182,26 @@ const msgAuth = e => {
   if (/already registered|already exists/i.test(m)) return "Já existe conta com este e-mail. Toque em “Já tenho conta”.";
   if (/password/i.test(m) && /least|short|weak/i.test(m)) return "Senha fraca. Use pelo menos 6 caracteres, com letras e números.";
   if (/rate|too many/i.test(m)) return "Muitas tentativas. Espere alguns minutos.";
+  if (/different from the old/i.test(m)) return "A senha nova precisa ser diferente da antiga.";
+  if (/expired|invalid.*link/i.test(m)) return "Esse link já foi usado ou venceu. Peça outro em “Esqueci a senha”.";
   return m || "Não deu certo agora. Tente de novo.";
 };
 const voltaSite = () => location.origin + location.pathname;
 async function authNuvem(m, senha) {
   const pend = !!(S.pend && svcById(S.svc) && S.dia && S.hora);
   if (m === "nova") {
-    if (!erro(auSenha, "#eAuSenha", senha.length < 6 ? "A senha precisa ter pelo menos 6 caracteres." : "")) return;
+    if (!erro(auSenha, "#eAuSenha", senha.length < 6 ? "A senha precisa ter pelo menos 6 caracteres." : senha.length > 72 ? "Use no máximo 72 caracteres." : "")) return;
+    if (NV.temCodigoSenha()) {
+      try { await NV.usarCodigoSenha(); }
+      catch (e) {
+        if (e.status >= 400 && e.status < 500) {
+          S.authModo = "entrar"; renderAuth();
+          erro(auEmail, "#eAuEmail", "Esse link já foi usado ou venceu. Digite seu e-mail e toque em “Esqueci a senha” para receber outro.");
+          auEmail.focus(); return;
+        }
+        erro(auSenha, "#eAuSenha", msgAuth(e)); return;
+      }
+    }
     try { await NV.novaSenha(senha); } catch (e) { erro(auSenha, "#eAuSenha", msgAuth(e)); return; }
     auSenha.value = ""; toast("Senha nova salva."); S.authModo = "entrar"; await concluirLoginNuvem(); return;
   }
@@ -2232,11 +2256,17 @@ async function concluirLoginNuvem() {
   if (S.depois === "horario") { S.depois = ""; mostrar("horario"); toast(`Olá, ${primeiroNome(conta.nome)}! Escolha seu horário.`); return; }
   fechar(); irApp("inicio"); toast(`Bem-vindo ao app, ${primeiroNome(conta.nome)}!`);
 }
-$("#auEsqueci").addEventListener("click", async () => {
-  const email = auEmail.value.trim().toLowerCase();
+$("#auEsqueci").addEventListener("click", async e => {
+  const bt = e.currentTarget, email = auEmail.value.trim().toLowerCase();
   if (!erro(auEmail, "#eAuEmail", emailOk(email) ? "" : "Digite seu e-mail acima e toque de novo em “Esqueci a senha”.")) { auEmail.focus(); return; }
-  try { await NV.recuperar(email, voltaSite()); toast(`Se existir conta com ${email}, chega um link para criar a senha nova.`); }
-  catch (e) { toast(msgAuth(e)); }
+  if (bt.disabled) return;
+  bt.disabled = true;
+  try {
+    const r = await NV.pedirSenha(email);
+    if (r && r.ok === false) toast(r.motivo === "SEM_EMAIL" ? "O envio de e-mail da barbearia ainda está sendo ligado. Fale com a Pulse pelo WhatsApp para trocar a senha." : "Não deu para enviar o e-mail agora. Tente de novo daqui a pouco.");
+    else toast(`Se existir conta com ${email}, chega um e-mail da Pulse Barber Rio com o link para criar a senha nova. Veja também o spam.`);
+  } catch (err) { toast(err.status === 400 ? "Confira o e-mail digitado." : msgAuth(err)); }
+  finally { bt.disabled = false; }
 });
 // Google sem WhatsApp: pede só o número antes de entrar
 $("#fAuthWa").addEventListener("submit", async e => {
@@ -2973,7 +3003,7 @@ async function iniciarNuvem() {
   renderApp();
   retornoPagamento();
   const tipo = NV.tipoRetorno();
-  if (tipo === "recovery" && conta) { S.pend = false; S.authModo = "nova"; abrir("auth"); return; }
+  if ((tipo === "recovery" && conta) || NV.temCodigoSenha()) { S.pend = false; S.authWa = ""; S.authModo = "nova"; abrir("auth"); return; }
   // voltou do Google: retoma o horário que estava escolhido
   let pend = null; try { pend = JSON.parse(sessionStorage.getItem("pulse.pend") || "null"); sessionStorage.removeItem("pulse.pend"); } catch (e) {}
   if (tipo && conta && pend && pend.pend && svcById(pend.svc) && pend.dia && pend.hora) {
