@@ -1228,7 +1228,7 @@ const SERVICOS = [
 const unsplash = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1000&q=70`;
 const GALERIA = [
   { cat: "fade", badge: "Fade & Corte", titulo: "Mid Fade + Textura", svc: "corte-normal", art: "i-scissors", img: unsplash("photo-1622286342621-4bd786c2447c"), alt: "Barbeiro fazendo um degradê na máquina" },
-  { cat: "barba", badge: "Barba Terapia", titulo: "Barboterapia na navalha", svc: "barba-completa", art: "i-razor", img: unsplash("photo-1517832606699-7ae9b720a186"), alt: "Cliente fazendo a barba na navalha" },
+  { cat: "barba", badge: "Barba Terapia", titulo: "Barboterapia na navalha", svc: "barba-completa", art: "i-razor", img: "", alt: "Cliente fazendo a barba na navalha" },   // a foto antiga saiu do Unsplash: o cartão mostra o desenho da navalha até chegar foto própria
   { cat: "fade", badge: "Fade & Corte", titulo: "Acabamento clean", svc: "acabamento-pezinho", art: "i-comb", img: unsplash("photo-1599351431202-1e0f0137899a"), alt: "Corte masculino com acabamento limpo" },
   { cat: "espaco", badge: "O Espaço", titulo: "Uma cadeira, hora marcada", svc: "", art: "i-pole", img: unsplash("photo-1585747860715-2ba37e788b70"), alt: "Cadeira de barbeiro no salão" }
 ];
@@ -1626,7 +1626,7 @@ function renderGaleria(cat) {
     const sub = s ? `${s.nome} · ${brl(s.preco)} · ${durTxt(s.min)}` : "Atendimento exclusivo, um cliente por vez";
     return `<article class="card" style="--d:${i}" data-book="${esc(g.svc)}">
       <div class="art" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#${g.art}"/></svg></div>
-      <img src="${esc(g.img)}"${tamanhosFoto(g.img)} alt="${esc(g.alt)}" loading="lazy" decoding="async">
+      ${g.img ? `<img src="${esc(g.img)}"${tamanhosFoto(g.img)} alt="${esc(g.alt)}" loading="lazy" decoding="async">` : ""}
       <div class="shade"></div><span class="badge">${esc(g.badge)}</span>
       <div class="cap"><h3>${esc(g.titulo)}</h3><p>${esc(sub)}</p><button class="micro" type="button" data-book="${esc(g.svc)}">${s ? "Agendar este visual" : "Agendar horário"} <svg class="ic"><use href="#i-arrow"/></svg></button></div>
     </article>`;
