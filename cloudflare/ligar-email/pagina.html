@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B0C10">
+<title>Ligar os e-mails · Pulse Barber Rio</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #0B0C10; color: #F3EFE6; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; display: flex; justify-content: center; padding: 24px 16px; }
+  main { width: 100%; max-width: 440px; }
+  .marca { text-align: center; margin: 8px 0 28px; }
+  .marca b { display: block; font-size: 28px; letter-spacing: 6px; color: #D4AF37; }
+  .marca span { font-size: 12px; letter-spacing: 6px; }
+  h1 { font-size: 22px; line-height: 1.3; margin: 0 0 8px; }
+  p { margin: 0 0 18px; color: #D9D4C7; }
+  label { display: block; font-weight: 600; margin: 0 0 8px; }
+  input { width: 100%; min-height: 52px; padding: 12px 14px; border-radius: 10px; border: 2px solid #6B6556; background: #16171D; color: #F3EFE6; font: 20px/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 1px; }
+  input::placeholder { color: #8C8678; }
+  input:focus { outline: none; border-color: #D4AF37; }
+  button { width: 100%; min-height: 52px; margin-top: 16px; border: 0; border-radius: 10px; background: #D4AF37; color: #0B0C10; font: 700 18px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #F3EFE6; outline-offset: 2px; }
+  button:disabled { opacity: .7; cursor: progress; }
+  .aviso { margin-top: 18px; padding: 14px 16px; border-radius: 10px; font-weight: 600; }
+  .aviso:empty { display: none; }
+  .aviso.ok { background: #12331F; color: #C9F5D6; border: 1px solid #2E7D4F; }
+  .aviso.erro { background: #3A1414; color: #FFD6D6; border: 1px solid #A33A3A; }
+  small { display: block; margin-top: 22px; color: #A9A393; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="marca"><b>PULSE</b><span>BARBER RIO</span></div>
+  <h1>Ligar os e-mails da barbearia</h1>
+  <p>Cole aqui as 16 letras que o Google te deu. Pode ser com ou sem espaço.</p>
+  <form id="f" novalidate>
+    <label for="s">Senha de app do Google</label>
+    <input id="s" name="s" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40" placeholder="abcd efgh ijkl mnop">
+    <button id="b" type="submit">Ligar os e-mails</button>
+  </form>
+  <div id="m" class="aviso" role="status" aria-live="polite"></div>
+  <small>As letras vão direto para o cofre da Pulse. Ninguém mais vê.</small>
+</main>
+<script>
+(function () {
+  var URL_FN = "https://thofnolvcgugosrqkqyc.supabase.co/functions/v1/senha";
+  var CHAVE = "sb_publishable_VyVOk8EAo80U7XgOFxQSSQ_NZiiz2bK";
+  var achado = /^#t=([A-Za-z0-9_-]{32,128})$/.exec(location.hash);
+  var token = achado ? achado[1] : "";
+  var f = document.getElementById("f"), s = document.getElementById("s"), b = document.getElementById("b"), m = document.getElementById("m");
+  function aviso(txt, tipo) { m.textContent = txt; m.className = "aviso " + (tipo || ""); }
+  var MSG = {
+    FORMATO: "São 16 letras. Confira se colou todas e tente de novo.",
+    GOOGLE_RECUSOU: "O Google não aceitou essas letras. Confira se você criou a senha no Gmail da barbearia e cole de novo. Se precisar, crie outra senha no Google.",
+    CONVITE: "Este link já foi usado ou venceu. Peça um link novo ao Claude.",
+    SEM_EMAIL: "Falta guardar o Gmail da barbearia. Avise o Claude."
+  };
+  if (!token) { f.hidden = true; aviso("Este link está incompleto. Peça um link novo ao Claude.", "erro"); return; }
+  f.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var senha = s.value.replace(/\s+/g, "").toLowerCase();
+    if (!/^[a-z]{16}$/.test(senha)) { aviso(MSG.FORMATO, "erro"); s.focus(); return; }
+    b.disabled = true; b.textContent = "Ligando…"; aviso("");
+    fetch(URL_FN, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": CHAVE },
+      body: JSON.stringify({ acao: "configurar", token: token, senha_app: senha })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; });
+    }).then(function (j) {
+      if (j && j.ok) {
+        f.hidden = true;
+        history.replaceState(null, "", location.pathname);
+        aviso("Pronto! Os e-mails da Pulse Barber Rio estão ligados. Mandamos um e-mail de teste para o Gmail da barbearia. Pode voltar para o Claude.", "ok");
+        return;
+      }
+      var motivo = j && j.motivo;
+      aviso(MSG[motivo] || "Não deu certo agora. Espere 1 minuto e tente de novo.", "erro");
+      if (motivo === "CONVITE") f.hidden = true;
+    }).catch(function () {
+      aviso("Sem conexão. Confira a internet e tente de novo.", "erro");
+    }).then(function () {
+      b.disabled = false; b.textContent = "Ligar os e-mails";
+    });
+  });
+})();
+</script>
+</body>
+</html>

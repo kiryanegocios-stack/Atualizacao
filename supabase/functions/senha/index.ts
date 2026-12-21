@@ -7,10 +7,14 @@
 //   { email, app: "cliente" | "barbeiro" }                       → link de senha nova (#redefinir=)
 //   { acao: "cadastro", email, senha, nome?, whatsapp? }        → cria a conta e manda o link de ativação (#confirmar=)
 //     (também reenvia a ativação de uma conta que ainda não foi ativada)
-// Segredos (Supabase → Edge Functions → Secrets):
-//   GMAIL_USUARIO   = endereço do Gmail que envia (ex.: barbearia@gmail.com)
-//   GMAIL_SENHA_APP = senha de app do Google (16 letras; os espaços são ignorados)
-// Sem os segredos a função responde { ok: false, motivo: "SEM_EMAIL" } sem criar nada, e a página avisa a pessoa.
+//   { acao: "configurar", token, senha_app }                    → o dono liga os e-mails colando a senha de app
+//     numa página simples. Precisa de um convite de uso único (tabela convites_email, guarda só o resumo do
+//     código). A senha só é guardada depois que o Google aceita; aí sai um e-mail de teste para o próprio Gmail.
+// Gmail que envia (vale o primeiro que existir):
+//   1) segredos da função (Supabase → Edge Functions → Secrets): GMAIL_USUARIO e GMAIL_SENHA_APP
+//      (senha de app do Google: 16 letras; os espaços são ignorados)
+//   2) cofre do banco (Vault): gmail_usuario e gmail_senha_app, lidos pela função email_credenciais()
+// Sem Gmail a função responde { ok: false, motivo: "SEM_EMAIL" } sem criar nada, e a página avisa a pessoa.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import nodemailer from "npm:nodemailer@10.6.8";
 
@@ -134,6 +138,20 @@ function montarEmail(nome: string, link: string, m: Modelo) {
   return { assunto: m.assunto, texto: txt, html };
 }
 
+// Gmail e senha de app: primeiro os segredos da função; se faltarem, o cofre do banco
+async function credenciais() {
+  let usuario = (Deno.env.get("GMAIL_USUARIO") || "").trim();
+  let senha = (Deno.env.get("GMAIL_SENHA_APP") || "").replace(/\s+/g, "");
+  if (!usuario || !senha) {
+    const { data, error } = await db.rpc("email_credenciais");
+    if (error) console.warn("[senha] cofre:", error.message);
+    const linha = (Array.isArray(data) ? data[0] : data) as { usuario?: string | null; senha?: string | null } | null;
+    if (!usuario) usuario = String(linha?.usuario ?? "").trim();
+    if (!senha) senha = String(linha?.senha ?? "").replace(/\s+/g, "");
+  }
+  return { usuario, senha };
+}
+
 function correio(usuario: string, senha: string) {
   const porta = Number(Deno.env.get("SMTP_PORTA") || 465);   // a 587 é bloqueada nas Edge Functions
   return nodemailer.createTransport({
@@ -147,6 +165,52 @@ function correio(usuario: string, senha: string) {
   });
 }
 
+const AVISO_LIGADO =
+  "Tudo certo! A partir de agora, os e-mails de \"Esqueci a senha\" e de ativação de conta do app saem por este Gmail, com a marca Pulse Barber Rio.";
+
+// o dono cola a senha de app do Google numa página simples, com um convite de uso único
+async function configurar(corpo: Record<string, unknown>, cab: Record<string, string>) {
+  const token = String(corpo.token ?? "");
+  const senhaApp = String(corpo.senha_app ?? "").replace(/\s+/g, "").toLowerCase();
+  if (!/^[A-Za-z0-9_-]{32,128}$/.test(token)) return json({ ok: false, motivo: "CONVITE" }, 400, cab);
+  if (!/^[a-z]{16}$/.test(senhaApp)) return json({ ok: false, motivo: "FORMATO" }, 400, cab);
+
+  const hash = await resumo("convite:" + token);
+  const { data: vale, error: e1 } = await db.rpc("email_convite_tentar", { p_hash: hash });   // no máximo 5 tentativas
+  if (e1) { console.warn("[senha] convite:", e1.message); return json({ ok: false, motivo: "ERRO" }, 500, cab); }
+  if (vale !== true) return json({ ok: false, motivo: "CONVITE" }, 403, cab);
+
+  const { usuario } = await credenciais();
+  if (!usuario) { console.warn("[senha] falta o Gmail que envia (gmail_usuario no cofre)"); return json({ ok: false, motivo: "SEM_EMAIL" }, 500, cab); }
+  const transporte = correio(usuario, senhaApp);
+  try {
+    await transporte.verify();   // o Google confere o Gmail e a senha de app
+  } catch (e) {
+    console.warn("[senha] o Google recusou a senha de app:", (e as Error)?.message);
+    return json({ ok: false, motivo: "GOOGLE_RECUSOU" }, 200, cab);
+  }
+  const { data: guardou, error: e2 } = await db.rpc("email_guardar_senha", { p_hash: hash, p_senha: senhaApp });
+  if (e2 || guardou !== true) { console.warn("[senha] guardar:", e2?.message ?? "convite já usado"); return json({ ok: false, motivo: "CONVITE" }, 409, cab); }
+
+  try {
+    await transporte.sendMail({
+      from: { name: "Pulse Barber Rio", address: usuario },
+      to: usuario,
+      subject: "E-mails ligados · Pulse Barber Rio",
+      text: `${AVISO_LIGADO}\n\nNão precisa responder este e-mail.\n\nPulse Barber Rio`,
+      html: `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:24px 12px;background:#f4f1ea;font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden;">
+<tr><td style="background:#0B0C10;padding:22px 24px;text-align:center;"><div style="font-size:24px;letter-spacing:5px;font-weight:bold;color:#D4AF37;">PULSE</div><div style="font-size:11px;letter-spacing:5px;color:#F3EFE6;margin-top:4px;">BARBER RIO</div></td></tr>
+<tr><td style="padding:28px 24px;font-size:16px;line-height:1.5;"><p style="margin:0 0 14px;">${esc(AVISO_LIGADO)}</p><p style="margin:0;color:#555555;font-size:14px;">Não precisa responder este e-mail.</p></td></tr>
+</table></body></html>`,
+    });
+  } catch (e) {
+    console.warn("[senha] e-mail de teste:", (e as Error)?.message);
+  }
+  return json({ ok: true }, 200, cab);
+}
+
 Deno.serve(async (req) => {
   const cab = cabecalhos(req.headers.get("origin"));
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cab });
@@ -154,16 +218,16 @@ Deno.serve(async (req) => {
 
   let corpo: Record<string, unknown> | null = null;
   try { corpo = await req.json(); } catch { /* corpo inválido */ }
+  if (corpo?.acao === "configurar") return configurar(corpo, cab);
   const acao = corpo?.acao === "cadastro" ? "cadastro" : "senha";
   const email = String(corpo?.email ?? "").trim().toLowerCase();
   if (!emailOk(email)) return json({ erro: "EMAIL_INVALIDO" }, 400, cab);
   const senhaNova = typeof corpo?.senha === "string" ? corpo.senha : "";
   if (acao === "cadastro" && (senhaNova.length < 6 || senhaNova.length > 72)) return json({ erro: "SENHA_INVALIDA" }, 400, cab);
 
-  const usuario = (Deno.env.get("GMAIL_USUARIO") || "").trim();
-  const senhaApp = (Deno.env.get("GMAIL_SENHA_APP") || "").replace(/\s+/g, "");
+  const { usuario, senha: senhaApp } = await credenciais();
   if (!usuario || !senhaApp) {
-    console.warn("[senha] faltam os segredos GMAIL_USUARIO e GMAIL_SENHA_APP");
+    console.warn("[senha] falta o Gmail que envia (segredos GMAIL_USUARIO/GMAIL_SENHA_APP ou o cofre)");
     return json({ ok: false, motivo: "SEM_EMAIL" }, 200, cab);
   }
 
