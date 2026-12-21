@@ -2,7 +2,7 @@
    O _worker.js é gerado a partir deste modelo por cloudflare/montar.mjs: edite aqui e rode o montar.
    Cada arquivo do site fica no KV "SITE" com o nome "arq-<sha256 do conteúdo>".
    Se faltar no KV, o worker busca no GitHub (commit fixo abaixo), confere o sha256 e guarda no KV. */
-const COMMIT = "250689b66d5c6c680b2e5ac15b4fb4eccfb3913d";
+const COMMIT = "a86d16e37a1b502b2c8cb4afe69267024339e742";
 const ORIGEM = "https://raw.githubusercontent.com/kiryanegocios-stack/Atualizacao/" + COMMIT + "/";
 const ARQUIVOS = {
   "/admin/badge-96.png": "adf2aa01c38e88bc9277d7d979fd5d6bfc2b08bf746bba01023950cb3a8904be",
@@ -12,7 +12,7 @@ const ARQUIVOS = {
   "/admin/icone-512.png": "ea294d36c1f1d9713acbeca4a17918a6bfd7e25b3f04face38688304325575b3",
   "/admin/icone-maskable-192.png": "22f0be336551371fd8fe5fd0ee55a4ce614fb8ce0e305c3cbaa13aecd2a744f3",
   "/admin/icone-maskable-512.png": "cab2c892462df63d564c8337ea73c7d1053cdcbb5054b724e4b9ad529a43fb4d",
-  "/admin/index.html": "04c482c7f866a6463ccd27c424f397a0a60d8d02e61a2cee2dda89da002043b5",
+  "/admin/index.html": "e3163e9ebd3a539ecd9ce83ce4f2013c52cd5fbc25c67fea4bcda2ac832ededc",
   "/admin/manifest.webmanifest": "9d6dfd0cf6ea9ad5a268b5362c42c2a2fbc679d11261172520a84a1a66c9fcce",
   "/admin/sw.js": "a4fe5b578b0f608ecb7c92921b4e8072078478a0aa91d85d034f05549795bee3",
   "/assets/favicon-32.png": "dd4da00cee4f0ed884085bd3e5829b496c7d0718fce6035518dafd595ba56ad6",
@@ -25,7 +25,7 @@ const ARQUIVOS = {
   "/assets/icone-maskable-192.png": "3a5abc5456e0c32d05d9ba6fd3512ec0d9bbe13475c1b86cacdab65434aed915",
   "/assets/icone-maskable-512.png": "28db151fa42f4884f75308d0ed2d93c33cdba5e51c8692a104e0d6c4b9341244",
   "/assets/og-pulse.jpg": "c642c0077f1bbf1a42c89b1b06ef656d239fc9cf847de69988dac69b481f9ab5",
-  "/index.html": "6a7f4b52ac1e3729c10f99d1e2710d1bdaeac98aee46900dec2e735eb5c0f19e",
+  "/index.html": "f9a5296286f99f11b8cf8df74866cb8bdfd9ae68b4b281b78b02056a2a3a565a",
   "/manifest.webmanifest": "ed41390eb876cbb364159d894003fea2ab20bc4f5e4e951fdc3ae6d0ca89db2d",
   "/robots.txt": "c86870eaa922afb0bebb33952000913c82338bcbe0fb7f5427eef7ed57d16616",
   "/sitemap.xml": "1f8755fdf33046e69adb877787ff95c3e063aaabd0f0a27d42d383242fdae324",
@@ -45,7 +45,9 @@ const REDIRECIONA = {
   "/admin/index.html": ["/admin/", 301],
   // links do site antigo: o app do cliente agora abre em /#/app
   "/app": ["/#/app", 302], "/app/": ["/#/app", 302], "/app/index.html": ["/#/app", 302],
-  "/entrar": ["/#/app", 302], "/entrar/": ["/#/app", 302]
+  "/entrar": ["/#/app", 302], "/entrar/": ["/#/app", 302],
+  // volta do pagamento da InfinitePay (o servidor manda para /retorno.html?order_nsu=...): a página inicial confere
+  "/retorno.html": ["/", 302], "/retorno": ["/", 302], "/retorno/": ["/", 302]
 };
 const TIPOS = {
   html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", webmanifest: "application/manifest+json; charset=utf-8",
