@@ -29,7 +29,17 @@ const LIMITES = {             // pedidos por hora
 };
 const JANELA_MS = 60 * 60 * 1000;
 
-const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
+// Chave do servidor: a secreta nova (sb_secret_…, em SUPABASE_SECRET_KEYS) vem primeiro.
+// A antiga (service_role) só vale até o fim de 2026 e fica só de reserva, com aviso no log.
+function chaveDoServidor(): string {
+  try {
+    const nova = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}")?.default;
+    if (typeof nova === "string" && nova.startsWith("sb_secret_")) return nova;
+  } catch { /* variável ausente ou com formato estranho */ }
+  console.warn("[chave] sem a chave secreta nova (SUPABASE_SECRET_KEYS): usando a antiga, que para no fim de 2026");
+  return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+}
+const db = createClient(Deno.env.get("SUPABASE_URL")!, chaveDoServidor(), {
   auth: { persistSession: false, autoRefreshToken: false },
 });
 
