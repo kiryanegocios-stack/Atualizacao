@@ -5,7 +5,7 @@
    Cada arquivo do site fica no KV "SITE" com o nome "arq-<sha256 do conteúdo>".
    Se faltar no KV, o worker busca no GitHub (commit fixo abaixo), confere o sha256 e guarda no KV. */
 const TIPO = "barbeiro";            // "casa" ou "barbeiro"
-const COMMIT = "6bc7712567f78171286474cfa0c58c4346730ef0";
+const COMMIT = "db4409743a540341dd30956ea2fc81691c092ce2";
 const ORIGEM = "https://raw.githubusercontent.com/kiryanegocios-stack/Atualizacao/" + COMMIT + "/";
 const ARQUIVOS = {
  "/assets/fontes/caslon-order.woff2": "79883af217af194638ad67c0dc78cd44bb959bf44e86bf88bb9ad1085b3dcdd6",
@@ -18,7 +18,7 @@ const ARQUIVOS = {
  "/barbeiro/icone-512.png": "06c5aed3d72d083d88ae4077ce79c17b9e70e9068282ebddfd305324169ea42b",
  "/barbeiro/icone-maskable-192.png": "aebbe355b7240d183ad0f88c67352767963eb38806546a009d231ec6cfcf2bcf",
  "/barbeiro/icone-maskable-512.png": "9c0c888f59c75a88935e733c5e9b6ff3892d81f9aaa3c47000133b174aae0d66",
- "/barbeiro/index.html": "b481945743475384d1a129a39981425c3c176b77e250d3a0e3b1f4906e63240a",
+ "/barbeiro/index.html": "4b798470bd9cb9559b38f63d607c0d8be2827549097309cb22d82c9d605f96d8",
  "/barbeiro/manifest.webmanifest": "1c3f7a6849fb7842191ee2f02aff81e440e4fc96c982e7b6298cf70cae8b69db",
  "/barbeiro/robots.txt": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1",
  "/barbeiro/sw.js": "83b29de0a1afe1cc09723d44c58334ecf6b4dd666805af53ac10d21b05347961"

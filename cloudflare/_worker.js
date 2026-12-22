@@ -5,11 +5,11 @@
    Cada arquivo do site fica no KV "SITE" com o nome "arq-<sha256 do conteúdo>".
    Se faltar no KV, o worker busca no GitHub (commit fixo abaixo), confere o sha256 e guarda no KV. */
 const TIPO = "casa";            // "casa" ou "barbeiro"
-const COMMIT = "6bc7712567f78171286474cfa0c58c4346730ef0";
+const COMMIT = "db4409743a540341dd30956ea2fc81691c092ce2";
 const ORIGEM = "https://raw.githubusercontent.com/kiryanegocios-stack/Atualizacao/" + COMMIT + "/";
 const ARQUIVOS = {
  "/agendamento/index.html": "248b923e0ecd411b8ff3e65b39e7a8dab1aae8f95ec37c2a77a0863f19a25524",
- "/app/index.html": "2b47accbfe06728ac76a5942c0c74719b6604359e48d7145104a97b473da2c28",
+ "/app/index.html": "4d4faa9bf62ead180a20b9774a762a9b220c5ffa22bd6343cbdc59fb61dd9962",
  "/assets/fontes/caslon-order.woff2": "79883af217af194638ad67c0dc78cd44bb959bf44e86bf88bb9ad1085b3dcdd6",
  "/assets/fontes/public-order.woff2": "1720f3a56700e0cbfbf3deb00b9b6ff88f8ea1ebd523351eecaa999a09a0a37b",
  "/assets/marca/brasao.svg": "d105407ab0bbddfad393dfcfe9be7ac9249bc4a6005d0f54b2ae41e850b19127",
