@@ -838,7 +838,8 @@ async function carregarBase(forcar = false) {
   D.servicos = servicos || [];
   D.horarios = horarios || [];
   D.config = (config && config[0]) || {};
-  D.modelos = Object.fromEntries((modelos || []).map((m) => [m.key, m]));
+  const nomeDaCasa = (t) => String(t || "").replace(/Pulse Barber Rio/g, "The Order").replace(/Pulse Club/g, "clube da The Order");
+  D.modelos = Object.fromEntries((modelos || []).map((m) => [m.key, { ...m, body: nomeDaCasa(m.body) }]));
   D.baseEm = Date.now();
 }
 const agendaEntre = (ini, fim) => API.rest(`appointments?select=${CAMPOS}&starts_at=gte.${enc(isoDe(ini, "00:00"))}&starts_at=lt.${enc(isoDe(fim, "00:00"))}&order=starts_at.asc&limit=1000`).then(guardaAgs);
