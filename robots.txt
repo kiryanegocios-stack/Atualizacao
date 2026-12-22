@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
 
-Sitemap: https://pulsebarberrio.pages.dev/sitemap.xml
+Sitemap: https://theorderbarberpub.pages.dev/sitemap.xml
