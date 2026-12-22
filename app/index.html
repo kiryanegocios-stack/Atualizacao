@@ -39,7 +39,7 @@
 </style>
 <style>
 /* The Order · aplicativo do cliente. Cores e letras da página de agendamento: preto, dourado envelhecido e marfim. */
-:root{color-scheme:dark;--hh:64px;--top:calc(var(--hh) + env(safe-area-inset-top,0px));--fab:64px;--bg:#0B0C10;--s1:#141419;--s2:#1C1C22;--line:rgba(255,255,255,.09);--ink:#F3F0E8;--mut:#AAA69C;--gold:#C79B4F;--gold2:#E2C37E;--goldd:#8A6830;--ok:#4ADE80;--gut:max(5vw,16px);
+:root{color-scheme:dark;--hh:64px;--top:calc(var(--hh) + env(safe-area-inset-top,0px));--fab:0px;--bg:#0B0C10;--s1:#141419;--s2:#1C1C22;--line:rgba(255,255,255,.09);--ink:#F3F0E8;--mut:#AAA69C;--gold:#C79B4F;--gold2:#E2C37E;--goldd:#8A6830;--ok:#4ADE80;--gut:max(5vw,16px);
   /* botões: principal dourado luminoso, secundário iluminado com borda dourada */
   --g-btn:#C79B4F;
   --glow:none;--glow-hi:none;
@@ -1157,12 +1157,11 @@ const Agenda = MODO_NUVEM ? AgendaNuvem : AgendaLocal;
 const Disp = { dados: {}, pedidos: {}, aoMudar: null,
   pedir(svc, forcar) {
     if (!MODO_NUVEM || !svc) return;
-    const d = this.dados[svc];
-    if (this.pedidos[svc] || (!forcar && d && Date.now() - d.at < 20000)) return;
-    const de = nowZone().day, ate = addDays(de, Math.min(44, CONFIG.diasAFrente - 1));
+    const d = this.dados[svc], de = nowZone().day, ate = addDays(de, Math.min(44, CONFIG.diasAFrente - 1));
+    if (this.pedidos[svc] || (!forcar && d && d.pedidoAte >= ate && Date.now() - d.at < 20000)) return;
     this.pedidos[svc] = NV.api(`/disponibilidade?servico=${encodeURIComponent(svc)}&de=${de}&ate=${ate}`)
-      .then(r => { this.dados[svc] = { at: Date.now(), dias: (r && r.dias) || {} }; })
-      .catch(e => { this.dados[svc] = Object.assign({}, this.dados[svc] || {}, { at: Date.now(), erro: e.message || "erro" }); })
+      .then(r => { this.dados[svc] = { at: Date.now(), pedidoAte: ate, ate, dias: (r && r.dias) || {} }; })
+      .catch(e => { this.dados[svc] = Object.assign({}, this.dados[svc] || {}, { at: Date.now(), pedidoAte: ate, erro: e.message || "erro" }); })
       .finally(() => { delete this.pedidos[svc]; if (this.aoMudar) this.aoMudar(svc); });
   },
   velho() { Object.values(this.dados).forEach(d => { d.at = 0; }); }
@@ -1196,7 +1195,8 @@ function slotsDoDia(day, svcId, barbeiro) {
     // a lista de horários livres vem do banco (public_available_slots): a mesma para site, app e barbeiro
     const d = Disp.dados[svcId];
     if (!d || !d.dias) { Disp.pedir(svcId); return null; }
-    if (Date.now() - d.at > 20000) Disp.pedir(svcId);
+    Disp.pedir(svcId);               // só pede de novo se a resposta tem mais de 20 s ou não cobre todos os dias da agenda
+    if (day > d.ate) return null;    // esse dia ainda não veio do servidor
     const livres = new Set(d.dias[day] || []), bloco = s.blocos || Math.ceil(s.min / CONFIG.passoMin) * CONFIG.passoMin;
     const meus = Agenda.todos().filter(t => t.dia === day && !inativo(t) && ehMeu(t));
     for (let m = toMin(e[0]); m + bloco <= toMin(e[1]); m += CONFIG.passoMin) {
