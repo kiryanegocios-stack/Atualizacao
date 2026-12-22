@@ -2,7 +2,7 @@
    O _worker.js é gerado a partir deste modelo por cloudflare/montar.mjs: edite aqui e rode o montar.
    Cada arquivo do site fica no KV "SITE" com o nome "arq-<sha256 do conteúdo>".
    Se faltar no KV, o worker busca no GitHub (commit fixo abaixo), confere o sha256 e guarda no KV. */
-const COMMIT = "c8257dbbecdb888572bab46841d16993652576b0";
+const COMMIT = "f3283c42438e1535ed2b2a68292e717addcd00ec";
 const ORIGEM = "https://raw.githubusercontent.com/kiryanegocios-stack/Atualizacao/" + COMMIT + "/";
 const ARQUIVOS = {
   "/admin/badge-96.png": "adf2aa01c38e88bc9277d7d979fd5d6bfc2b08bf746bba01023950cb3a8904be",
@@ -25,7 +25,7 @@ const ARQUIVOS = {
   "/assets/icone-maskable-192.png": "3a5abc5456e0c32d05d9ba6fd3512ec0d9bbe13475c1b86cacdab65434aed915",
   "/assets/icone-maskable-512.png": "28db151fa42f4884f75308d0ed2d93c33cdba5e51c8692a104e0d6c4b9341244",
   "/assets/og-pulse.jpg": "c642c0077f1bbf1a42c89b1b06ef656d239fc9cf847de69988dac69b481f9ab5",
-  "/index.html": "811bc0f162d2829fe06ae70082cd19f989661feb7dcbc24713438051d7dbf1bc",
+  "/index.html": "656d5f338c83a41ab178a14ed4ee91f28202c3e89f7326eddb6047920da87e81",
   "/manifest.webmanifest": "ed41390eb876cbb364159d894003fea2ab20bc4f5e4e951fdc3ae6d0ca89db2d",
   "/robots.txt": "c86870eaa922afb0bebb33952000913c82338bcbe0fb7f5427eef7ed57d16616",
   "/sitemap.xml": "1f8755fdf33046e69adb877787ff95c3e063aaabd0f0a27d42d383242fdae324",
